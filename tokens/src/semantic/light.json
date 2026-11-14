@@ -1,0 +1,80 @@
+{
+  "color": {
+    "$type": "color",
+    "background": {
+      "$value": "{palette.neutral.0}"
+    },
+    "foreground": {
+      "$value": "{palette.neutral.950}"
+    },
+    "surface": {
+      "$value": "{palette.neutral.0}"
+    },
+    "muted": {
+      "$value": "{palette.neutral.100}"
+    },
+    "muted-foreground": {
+      "$value": "{palette.neutral.600}"
+    },
+    "border": {
+      "$value": "{palette.neutral.200}"
+    },
+    "border-strong": {
+      "$value": "{palette.neutral.300}"
+    },
+    "input": {
+      "$value": "{palette.neutral.300}"
+    },
+    "primary": {
+      "$value": "{palette.neutral.950}"
+    },
+    "primary-foreground": {
+      "$value": "{palette.neutral.0}"
+    },
+    "secondary": {
+      "$value": "{palette.neutral.100}"
+    },
+    "secondary-foreground": {
+      "$value": "{palette.neutral.900}"
+    },
+    "accent": {
+      "$value": "{palette.accent.base}"
+    },
+    "accent-foreground": {
+      "$value": "{palette.neutral.1000}"
+    },
+    "accent-strong": {
+      "$value": "{palette.accent.600}"
+    },
+    "ring": {
+      "$value": "{palette.accent.600}"
+    },
+    "overlay": {
+      "$value": "color-mix(in srgb, {palette.neutral.1000} 60%, transparent)"
+    },
+    "success": {
+      "$value": "{palette.status.success.600}"
+    },
+    "success-foreground": {
+      "$value": "{palette.neutral.0}"
+    },
+    "warning": {
+      "$value": "{palette.status.warning.600}"
+    },
+    "warning-foreground": {
+      "$value": "{palette.neutral.0}"
+    },
+    "info": {
+      "$value": "{palette.status.info.600}"
+    },
+    "info-foreground": {
+      "$value": "{palette.neutral.0}"
+    },
+    "destructive": {
+      "$value": "{palette.status.destructive.600}"
+    },
+    "destructive-foreground": {
+      "$value": "{palette.neutral.0}"
+    }
+  }
+}

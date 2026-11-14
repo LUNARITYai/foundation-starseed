@@ -5,6 +5,23 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Foundation Starseed</title>
+    <script>
+      // Set the theme before first paint so there is no flash of the wrong one.
+      // Keep in sync with src/hooks/useTheme.ts (same key and values).
+      ;(function () {
+        var theme = 'light'
+        try {
+          var stored = localStorage.getItem('theme')
+          theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

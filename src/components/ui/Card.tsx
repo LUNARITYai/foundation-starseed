@@ -5,10 +5,7 @@ const Card = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn(
-        'rounded-xl border border-neutral-200 bg-neutral-0 shadow-base',
-        className,
-      )}
+      className={cn('rounded-xl border border-border bg-surface', className)}
       {...props}
     />
   ),
@@ -47,7 +44,7 @@ const CardDescription = forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn('text-sm text-neutral-500', className)}
+    className={cn('text-sm text-muted-foreground', className)}
     {...props}
   />
 ))

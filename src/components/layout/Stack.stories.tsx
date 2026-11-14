@@ -23,9 +23,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 const Box = ({ children }: { children: string }) => (
-  <div className="rounded-md bg-brand-primary/20 px-4 py-2 text-sm">
-    {children}
-  </div>
+  <div className="rounded-md bg-muted px-4 py-2 text-sm">{children}</div>
 )
 
 export const Vertical: Story = {

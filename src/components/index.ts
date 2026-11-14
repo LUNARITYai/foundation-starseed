@@ -2,6 +2,9 @@
 export { Button, buttonVariants } from './ui/Button'
 export type { ButtonProps } from './ui/Button'
 
+export { ThemeToggle } from './ui/ThemeToggle'
+export type { ThemeToggleProps } from './ui/ThemeToggle'
+
 export { Input } from './ui/Input'
 export type { InputProps } from './ui/Input'
 

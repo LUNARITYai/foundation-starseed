@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-This repository is a React 19 + TypeScript + Vite component library/design system. Source code lives in `src/`, with components grouped by domain in `src/components/ui`, `src/components/layout`, and `src/components/feedback`. Shared utilities are in `src/lib`, global styles in `src/styles`, and test setup in `src/test/setup.ts`. Static assets live in `public/` and `src/assets/`. Design tokens are built from `tokens/`. Storybook configuration is in `.storybook/`, and production output is generated into `dist/`.
+This repository is a React 19 + TypeScript + Vite component library/design system. Source code lives in `src/`, with components grouped by domain in `src/components/ui`, `src/components/layout`, and `src/components/feedback`. Shared utilities are in `src/lib`, global styles in `src/styles`, and test setup in `src/test/setup.ts`. Static assets live in `public/` and `src/assets/`. Design tokens are built from `tokens/` (primitives and light/dark semantic layers in `tokens/src`, built by `tokens/build.js`); components use semantic Tailwind classes (`bg-primary`, `text-muted-foreground`), not raw `neutral-*`. Theme is `data-theme` on `<html>` (`useTheme`, `ThemeToggle`). Storybook configuration is in `.storybook/`, and production output is generated into `dist/`.
 
 ## Build, Test, and Development Commands
 

@@ -20,9 +20,9 @@ This file provides comprehensive context for Gemini CLI when working with this r
 
 Design tokens are the "source of truth" for all visual styles.
 
-- **Source:** `tokens/src/**/*.json` (color, typography, spacing, etc.)
+- **Source:** `tokens/src/primitives/*.json` (palette, typography, spacing, radius, shadow, motion) and `tokens/src/semantic/{light,dark}.json` (semantic colors that reference primitives)
 - **Processing:** `pnpm tokens:build` (runs Style Dictionary)
-- **Output:** `tokens/build/css/variables.css` (CSS variables prefixed with `--ds-*`)
+- **Output:** `tokens/build/css/variables.css` (primitives + light theme on `:root`), `variables.dark.css` (dark theme on `[data-theme='dark']`), `tokens/build/js/tokens.js`; variables are prefixed `--ds-*` and keep derived values (accent scale, radius steps) as live `var()`/`color-mix()`/`calc()` expressions
 - **Integration:** `src/styles/globals.css` maps `--ds-*` variables to Tailwind theme properties via the `@theme` block.
 
 **Workflow:** After editing a token JSON file, you **must** run `pnpm tokens:build` to reflect changes in the UI. It also runs automatically before `dev`, `build`, `test`, `storybook` and `build-storybook`. Variants functions exported next to components must be listed in `allowExportNames` in `eslint.config.js`.
@@ -39,7 +39,7 @@ All components follow a consistent pattern:
 
 ### 3. Styling Standards
 
-- **Tailwind:** Use Tailwind classes for most styling (e.g., `bg-brand-primary`).
+- **Tailwind:** Use Tailwind classes for most styling (e.g., `bg-primary`, `text-muted-foreground`); use semantic names, not raw `neutral-*`.
 - **CSS Variables:** Prefer semantic Tailwind tokens mapped in `globals.css` rather than raw values.
 - **CVA:** Use `class-variance-authority` to handle complex variant logic and ensure type safety.
 

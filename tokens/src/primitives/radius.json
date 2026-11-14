@@ -1,0 +1,16 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "base": {
+      "$value": "0.25rem",
+      "$description": "The single knob. Every step except none and full scales from it, so overriding --ds-radius-base on <html> re-rounds the whole system."
+    },
+    "none": { "$value": "0" },
+    "sm": { "$value": "calc({radius.base} * 0.5)" },
+    "md": { "$value": "{radius.base}" },
+    "lg": { "$value": "calc({radius.base} * 1.5)" },
+    "xl": { "$value": "calc({radius.base} * 2.5)" },
+    "2xl": { "$value": "calc({radius.base} * 4)" },
+    "full": { "$value": "9999px" }
+  }
+}

@@ -24,15 +24,17 @@ Run a single test file: `pnpm exec vitest run --project unit src/components/ui/B
 ### Token Pipeline
 
 ```
-tokens/src/*.json  →  Style Dictionary  →  tokens/build/css/variables.css (--ds-* vars)
-                                        →  tokens/build/js/tokens.{js,d.ts}
+tokens/src/{primitives,semantic}/*.json  →  tokens/build.js (Style Dictionary)
+                                        →  tokens/build/css/variables.css       (primitives + light, :root)
+                                        →  tokens/build/css/variables.dark.css  (dark, [data-theme='dark'])
+                                        →  tokens/build/js/tokens.{js,d.ts}     (names + values, both themes)
                                               ↓
                               src/styles/globals.css  @theme block maps --ds-* → Tailwind theme
                                               ↓
-                              Components use Tailwind classes (e.g. bg-brand-primary)
+                              Components use semantic Tailwind classes (e.g. bg-primary, text-muted-foreground, ring-ring)
 ```
 
-Token source files live in `tokens/src/` (color, typography, spacing, shadow, radius, motion). After editing tokens, run `pnpm tokens:build` to regenerate outputs. The `tokens/build/` directory is gitignored; `dev`, `build`, `test`, `test:watch`, `storybook` and `build-storybook` run `tokens:build` automatically via `pre*` scripts.
+Token source files live in `tokens/src/`, in two layers. **Primitives** (`primitives/`: `palette.*` neutral, accent and status scales, typography, spacing, radius, shadow, motion) are emitted once. **Semantic** tokens (`semantic/light.json`, `semantic/dark.json`: `color.background`, `color.primary`, `color.accent-strong`, ...) reference primitives; both files define the same names and are built in two Style Dictionary runs. Components use semantic names only, never `neutral-*` or `accent-500`. References stay live in the CSS (`outputReferences`), so overriding `--ds-palette-accent-base` or `--ds-radius-base` on `<html>` re-tints the accent scale and re-scales the radius steps at runtime. Theme is `data-theme` on `<html>` (inline script in `index.html`, `useTheme` hook, `ThemeToggle`). After editing tokens, run `pnpm tokens:build` to regenerate outputs. The `tokens/build/` directory is gitignored; `dev`, `build`, `test`, `test:watch`, `storybook` and `build-storybook` run `tokens:build` automatically via `pre*` scripts.
 
 ### Component Pattern
 

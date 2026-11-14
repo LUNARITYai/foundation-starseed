@@ -13,15 +13,21 @@ import {
   Alert,
   AlertTitle,
   AlertDescription,
+  ThemeToggle,
 } from '@/components'
 
 function App() {
   return (
     <Container className="py-12">
       <Stack gap={8}>
-        <Stack gap={2}>
-          <h1 className="text-4xl font-bold">Foundation Starseed</h1>
-          <p className="text-neutral-500">Design system component showcase</p>
+        <Stack direction="row" gap={4} className="items-start justify-between">
+          <Stack gap={2}>
+            <h1 className="text-4xl font-bold">Foundation Starseed</h1>
+            <p className="text-muted-foreground">
+              Design system component showcase
+            </p>
+          </Stack>
+          <ThemeToggle />
         </Stack>
 
         <Stack gap={4}>
@@ -63,7 +69,7 @@ function App() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-neutral-500">
+              <p className="text-sm text-muted-foreground">
                 All tokens, components, and tooling are configured.
               </p>
             </CardContent>

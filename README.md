@@ -36,7 +36,7 @@ Run `pnpm storybook` to inspect components in isolation on `http://localhost:600
 | `pnpm test:watch`      | Run unit tests in watch mode                           |
 | `pnpm storybook`       | Start Storybook on port `6006`                         |
 | `pnpm build-storybook` | Build the static Storybook site                        |
-| `pnpm tokens:build`    | Rebuild design tokens from `tokens/src/*.json`         |
+| `pnpm tokens:build`    | Rebuild design tokens from `tokens/src`                |
 
 `dev`, `build`, `test`, `test:watch`, `storybook` and `build-storybook` run `tokens:build` first (via `pre*` scripts), so a fresh clone needs no extra step.
 
@@ -44,12 +44,12 @@ Run `pnpm storybook` to inspect components in isolation on `http://localhost:600
 
 ### Design Token Pipeline
 
-Token files in `tokens/src/` are the source of truth for color, typography, spacing, radius, shadow, and motion. Running `pnpm tokens:build` generates:
+Token files in `tokens/src/` are the source of truth: `primitives/` (palette, typography, spacing, radius, shadow, motion) and `semantic/` (light and dark values for semantic colors). Running `pnpm tokens:build` generates:
 
-- `tokens/build/css/variables.css` with `--ds-*` CSS variables
+- `tokens/build/css/variables.css` (primitives + light theme) and `variables.dark.css` (dark theme) with `--ds-*` CSS variables
 - `tokens/build/js/tokens.{js,d.ts}` for JavaScript and TypeScript consumption
 
-Those variables are imported in `src/styles/globals.css` and mapped into Tailwind theme tokens such as `bg-brand-primary`, `text-neutral-500`, and `rounded-lg`.
+Those variables are imported in `src/styles/globals.css` and mapped into Tailwind theme tokens such as `bg-primary`, `text-muted-foreground`, and `rounded-lg`.
 
 ### Component Pattern
 

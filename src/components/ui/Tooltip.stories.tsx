@@ -29,35 +29,39 @@ export const Default: Story = {
       <TooltipTrigger asChild>
         <Button variant="outline">Hover me</Button>
       </TooltipTrigger>
-      <TooltipContent>
-        <p>Tooltip content</p>
-      </TooltipContent>
+      <TooltipContent>Tooltip content</TooltipContent>
     </Tooltip>
   ),
 }
 
-export const TopPlacement: Story = {
+export const Open: Story = {
   render: () => (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <Button variant="outline">Top tooltip</Button>
-      </TooltipTrigger>
-      <TooltipContent side="top">
-        <p>Appears on top</p>
-      </TooltipContent>
-    </Tooltip>
+    <div className="flex h-24 items-end">
+      <Tooltip open>
+        <TooltipTrigger asChild>
+          <Button variant="outline">Always open</Button>
+        </TooltipTrigger>
+        <TooltipContent side="top">Copy token name</TooltipContent>
+      </Tooltip>
+    </div>
   ),
 }
 
-export const BottomPlacement: Story = {
+export const Placements: Story = {
   render: () => (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <Button variant="outline">Bottom tooltip</Button>
-      </TooltipTrigger>
-      <TooltipContent side="bottom">
-        <p>Appears on bottom</p>
-      </TooltipContent>
-    </Tooltip>
+    <div className="flex gap-3">
+      {(['top', 'right', 'bottom', 'left'] as const).map((side) => (
+        <Tooltip key={side}>
+          <TooltipTrigger asChild>
+            <Button variant="outline">{side}</Button>
+          </TooltipTrigger>
+          <TooltipContent side={side}>Appears on {side}</TooltipContent>
+        </Tooltip>
+      ))}
+    </div>
   ),
+}
+
+export const Overview: Story = {
+  render: Open.render,
 }

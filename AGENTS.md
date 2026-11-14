@@ -20,7 +20,7 @@ This repository is a React 19 + TypeScript + Vite component library/design syste
 
 ## Coding Style & Naming Conventions
 
-Follow the existing TypeScript and React patterns: functional components, named exports, and path aliases via `@/` for `src`. Use PascalCase for component files (`Button.tsx`), colocated tests as `Component.test.tsx`, and colocated stories as `Component.stories.tsx`. Formatting in the current codebase uses 2-space indentation, single quotes, and semicolon-free statements. Keep variant helpers and exported prop types alongside each component.
+Follow the existing TypeScript and React patterns: functional components, named exports, and path aliases via `@/` for `src`. Use PascalCase for component files (`Button.tsx`), colocated tests as `Component.test.tsx`, and colocated stories as `Component.stories.tsx`. Formatting in the current codebase uses 2-space indentation, single quotes, and semicolon-free statements. Keep variant helpers and exported prop types alongside each component. Shared interaction rules (focus ring, disabled state, field and floating surfaces) live in `src/lib/styles.ts`; compose them instead of restating them. shadcn-generated components use lowercase filenames.
 
 ## Testing Guidelines
 

@@ -29,7 +29,7 @@ Design tokens are the "source of truth" for all visual styles.
 
 ### 2. Component Pattern
 
-Components live in `src/components/` (subdivided into `ui`, `layout`, `feedback`, `form`).
+Components live in `src/components/` (subdivided into `ui`, `layout`, `feedback`, `form`). Shared interaction rules (focus ring, disabled state, field and floating surfaces) live in `src/lib/styles.ts`.
 All components follow a consistent pattern:
 
 - **Structure:** `forwardRef` + `cva` for variants + `cn()` for class merging.

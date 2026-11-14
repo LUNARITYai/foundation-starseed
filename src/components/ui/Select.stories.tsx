@@ -2,7 +2,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
+  SelectSeparator,
   SelectTrigger,
   SelectValue,
 } from './select'
@@ -16,32 +19,50 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+const Options = () => (
+  <SelectContent>
+    <SelectGroup>
+      <SelectLabel>Roles</SelectLabel>
+      <SelectItem value="owner">Owner</SelectItem>
+      <SelectItem value="admin">Admin</SelectItem>
+      <SelectItem value="member">Member</SelectItem>
+    </SelectGroup>
+    <SelectSeparator />
+    <SelectItem value="guest" disabled>
+      Guest (unavailable)
+    </SelectItem>
+  </SelectContent>
+)
+
 export const Default: Story = {
   render: () => (
     <Select>
-      <SelectTrigger className="w-[180px]">
-        <SelectValue placeholder="Select an option" />
+      <SelectTrigger className="w-56" aria-label="Role">
+        <SelectValue placeholder="Select a role" />
       </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="option1">Option 1</SelectItem>
-        <SelectItem value="option2">Option 2</SelectItem>
-        <SelectItem value="option3">Option 3</SelectItem>
-      </SelectContent>
+      <Options />
     </Select>
   ),
 }
 
 export const WithDefaultValue: Story = {
   render: () => (
-    <Select defaultValue="option2">
-      <SelectTrigger className="w-[180px]">
+    <Select defaultValue="admin">
+      <SelectTrigger className="w-56" aria-label="Role">
         <SelectValue />
       </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="option1">Option 1</SelectItem>
-        <SelectItem value="option2">Option 2</SelectItem>
-        <SelectItem value="option3">Option 3</SelectItem>
-      </SelectContent>
+      <Options />
+    </Select>
+  ),
+}
+
+export const Invalid: Story = {
+  render: () => (
+    <Select>
+      <SelectTrigger className="w-56" aria-label="Role" aria-invalid>
+        <SelectValue placeholder="Select a role" />
+      </SelectTrigger>
+      <Options />
     </Select>
   ),
 }
@@ -49,12 +70,54 @@ export const WithDefaultValue: Story = {
 export const Disabled: Story = {
   render: () => (
     <Select disabled>
-      <SelectTrigger className="w-[180px]">
+      <SelectTrigger className="w-56" aria-label="Role">
         <SelectValue placeholder="Disabled" />
       </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="option1">Option 1</SelectItem>
-      </SelectContent>
+      <Options />
     </Select>
+  ),
+}
+
+export const Open: Story = {
+  render: () => (
+    <div className="h-64">
+      <Select defaultOpen defaultValue="admin">
+        <SelectTrigger className="w-56" aria-label="Role">
+          <SelectValue />
+        </SelectTrigger>
+        <Options />
+      </Select>
+    </div>
+  ),
+}
+
+export const Overview: Story = {
+  render: () => (
+    <div className="grid w-56 gap-3">
+      <Select>
+        <SelectTrigger aria-label="Placeholder">
+          <SelectValue placeholder="Placeholder" />
+        </SelectTrigger>
+        <Options />
+      </Select>
+      <Select defaultValue="admin">
+        <SelectTrigger aria-label="With value">
+          <SelectValue />
+        </SelectTrigger>
+        <Options />
+      </Select>
+      <Select>
+        <SelectTrigger aria-label="Invalid" aria-invalid>
+          <SelectValue placeholder="Invalid" />
+        </SelectTrigger>
+        <Options />
+      </Select>
+      <Select disabled>
+        <SelectTrigger aria-label="Disabled">
+          <SelectValue placeholder="Disabled" />
+        </SelectTrigger>
+        <Options />
+      </Select>
+    </div>
   ),
 }

@@ -33,6 +33,7 @@ export default defineConfig([
         {
           allowExportNames: [
             'alertVariants',
+            'avatarVariants',
             'badgeVariants',
             'buttonVariants',
             'containerVariants',

@@ -38,12 +38,13 @@ Token source files live in `tokens/src/`, in two layers. **Primitives** (`primit
 
 ### Component Pattern
 
-Components use **forwardRef + CVA + cn()** and live in `src/components/{ui,layout,feedback}/` (a `form/` subdirectory is planned but currently empty):
+Components use **forwardRef + CVA + cn()** and live in `src/components/{ui,layout,feedback,form}/`:
 
 - **CVA** (`class-variance-authority`) defines type-safe variant maps
 - **cn()** (`src/lib/utils.ts`) merges classes via `clsx` + `tailwind-merge`
 - Each component exports the component, its variants function, and its props type. ESLint's `react-refresh/only-export-components` allows this through an explicit `allowExportNames` list in `eslint.config.js`: add the new `xxxVariants` name there when adding a component
 - Formatting is Prettier (single quotes, no semicolons, trailing commas); run `pnpm format` before finishing
+- Shared interaction rules (focus ring, disabled state, field surface, floating surface, control heights) live in `src/lib/styles.ts`; compose them instead of restating them
 - Icons use `lucide-react`
 - Stories (`.stories.tsx`) and tests (`.test.tsx`) are co-located with components
 - All components are re-exported from `src/components/index.ts`

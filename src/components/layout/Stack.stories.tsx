@@ -8,8 +8,14 @@ const meta = {
   argTypes: {
     direction: { control: 'select', options: ['row', 'column'] },
     gap: { control: 'select', options: [0, 1, 2, 3, 4, 6, 8] },
-    align: { control: 'select', options: ['start', 'center', 'end', 'stretch'] },
-    justify: { control: 'select', options: ['start', 'center', 'end', 'between'] },
+    align: {
+      control: 'select',
+      options: ['start', 'center', 'end', 'stretch'],
+    },
+    justify: {
+      control: 'select',
+      options: ['start', 'center', 'end', 'between'],
+    },
   },
 } satisfies Meta<typeof Stack>
 

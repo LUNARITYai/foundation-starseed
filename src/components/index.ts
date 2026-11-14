@@ -60,5 +60,10 @@ export { Container, containerVariants } from './layout/Container'
 export type { ContainerProps } from './layout/Container'
 
 // Feedback
-export { Alert, AlertTitle, AlertDescription, alertVariants } from './feedback/Alert'
+export {
+  Alert,
+  AlertTitle,
+  AlertDescription,
+  alertVariants,
+} from './feedback/Alert'
 export type { AlertProps } from './feedback/Alert'

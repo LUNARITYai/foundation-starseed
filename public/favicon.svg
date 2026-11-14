@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <style>
+    .ink { fill: #000 }
+    .paper { fill: #fff }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #fff }
+      .paper { fill: #000 }
+    }
+  </style>
+  <rect class="ink" width="32" height="32" rx="6" />
+  <path class="paper" d="M16 5l2.6 8.4L27 16l-8.4 2.6L16 27l-2.6-8.4L5 16l8.4-2.6z" />
+</svg>

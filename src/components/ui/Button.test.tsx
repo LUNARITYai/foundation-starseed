@@ -47,6 +47,8 @@ describe('Button', () => {
         <a href="#">Link button</a>
       </Button>,
     )
-    expect(screen.getByRole('link', { name: 'Link button' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', { name: 'Link button' }),
+    ).toBeInTheDocument()
   })
 })

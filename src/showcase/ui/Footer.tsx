@@ -17,7 +17,7 @@ export function Footer() {
           eyebrow,
         )}
       >
-        <p>
+        <p className="flex flex-wrap gap-y-1 whitespace-nowrap">
           <span className="text-foreground">Foundation Starseed</span>
           <span aria-hidden className="mx-2">
             /
@@ -26,11 +26,7 @@ export function Footer() {
           <span aria-hidden className="mx-2">
             /
           </span>
-          <span className="whitespace-nowrap">© 2026</span>
-          <span aria-hidden className="mx-2">
-            /
-          </span>
-          <span className="whitespace-nowrap">
+          <span>
             Built by{' '}
             <a href={LUNARITY_URL} className={cn(link, 'text-foreground')}>
               LUNARITY

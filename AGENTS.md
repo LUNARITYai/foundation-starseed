@@ -1,36 +1,54 @@
-# Repository Guidelines
+# Agent guide
 
-## Project Structure & Module Organization
+Foundation Starseed is a token-driven React design system with a showcase app and Storybook. `README.md` introduces it; scripts are in `package.json`. This file holds what the code does not tell you at a glance.
 
-This repository is a React 19 + TypeScript + Vite component library/design system. Source code lives in `src/`, with components grouped by domain in `src/components/ui`, `src/components/layout`, and `src/components/feedback`. Shared utilities are in `src/lib`, global styles in `src/styles`, and test setup in `src/test/setup.ts`. Static assets live in `public/` and `src/assets/`. Design tokens are built from `tokens/` (primitives and light/dark semantic layers in `tokens/src`, built by `tokens/build.js`); components use semantic Tailwind classes (`bg-primary`, `text-muted-foreground`), not raw `neutral-*`. Theme is `data-theme` on `<html>` (`useTheme`, `ThemeToggle`). The showcase app is `src/App.tsx` plus `src/showcase/`; per-component documentation is one `src/showcase/docs/<Name>.docs.tsx` (a test fails if a component has none), and token documentation components in `src/docs/tokens/` are shared with the Storybook MDX pages. A new semantic color needs a group in `src/docs/tokens/data.ts` (also test-guarded). Story titles use the docs groups (`Forms/Input`). Storybook configuration is in `.storybook/`, and production output is generated into `dist/`.
+## Working here
 
-## Build, Test, and Development Commands
+- Commit, push and open pull requests when asked. `main` is the only long-lived branch and takes changes through pull requests; every merge deploys the site to GitHub Pages.
+- Done means `pnpm lint`, `pnpm format:check`, `pnpm test` and `pnpm build` pass. CI also runs `pnpm build-storybook`.
+- After changing a component or a story, also run `pnpm exec vitest run --project storybook`. CI does not run it, it needs Playwright's Chromium, and an accessibility violation fails the story. Run `pnpm tokens:build` first if tokens changed.
+- One test file: `pnpm exec vitest run --project unit src/components/ui/Button.test.tsx`.
 
-- `pnpm dev`: start the Vite dev server for local development.
-- `pnpm build`: run TypeScript project builds, then create the production bundle.
-- `pnpm preview`: serve the built app locally for a final smoke check.
-- `pnpm lint`: run ESLint across the repository.
-- `pnpm format` / `pnpm format:check`: write or check Prettier formatting (CI runs the check).
-- `pnpm test`: run the Vitest `unit` project once.
-- `pnpm test:watch`: run unit tests in watch mode.
-- `pnpm storybook`: start Storybook on port `6006`.
-- `pnpm build-storybook`: build the static Storybook site.
-- `pnpm new:component Name --group <Group> --dir <ui|layout|feedback|form>`: scaffold a component with its test, story and showcase docs entry, and wire the export and ESLint allowlist.
-- `pnpm tokens:build`: regenerate design tokens with Style Dictionary (run automatically before dev, build, test, storybook and build-storybook).
-- Variants functions exported next to components (`buttonVariants`, ...) must be listed in `allowExportNames` in `eslint.config.js`.
+## Layout
 
-## Coding Style & Naming Conventions
+- `src/components/{ui,layout,form,feedback}/`: the library. Everything public is re-exported from `src/components/index.ts`.
+- `src/showcase/`: the app behind `src/App.tsx` (views, hash routing, playground, docs registry).
+- `src/docs/`: token documentation components, shared by the app and the Storybook MDX pages (`*.mdx`).
+- `tokens/src/`: token sources, built by `tokens/build.js` into the gitignored `tokens/build/`.
+- `@/` resolves to `src/` (set in both `vite.config.ts` and `tsconfig.app.json`).
 
-Follow the existing TypeScript and React patterns: functional components, named exports, and path aliases via `@/` for `src`. Use PascalCase for component files (`Button.tsx`), colocated tests as `Component.test.tsx`, and colocated stories as `Component.stories.tsx`. Formatting in the current codebase uses 2-space indentation, single quotes, and semicolon-free statements. Keep variant helpers and exported prop types alongside each component. Shared interaction rules (focus ring, disabled state, field and floating surfaces) live in `src/lib/styles.ts`; compose them instead of restating them. shadcn-generated components use lowercase filenames.
+## Components
 
-## Testing Guidelines
+- Add one with `pnpm new:component Name --group <Group> --dir <ui|layout|form|feedback>`. It creates the component, test, story and docs entry and wires the export and the lint allowlist.
+- Pattern: `forwardRef` + CVA + `cn()`, with the test and story next to the component.
+- Compose focus, disabled, field, floating surface and menu rules from `src/lib/styles.ts`. Its header comment fixes control heights, padding, radius and motion.
+- A new `xxxVariants` export goes into `allowExportNames` in `eslint.config.js`.
+- Reusable components take their heading level from the caller (`Heading as=... size=...`), so the page outline stays correct.
+- Interactive behavior comes from Radix. Files laid out the shadcn/ui way have lowercase names (`dialog.tsx`), the system's own are PascalCase (`Button.tsx`); tests and stories are PascalCase for both. macOS ignores case, so match it exactly in imports. `components.json` is set up for the shadcn CLI.
 
-Vitest and Testing Library are the default test stack, with `jsdom` for unit tests and Storybook browser tests configured through Playwright. Add or update tests for every component behavior change, especially props, variants, and accessibility-sensitive states. Prefer colocated tests under `src/**/*.test.tsx`. Run `pnpm test` before opening a PR; run `pnpm storybook` when changing stories or visual states.
+## Showcase docs
 
-## Commit & Pull Request Guidelines
+- Every component module needs `src/showcase/docs/<Name>.docs.tsx`; `registry.test.ts` fails without it. Code snippets are generated from the elements that render.
+- Import `defineDoc` from `../registry/types`. Importing it from `../registry` creates a cycle.
+- Story titles use the docs groups, for example `Forms/Input` or `Overlays/Dialog`.
 
-Recent history uses short, imperative commit subjects such as `Add GEMINI.md with project context and instructions`. Keep commits focused and descriptive. Pull requests should include a brief summary, testing notes, and linked issues when applicable. For UI changes, attach screenshots or Storybook references so reviewers can verify visual impact quickly.
+## Tokens and themes
 
-## Security & Configuration Tips
+- Two layers: primitives (`tokens/src/primitives/`) and semantic roles (`tokens/src/semantic/{light,dark}.json`, same names in both). Components use semantic classes only (`bg-primary`, `text-muted-foreground`).
+- A new semantic color needs: both theme files (with a `$description` in `light.json`), a line in the `@theme` block of `src/styles/globals.css`, and a group in `src/docs/tokens/data.ts` (test-guarded).
+- References stay live in the CSS, so `--ds-palette-accent-base` and `--ds-radius-base` re-theme at runtime. Keep new derived values as references.
+- The theme is `data-theme` on `<html>`: inline script in `index.html`, `useTheme`, `ThemeToggle`.
 
-Do not commit secrets or local environment files. Treat `dist/` as generated output, not source. If you change tokens, rebuild them and verify dependent components before merging.
+## Visual direction
+
+Monochrome with one accent. Primary is ink; the accent marks focus, the active item and one call to action per view. Depth comes from hairline borders, shadows are for floating things, radius is small. Type is Geist and Geist Mono.
+
+## Testing notes
+
+- Interactive components check accessibility with `expectNoAxeViolations` (`src/test/axe.ts`).
+- jsdom gaps are stubbed in `src/test/setup.ts`.
+- Radix radio groups in jsdom move focus only while the arrow key is held: `{ArrowDown>}`, wait for focus, then `{/ArrowDown}`.
+
+## Style
+
+Prettier (single quotes, no semicolons, trailing commas) via `pnpm format`. Commit subjects are short and imperative.

@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
+import { expectNoAxeViolations } from '@/test/axe'
 import {
   Tooltip,
   TooltipContent,
@@ -40,5 +41,14 @@ describe('Tooltip', () => {
     const contentWrapper = tooltip.closest('[data-state]')
     // Radix uses "instant-open" or "open" state depending on delayDuration
     expect(contentWrapper?.getAttribute('data-state')).toMatch(/open/)
+  })
+
+  it('has no axe violations while open', async () => {
+    const { baseElement } = render(
+      <main>
+        <BasicTooltip open />
+      </main>,
+    )
+    await expectNoAxeViolations(baseElement)
   })
 })

@@ -77,6 +77,7 @@ Components live in `src/components/` and follow the established `forwardRef + cv
 
 - `src/components/ui` for primitives such as `Button`, `Input`, `Table`, and `Badge`
 - `src/components/layout` for layout primitives such as `Stack` and `Container`
+- `src/components/form` for form composition such as `Field`
 - `src/components/feedback` for status messaging such as `Alert`
 
 Each component is colocated with `Component.test.tsx` and `Component.stories.tsx`, and public exports are centralized in `src/components/index.ts`.
@@ -133,6 +134,7 @@ src/
   components/    UI, layout, form and feedback components
   docs/          Token documentation components (shared by the app and Storybook)
   showcase/      The showcase app: views, playground, component docs registry
+  hooks/         Shared hooks such as `useTheme()`
   lib/           Shared utilities such as `cn()`, color math, shared styles
   styles/        Global styles and Tailwind theme mapping
   test/          Vitest setup

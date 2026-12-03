@@ -92,7 +92,9 @@ const openLayerA11y = {
   config: { rules: [{ id: 'aria-hidden-focus', enabled: false }] },
 }
 
+// A modal layer that starts open would block the whole docs page.
 export const Open: Story = {
+  tags: ['!autodocs'],
   parameters: { a11y: openLayerA11y },
   render: () => (
     <div className="h-96">
@@ -102,6 +104,7 @@ export const Open: Story = {
 }
 
 export const Overview: Story = {
+  tags: ['!autodocs'],
   parameters: { a11y: openLayerA11y },
   render: Open.render,
 }

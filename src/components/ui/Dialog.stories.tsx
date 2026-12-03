@@ -71,7 +71,9 @@ export const WithForm: Story = {
   ),
 }
 
+// A modal layer that starts open would block the whole docs page.
 export const Open: Story = {
+  tags: ['!autodocs'],
   render: () => (
     <Dialog defaultOpen>
       <DialogContent>
@@ -93,6 +95,7 @@ export const Open: Story = {
 }
 
 export const Overview: Story = {
+  tags: ['!autodocs'],
   parameters: { layout: 'fullscreen' },
   render: Open.render,
 }

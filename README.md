@@ -4,6 +4,8 @@ A token-driven React design system. Design decisions live in JSON; a build turns
 
 [**Live showcase**](https://lunarityai.github.io/foundation-starseed/) · [**Storybook**](https://lunarityai.github.io/foundation-starseed/storybook/)
 
+Designed and built by [LUNARITY](https://lunarity.ai), an AI-native Software Engineering Studio.
+
 | Light                                              | Dark                                             |
 | -------------------------------------------------- | ------------------------------------------------ |
 | ![Overview, light](docs/images/overview-light.png) | ![Overview, dark](docs/images/overview-dark.png) |
@@ -147,4 +149,4 @@ scripts/         Component scaffold
 
 ## License
 
-MIT
+MIT © 2026 [LUNARITY](https://lunarity.ai)

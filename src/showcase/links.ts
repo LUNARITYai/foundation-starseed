@@ -1,3 +1,6 @@
+/** The studio that designed and built the system. */
+export const LUNARITY_URL = 'https://lunarity.ai'
+
 /** Public GitHub repository. */
 export const GITHUB_URL = 'https://github.com/LUNARITYai/foundation-starseed'
 

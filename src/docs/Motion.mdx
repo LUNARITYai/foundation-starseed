@@ -1,0 +1,15 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { MotionScale } from './tokens'
+
+<Meta title="Tokens/Motion" />
+
+# Motion
+
+Durations and easings are tokens. Transitions on controls use
+`duration-fast` on the default easing; floating surfaces use the slower ones.
+`prefers-reduced-motion` is respected globally: animation collapses to an
+instant change.
+
+<Unstyled>
+  <MotionScale />
+</Unstyled>

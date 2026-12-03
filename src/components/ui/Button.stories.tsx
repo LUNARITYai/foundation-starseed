@@ -13,7 +13,7 @@ const variants = [
 ] as const
 
 const meta = {
-  title: 'UI/Button',
+  title: 'Actions/Button',
   component: Button,
   tags: ['autodocs'],
   argTypes: {

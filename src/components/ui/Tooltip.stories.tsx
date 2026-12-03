@@ -8,7 +8,7 @@ import {
 } from './tooltip'
 
 const meta = {
-  title: 'UI/Tooltip',
+  title: 'Overlays/Tooltip',
   component: Tooltip,
   tags: ['autodocs'],
   decorators: [

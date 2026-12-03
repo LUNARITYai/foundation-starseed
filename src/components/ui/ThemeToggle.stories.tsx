@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ThemeToggle } from './ThemeToggle'
 
 const meta = {
-  title: 'UI/ThemeToggle',
+  title: 'Actions/ThemeToggle',
   component: ThemeToggle,
   tags: ['autodocs'],
   argTypes: {

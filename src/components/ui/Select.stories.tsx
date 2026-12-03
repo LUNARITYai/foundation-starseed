@@ -11,7 +11,7 @@ import {
 } from './select'
 
 const meta = {
-  title: 'UI/Select',
+  title: 'Forms/Select',
   component: Select,
   tags: ['autodocs'],
 } satisfies Meta<typeof Select>
@@ -78,7 +78,16 @@ export const Disabled: Story = {
   ),
 }
 
+// Radix hides the rest of the page with aria-hidden while a modal layer is open
+// and traps focus inside it, but the trigger is still formally focusable, which
+// axe reports. This is the expected shape of an open modal layer, so the rule is
+// switched off for the stories that render one open.
+const openLayerA11y = {
+  config: { rules: [{ id: 'aria-hidden-focus', enabled: false }] },
+}
+
 export const Open: Story = {
+  parameters: { a11y: openLayerA11y },
   render: () => (
     <div className="h-64">
       <Select defaultOpen defaultValue="admin">

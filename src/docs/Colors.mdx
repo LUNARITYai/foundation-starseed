@@ -1,0 +1,55 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import {
+  AccentScale,
+  ContrastTable,
+  NeutralScale,
+  SemanticColors,
+  StatusScales,
+} from './tokens'
+
+<Meta title="Tokens/Colors" />
+
+# Colors
+
+Two layers. **Primitives** are raw values. **Semantic tokens** give them roles,
+and exist once per theme. Components use the semantic layer only
+(`bg-primary`, `text-muted-foreground`), never `neutral-500` or `accent-500`.
+
+## Primitive palettes
+
+Click any swatch to copy its CSS variable. Values are read back from the
+browser, so they follow the active theme and any runtime override.
+
+<Unstyled>
+  <div className="grid gap-10">
+    <NeutralScale />
+    <AccentScale />
+    <StatusScales />
+  </div>
+</Unstyled>
+
+## Semantic tokens
+
+Every role in both themes, side by side. The small label shows which primitive
+each one points at.
+
+<Unstyled>
+  <SemanticColors />
+</Unstyled>
+
+## Measured contrast
+
+Computed live from the painted colors. Text needs 4.5:1; focus rings and control
+borders need 3:1.
+
+<Unstyled>
+  <ContrastTable />
+</Unstyled>
+
+## Adding a semantic color
+
+1. Add it to `tokens/src/semantic/light.json` and `dark.json` with a
+   `$description`.
+2. Run `pnpm tokens:build`.
+3. Map it in `src/styles/globals.css`: `--color-name: var(--ds-color-name);`.
+4. Add it to a group in `src/docs/tokens/data.ts`. A test fails until you do.

@@ -20,7 +20,7 @@ import {
 } from './dropdown-menu'
 
 const meta = {
-  title: 'UI/DropdownMenu',
+  title: 'Overlays/DropdownMenu',
   component: DropdownMenu,
   tags: ['autodocs'],
 } satisfies Meta<typeof DropdownMenu>
@@ -84,7 +84,16 @@ export const Default: Story = {
   render: () => <Menu />,
 }
 
+// Radix hides the rest of the page with aria-hidden while a modal layer is open
+// and traps focus inside it, but the trigger is still formally focusable, which
+// axe reports. This is the expected shape of an open modal layer, so the rule is
+// switched off for the stories that render one open.
+const openLayerA11y = {
+  config: { rules: [{ id: 'aria-hidden-focus', enabled: false }] },
+}
+
 export const Open: Story = {
+  parameters: { a11y: openLayerA11y },
   render: () => (
     <div className="h-96">
       <Menu defaultOpen />
@@ -93,5 +102,6 @@ export const Open: Story = {
 }
 
 export const Overview: Story = {
+  parameters: { a11y: openLayerA11y },
   render: Open.render,
 }

@@ -4,7 +4,7 @@ import { Input } from './Input'
 import { Label } from './label'
 
 const meta = {
-  title: 'UI/Label',
+  title: 'Forms/Label',
   component: Label,
   tags: ['autodocs'],
 } satisfies Meta<typeof Label>

@@ -3,7 +3,7 @@ import { Label } from './label'
 import { Switch } from './switch'
 
 const meta = {
-  title: 'UI/Switch',
+  title: 'Forms/Switch',
   component: Switch,
   tags: ['autodocs'],
   args: { 'aria-label': 'Setting' },

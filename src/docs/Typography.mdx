@@ -1,0 +1,38 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { FontFamilies, TypeDetails, TypeRoles, TypeScale } from './tokens'
+
+<Meta title="Tokens/Typography" />
+
+# Typography
+
+Geist for reading, Geist Mono for labels and numbers, both self-hosted.
+Headlines are large and tight; small uppercase mono labels carry the editorial
+feel.
+
+## Families
+
+<Unstyled>
+  <FontFamilies />
+</Unstyled>
+
+## Roles
+
+Use the scale through components. `Heading` and `Text` map each role to tokens so
+pages never pick sizes by hand. The element and the visual size are separate
+props on `Heading`, so the document outline stays correct.
+
+<Unstyled>
+  <TypeRoles />
+</Unstyled>
+
+## Size scale
+
+<Unstyled>
+  <TypeScale />
+</Unstyled>
+
+## Weight, leading and tracking
+
+<Unstyled>
+  <TypeDetails />
+</Unstyled>

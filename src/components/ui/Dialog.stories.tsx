@@ -14,7 +14,7 @@ import {
 } from './dialog'
 
 const meta = {
-  title: 'UI/Dialog',
+  title: 'Overlays/Dialog',
   component: Dialog,
   tags: ['autodocs'],
 } satisfies Meta<typeof Dialog>

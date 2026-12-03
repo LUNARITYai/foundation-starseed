@@ -12,7 +12,7 @@ const variants = [
 ] as const
 
 const meta = {
-  title: 'UI/Badge',
+  title: 'Data display/Badge',
   component: Badge,
   tags: ['autodocs'],
   argTypes: {

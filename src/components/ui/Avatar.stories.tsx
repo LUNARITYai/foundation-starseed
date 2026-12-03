@@ -6,7 +6,7 @@ const image =
   "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' fill='%23737373'/><circle cx='20' cy='16' r='7' fill='%23fafafa'/><path d='M6 40c2-9 8-13 14-13s12 4 14 13z' fill='%23fafafa'/></svg>"
 
 const meta = {
-  title: 'UI/Avatar',
+  title: 'Data display/Avatar',
   component: Avatar,
   tags: ['autodocs'],
   argTypes: { size: { control: 'select', options: ['sm', 'default', 'lg'] } },

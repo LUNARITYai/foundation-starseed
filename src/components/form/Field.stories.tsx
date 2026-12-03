@@ -13,7 +13,7 @@ import { Switch } from '../ui/switch'
 import { Textarea } from '../ui/textarea'
 
 const meta = {
-  title: 'Form/Field',
+  title: 'Forms/Field',
   component: Field,
   tags: ['autodocs'],
   decorators: [

@@ -3,7 +3,7 @@ import { Checkbox } from './checkbox'
 import { Label } from './label'
 
 const meta = {
-  title: 'UI/Checkbox',
+  title: 'Forms/Checkbox',
   component: Checkbox,
   tags: ['autodocs'],
   args: { 'aria-label': 'Option' },

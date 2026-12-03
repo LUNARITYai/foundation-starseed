@@ -11,7 +11,7 @@ import { Button } from './Button'
 import { Badge } from './Badge'
 
 const meta = {
-  title: 'UI/Card',
+  title: 'Layout/Card',
   component: Card,
   tags: ['autodocs'],
 } satisfies Meta<typeof Card>

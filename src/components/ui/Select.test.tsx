@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, it, expect } from 'vitest'
+import { expectNoAxeViolations } from '@/test/axe'
 import {
   Select,
   SelectContent,
@@ -12,7 +13,7 @@ import {
 function BasicSelect({ defaultValue }: { defaultValue?: string }) {
   return (
     <Select defaultValue={defaultValue}>
-      <SelectTrigger>
+      <SelectTrigger aria-label="Fruit">
         <SelectValue placeholder="Pick one" />
       </SelectTrigger>
       <SelectContent>
@@ -49,5 +50,28 @@ describe('Select', () => {
     const option = screen.getByRole('option', { name: 'Banana' })
     await userEvent.click(option)
     expect(screen.getByText('Banana')).toBeInTheDocument()
+  })
+
+  it('opens with the keyboard, navigates, and selects with Enter', async () => {
+    render(<BasicSelect />)
+    await userEvent.tab()
+    expect(screen.getByRole('combobox')).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    expect(screen.getByRole('listbox')).toBeInTheDocument()
+    await userEvent.keyboard('{ArrowDown}{Enter}')
+    expect(screen.getByRole('combobox')).toHaveTextContent('Banana')
+  })
+
+  it('closes with Escape and returns focus to the trigger', async () => {
+    render(<BasicSelect />)
+    await userEvent.click(screen.getByRole('combobox'))
+    await userEvent.keyboard('{Escape}')
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
+    expect(screen.getByRole('combobox')).toHaveFocus()
+  })
+
+  it('has no axe violations when closed', async () => {
+    const { container } = render(<BasicSelect />)
+    await expectNoAxeViolations(container)
   })
 })

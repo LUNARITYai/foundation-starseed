@@ -1,0 +1,47 @@
+/*
+ * Storybook-only styles. The docs pages are Storybook's own chrome, so they do
+ * not know about our themes: make them follow the active token theme and set
+ * in the system's typefaces.
+ */
+.sbdocs-wrapper,
+.sb-show-main.sb-main-padded {
+  background-color: var(--ds-color-background) !important;
+}
+
+.sbdocs,
+.sbdocs-content {
+  color: var(--ds-color-foreground);
+  font-family: var(--ds-typography-font-family-sans);
+}
+
+.sbdocs :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--ds-color-foreground);
+  font-family: var(--ds-typography-font-family-sans);
+  letter-spacing: var(--ds-typography-letter-spacing-tight);
+}
+
+.sbdocs :is(p, li) {
+  color: var(--ds-color-foreground);
+}
+
+.sbdocs :not(pre) > code {
+  font-family: var(--ds-typography-font-family-mono);
+  background-color: var(--ds-color-muted);
+  border-color: var(--ds-color-border);
+  color: var(--ds-color-foreground);
+}
+
+.sbdocs pre,
+.sbdocs pre code {
+  font-family: var(--ds-typography-font-family-mono);
+}
+
+.sbdocs a {
+  color: var(--ds-color-accent-strong);
+}
+
+/* Storybook's docs styles are unlayered and beat Tailwind utilities, so set the
+   body font explicitly for plain docs text. Specimens opt out with <Unstyled>. */
+.sbdocs :where(p, li, td, th, a, strong, em, blockquote, label) {
+  font-family: var(--ds-typography-font-family-sans) !important;
+}

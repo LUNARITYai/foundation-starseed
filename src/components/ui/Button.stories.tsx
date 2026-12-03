@@ -1,19 +1,24 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { ArrowRight, Plus } from 'lucide-react'
 import { Button } from './Button'
 
+const variants = [
+  'default',
+  'accent',
+  'secondary',
+  'outline',
+  'ghost',
+  'destructive',
+  'link',
+] as const
+
 const meta = {
-  title: 'UI/Button',
+  title: 'Actions/Button',
   component: Button,
   tags: ['autodocs'],
   argTypes: {
-    variant: {
-      control: 'select',
-      options: ['default', 'secondary', 'outline', 'ghost', 'destructive', 'link'],
-    },
-    size: {
-      control: 'select',
-      options: ['default', 'sm', 'lg', 'icon'],
-    },
+    variant: { control: 'select', options: variants },
+    size: { control: 'select', options: ['sm', 'default', 'lg', 'icon'] },
   },
 } satisfies Meta<typeof Button>
 
@@ -22,6 +27,10 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: { children: 'Button', variant: 'default' },
+}
+
+export const Accent: Story = {
+  args: { children: 'Get started', variant: 'accent' },
 }
 
 export const Secondary: Story = {
@@ -52,6 +61,64 @@ export const Large: Story = {
   args: { children: 'Large', size: 'lg' },
 }
 
+export const Icon: Story = {
+  args: {
+    size: 'icon',
+    variant: 'outline',
+    'aria-label': 'Add',
+    children: <Plus />,
+  },
+}
+
+export const WithIcon: Story = {
+  args: {
+    children: (
+      <>
+        Continue <ArrowRight />
+      </>
+    ),
+  },
+}
+
+export const Loading: Story = {
+  args: { children: 'Saving', loading: true },
+}
+
 export const Disabled: Story = {
   args: { children: 'Disabled', disabled: true },
+}
+
+/** Every variant in every state, for checking the family at a glance. */
+export const Overview: Story = {
+  render: () => (
+    <div className="grid gap-6">
+      {(['sm', 'default', 'lg'] as const).map((size) => (
+        <div key={size} className="flex flex-wrap items-center gap-3">
+          {variants.map((variant) => (
+            <Button key={variant} variant={variant} size={size}>
+              {variant}
+            </Button>
+          ))}
+        </div>
+      ))}
+      <div className="flex flex-wrap items-center gap-3">
+        {variants.map((variant) => (
+          <Button key={variant} variant={variant} disabled>
+            {variant}
+          </Button>
+        ))}
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        {variants.slice(0, 6).map((variant) => (
+          <Button key={variant} variant={variant} loading>
+            Saving
+          </Button>
+        ))}
+        <Button size="icon" variant="outline" aria-label="Add">
+          <Plus />
+        </Button>
+        <Button size="icon" loading aria-label="Saving" />
+      </div>
+    </div>
+  ),
 }

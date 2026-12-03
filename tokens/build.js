@@ -3,6 +3,7 @@
 // define the same token names. Outputs:
 //
 //   build/css/variables.css       primitives + light semantic tokens on :root
+//   build/css/variables.light.css light semantic tokens on [data-theme='light']
 //   build/css/variables.dark.css  dark semantic tokens on [data-theme='dark']
 //   build/js/tokens.{js,d.ts}     names and values for both themes (docs, Tokens page)
 //
@@ -15,24 +16,34 @@ import StyleDictionary from 'style-dictionary'
 const PREFIX = 'ds'
 const PRIMITIVES = 'tokens/src/primitives/**/*.json'
 
-const cssPlatform = (destination, selector, filter) => ({
+const cssFile = (destination, selector, filter) => ({
+  destination,
+  format: 'css/variables',
+  filter,
+  options: { selector, outputReferences: true },
+})
+
+const cssPlatform = (...files) => ({
   transformGroup: 'css',
   prefix: PREFIX,
   buildPath: 'tokens/build/css/',
-  files: [
-    {
-      destination,
-      format: 'css/variables',
-      filter,
-      options: { selector, outputReferences: true },
-    },
-  ],
+  files,
 })
+
+const isSemanticToken = (token) => token.path[0] === 'color'
 
 const light = new StyleDictionary({
   source: [PRIMITIVES, 'tokens/src/semantic/light.json'],
+  // Expected: the scoped light file keeps only semantic tokens, whose
+  // references point at primitives emitted by the :root file.
+  log: { warnings: 'disabled' },
   platforms: {
-    css: cssPlatform('variables.css', ':root'),
+    css: cssPlatform(
+      cssFile('variables.css', ':root'),
+      // The same light values, addressable on any element. This lets docs and
+      // specimens render a light subtree inside a dark page (and vice versa).
+      cssFile('variables.light.css', "[data-theme='light']", isSemanticToken),
+    ),
     js: { transformGroup: 'js', prefix: PREFIX },
   },
 })
@@ -46,9 +57,11 @@ const dark = new StyleDictionary({
   log: { warnings: 'disabled' },
   platforms: {
     css: cssPlatform(
-      'variables.dark.css',
-      "[data-theme='dark']",
-      (token) => token.isSource,
+      cssFile(
+        'variables.dark.css',
+        "[data-theme='dark']",
+        (token) => token.isSource,
+      ),
     ),
     js: { transformGroup: 'js', prefix: PREFIX },
   },
@@ -57,10 +70,16 @@ const dark = new StyleDictionary({
 await Promise.all([light.hasInitialized, dark.hasInitialized])
 await Promise.all([light.buildPlatform('css'), dark.buildPlatform('css')])
 
+// Same naming as the css/variables output (kebab-case path under the prefix).
+// token.name is camelCased by the js transform group, so derive it from path.
+const kebab = (segment) =>
+  segment.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
+const cssVar = (token) => `--${[PREFIX, ...token.path.map(kebab)].join('-')}`
+
 const entry = (token) => ({
   name: token.path.join('.'),
   path: token.path,
-  cssVar: `--${token.name}`,
+  cssVar: cssVar(token),
   value: String(token.$value),
   reference:
     token.original.$value !== token.$value
@@ -73,11 +92,10 @@ const entry = (token) => ({
 const lightTokens = (await light.getPlatformTokens('js')).allTokens
 const darkTokens = (await dark.getPlatformTokens('js')).allTokens
 
-const isSemantic = (token) => token.path[0] === 'color'
 const data = {
-  primitives: lightTokens.filter((t) => !isSemantic(t)).map(entry),
+  primitives: lightTokens.filter((t) => !isSemanticToken(t)).map(entry),
   themes: {
-    light: lightTokens.filter(isSemantic).map(entry),
+    light: lightTokens.filter(isSemanticToken).map(entry),
     dark: darkTokens.filter((t) => t.isSource).map(entry),
   },
 }

@@ -71,4 +71,13 @@ describe('Alert', () => {
     )
     await expectNoAxeViolations(container)
   })
+
+  it('keeps its title out of the heading outline', () => {
+    render(
+      <Alert>
+        <AlertTitle>Heads up</AlertTitle>
+      </Alert>,
+    )
+    expect(screen.queryByRole('heading')).not.toBeInTheDocument()
+  })
 })

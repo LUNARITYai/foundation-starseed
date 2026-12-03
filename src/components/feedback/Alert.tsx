@@ -72,16 +72,20 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
 )
 Alert.displayName = 'Alert'
 
-const AlertTitle = forwardRef<
-  HTMLHeadingElement,
-  HTMLAttributes<HTMLHeadingElement>
->(({ className, ...props }, ref) => (
-  <h5
-    ref={ref}
-    className={cn('text-sm font-medium leading-snug tracking-tight', className)}
-    {...props}
-  />
-))
+// Not a heading: an alert's role already announces it, and a fixed heading level
+// would break the outline of whatever page it is placed in.
+const AlertTitle = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn(
+        'text-sm font-medium leading-snug tracking-tight',
+        className,
+      )}
+      {...props}
+    />
+  ),
+)
 AlertTitle.displayName = 'AlertTitle'
 
 const AlertDescription = forwardRef<

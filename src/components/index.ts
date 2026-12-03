@@ -40,6 +40,44 @@ export {
 
 export { Separator } from './ui/separator'
 
+export { Heading, headingVariants } from './ui/Heading'
+export type { HeadingProps } from './ui/Heading'
+
+export { Text, textVariants } from './ui/Text'
+export type { TextProps } from './ui/Text'
+
+export { Kbd } from './ui/Kbd'
+
+export {
+  Table,
+  TableHeader,
+  TableBody,
+  TableFooter,
+  TableRow,
+  TableHead,
+  TableCell,
+  TableCaption,
+} from './ui/Table'
+
+export { Progress } from './ui/Progress'
+export type { ProgressProps } from './ui/Progress'
+
+export { RadioGroup, RadioGroupItem } from './ui/radio-group'
+
+export {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from './ui/accordion'
+
+export {
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+  PopoverAnchor,
+} from './ui/popover'
+
 export { Skeleton } from './ui/skeleton'
 
 export {

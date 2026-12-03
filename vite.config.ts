@@ -13,9 +13,30 @@ const dirname =
     : path.dirname(fileURLToPath(import.meta.url))
 
 export default defineConfig({
+  // GitHub Pages serves the site under /<repo>/. The deploy workflow sets
+  // VITE_BASE; locally the app is served from the root.
+  base: process.env.VITE_BASE ?? '/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: { '@': path.resolve(dirname, './src') },
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        // Vendor code changes far less often than app code: separate chunks
+        // keep it cached across deploys.
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined
+          if (
+            /node_modules\/(\.pnpm\/)?(react|react-dom|scheduler)[@/]/.test(id)
+          )
+            return 'react'
+          if (id.includes('@radix-ui') || id.includes('radix-ui'))
+            return 'radix'
+          return undefined
+        },
+      },
+    },
   },
   test: {
     projects: [

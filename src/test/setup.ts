@@ -6,6 +6,15 @@ window.HTMLElement.prototype.setPointerCapture = () => {}
 window.HTMLElement.prototype.releasePointerCapture = () => {}
 window.HTMLElement.prototype.scrollIntoView = () => {}
 
+// jsdom has no ResizeObserver; Radix (checkbox, switch, popper) observes sizes.
+if (typeof window.ResizeObserver === 'undefined') {
+  window.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+}
+
 // Newer Node versions define a global `localStorage` that shadows jsdom's and
 // is unusable without --localstorage-file; install a simple in-memory one.
 if (typeof window.localStorage?.getItem !== 'function') {

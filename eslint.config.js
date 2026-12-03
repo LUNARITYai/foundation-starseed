@@ -37,12 +37,21 @@ export default defineConfig([
             'badgeVariants',
             'buttonVariants',
             'containerVariants',
+            'headingVariants',
             'stackVariants',
+            'textVariants',
           ],
           allowConstantExport: true,
         },
       ],
     },
+  },
+  {
+    // Docs entries are data modules (`export default defineDoc({...})`), loaded
+    // through import.meta.glob. They are not component modules, so the Fast
+    // Refresh rule does not apply to them.
+    files: ['src/showcase/docs/*.docs.tsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
   },
   ...storybook.configs['flat/recommended'],
   prettier,

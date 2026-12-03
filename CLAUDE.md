@@ -13,6 +13,7 @@ pnpm format:check        # Prettier (check, used in CI)
 pnpm test                # Unit tests (vitest, jsdom, one-shot)
 pnpm test:watch          # Unit tests in watch mode
 pnpm tokens:build        # Rebuild design tokens (Style Dictionary)
+pnpm new:component Name  # Scaffold component, test, story and docs entry
 pnpm storybook           # Storybook dev server on :6006
 pnpm build-storybook     # Storybook production build
 ```
@@ -26,6 +27,7 @@ Run a single test file: `pnpm exec vitest run --project unit src/components/ui/B
 ```
 tokens/src/{primitives,semantic}/*.json  →  tokens/build.js (Style Dictionary)
                                         →  tokens/build/css/variables.css       (primitives + light, :root)
+                                        →  tokens/build/css/variables.light.css (light, [data-theme='light'], semantic only)
                                         →  tokens/build/css/variables.dark.css  (dark, [data-theme='dark'])
                                         →  tokens/build/js/tokens.{js,d.ts}     (names + values, both themes)
                                               ↓
@@ -62,6 +64,12 @@ Vitest is configured with two projects in `vite.config.ts`:
 - **`storybook`** — Playwright browser, runs Storybook component tests
 
 The `storybook` project needs Playwright's Chromium installed. `pnpm test` runs only `unit`.
+
+### Showcase and Docs Registry
+
+`src/App.tsx` is the showcase app (views in `src/showcase/views/`, hash routing in `src/showcase/route.ts`; heavy views are lazy-loaded). Component documentation is **data**: one `src/showcase/docs/<Name>.docs.tsx` per component, built with `defineDoc` (import it from `../registry/types`, not `../registry`, to avoid an import cycle). The registry (`src/showcase/registry/index.ts`) loads them with `import.meta.glob`; code snippets are generated from the same elements that render, so they cannot drift. `registry.test.ts` fails if a component module has no docs entry. Token documentation components live in `src/docs/tokens/` and are shared by the app and the Storybook MDX pages (`src/docs/*.mdx`). A new semantic color must be added to a group in `src/docs/tokens/data.ts`; a test fails until it is.
+
+Add a component with `pnpm new:component Name --group <Group> --dir <ui|layout|feedback|form>`: it creates the component, test, story and docs entry, and wires the export and the ESLint allowlist. Story titles use the same groups as the docs (`Forms/Input`, `Overlays/Dialog`, ...). Do not use a heading element with a fixed level inside a reusable component; use `Heading as=... size=...`.
 
 ### Other Agent Docs
 

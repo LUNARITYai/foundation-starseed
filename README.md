@@ -1,6 +1,24 @@
 # Foundation Starseed
 
-Foundation Starseed is a token-driven React design system built with TypeScript, Tailwind CSS 4, Storybook, and Vitest. It provides accessible, composable UI primitives backed by a Style Dictionary token pipeline.
+A token-driven React design system. Design decisions live in JSON; a build turns them into themes, Tailwind utilities, TypeScript data and accessible components. Change one variable and the whole system re-themes, live.
+
+[**Live showcase**](https://lunarityai.github.io/foundation-starseed/) · [**Storybook**](https://lunarityai.github.io/foundation-starseed/storybook/)
+
+| Light                                              | Dark                                             |
+| -------------------------------------------------- | ------------------------------------------------ |
+| ![Overview, light](docs/images/overview-light.png) | ![Overview, dark](docs/images/overview-dark.png) |
+
+## What is in it
+
+- **30 components** in seven groups (Typography, Layout, Actions, Forms, Data display, Feedback, Overlays), built on Radix primitives where behavior matters. Each has stories, unit tests and, for interactive ones, an axe check.
+- **Two-layer tokens.** Primitives (palette, type, spacing, radius, shadow, motion) and semantic roles (`background`, `primary`, `accent-strong`, ...) in light and dark. Components only use the semantic layer.
+- **Two runtime knobs.** `--ds-palette-accent-base` re-tints the whole accent scale; `--ds-radius-base` re-scales every radius. The showcase has a playground that sets them.
+- **Documented from source.** Token tables, contrast ratios, specimens and code snippets are generated from the token build and the components themselves, so the docs cannot go stale.
+- **Monochrome with one accent.** Ink and paper do the work; the accent (nebula cyan) marks focus, the active item and one call to action per view.
+
+| Components                                      | Tokens                                 |
+| ----------------------------------------------- | -------------------------------------- |
+| ![Components](docs/images/components-light.png) | ![Tokens](docs/images/tokens-dark.png) |
 
 ## Tech Stack
 
@@ -20,7 +38,7 @@ pnpm install
 pnpm dev
 ```
 
-Run `pnpm storybook` to inspect components in isolation on `http://localhost:6006`.
+`pnpm dev` opens the showcase. Run `pnpm storybook` to inspect components in isolation on `http://localhost:6006`.
 
 ## Scripts
 
@@ -37,6 +55,7 @@ Run `pnpm storybook` to inspect components in isolation on `http://localhost:600
 | `pnpm storybook`       | Start Storybook on port `6006`                         |
 | `pnpm build-storybook` | Build the static Storybook site                        |
 | `pnpm tokens:build`    | Rebuild design tokens from `tokens/src`                |
+| `pnpm new:component`   | Scaffold a component with test, story and docs entry   |
 
 `dev`, `build`, `test`, `test:watch`, `storybook` and `build-storybook` run `tokens:build` first (via `pre*` scripts), so a fresh clone needs no extra step.
 
@@ -46,7 +65,7 @@ Run `pnpm storybook` to inspect components in isolation on `http://localhost:600
 
 Token files in `tokens/src/` are the source of truth: `primitives/` (palette, typography, spacing, radius, shadow, motion) and `semantic/` (light and dark values for semantic colors). Running `pnpm tokens:build` generates:
 
-- `tokens/build/css/variables.css` (primitives + light theme) and `variables.dark.css` (dark theme) with `--ds-*` CSS variables
+- `tokens/build/css/variables.css` (primitives + light theme on `:root`), `variables.light.css` (light, on `[data-theme='light']`) and `variables.dark.css` (dark, on `[data-theme='dark']`) with `--ds-*` CSS variables
 - `tokens/build/js/tokens.{js,d.ts}` for JavaScript and TypeScript consumption
 
 Those variables are imported in `src/styles/globals.css` and mapped into Tailwind theme tokens such as `bg-primary`, `text-muted-foreground`, and `rounded-lg`.
@@ -55,11 +74,23 @@ Those variables are imported in `src/styles/globals.css` and mapped into Tailwin
 
 Components live in `src/components/` and follow the established `forwardRef + cva + cn()` pattern:
 
-- `src/components/ui` for primitives such as `Button`, `Input`, `Card`, and `Badge`
+- `src/components/ui` for primitives such as `Button`, `Input`, `Table`, and `Badge`
 - `src/components/layout` for layout primitives such as `Stack` and `Container`
 - `src/components/feedback` for status messaging such as `Alert`
 
 Each component is colocated with `Component.test.tsx` and `Component.stories.tsx`, and public exports are centralized in `src/components/index.ts`.
+
+## Extending the system
+
+**Add a component.** `pnpm new:component Callout --group Feedback --dir feedback` creates the component, test, story and showcase docs entry, adds the export to `src/components/index.ts` and the variants name to the ESLint allowlist. Then fill in the docs examples: the catalog picks the file up automatically, and a test fails if a component has no entry.
+
+**Add a token.** Add it to `tokens/src`, run `pnpm tokens:build`, and map it in `src/styles/globals.css`. A new semantic color also needs a group in `src/docs/tokens/data.ts`; a test fails until it has one.
+
+**Re-theme.** Edit `tokens/src/primitives/color.json` for a permanent change, or set `--ds-palette-accent-base` and `--ds-radius-base` on `<html>` at runtime.
+
+## Deployment
+
+`.github/workflows/deploy.yml` publishes the showcase at the site root and Storybook under `/storybook/` on every push to `main`. Enable it once under Settings > Pages > Source: GitHub Actions. Locally the app is served from `/`; the workflow sets `VITE_BASE` for the repository path.
 
 ### Path Alias
 
@@ -84,13 +115,16 @@ For UI changes, update stories and tests together.
 
 ```text
 src/
-  components/    UI, layout, and feedback components
-  lib/           Shared utilities such as `cn()`
+  components/    UI, layout, form and feedback components
+  docs/          Token documentation components (shared by the app and Storybook)
+  showcase/      The showcase app: views, playground, component docs registry
+  lib/           Shared utilities such as `cn()`, color math, shared styles
   styles/        Global styles and Tailwind theme mapping
   test/          Vitest setup
 tokens/
   src/           Token source files
   build/         Generated CSS variables and JS outputs
+scripts/         Component scaffold
 .storybook/      Storybook configuration
 ```
 

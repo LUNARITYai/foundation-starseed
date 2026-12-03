@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-This repository is a React 19 + TypeScript + Vite component library/design system. Source code lives in `src/`, with components grouped by domain in `src/components/ui`, `src/components/layout`, and `src/components/feedback`. Shared utilities are in `src/lib`, global styles in `src/styles`, and test setup in `src/test/setup.ts`. Static assets live in `public/` and `src/assets/`. Design tokens are built from `tokens/` (primitives and light/dark semantic layers in `tokens/src`, built by `tokens/build.js`); components use semantic Tailwind classes (`bg-primary`, `text-muted-foreground`), not raw `neutral-*`. Theme is `data-theme` on `<html>` (`useTheme`, `ThemeToggle`). Storybook configuration is in `.storybook/`, and production output is generated into `dist/`.
+This repository is a React 19 + TypeScript + Vite component library/design system. Source code lives in `src/`, with components grouped by domain in `src/components/ui`, `src/components/layout`, and `src/components/feedback`. Shared utilities are in `src/lib`, global styles in `src/styles`, and test setup in `src/test/setup.ts`. Static assets live in `public/` and `src/assets/`. Design tokens are built from `tokens/` (primitives and light/dark semantic layers in `tokens/src`, built by `tokens/build.js`); components use semantic Tailwind classes (`bg-primary`, `text-muted-foreground`), not raw `neutral-*`. Theme is `data-theme` on `<html>` (`useTheme`, `ThemeToggle`). The showcase app is `src/App.tsx` plus `src/showcase/`; per-component documentation is one `src/showcase/docs/<Name>.docs.tsx` (a test fails if a component has none), and token documentation components in `src/docs/tokens/` are shared with the Storybook MDX pages. A new semantic color needs a group in `src/docs/tokens/data.ts` (also test-guarded). Story titles use the docs groups (`Forms/Input`). Storybook configuration is in `.storybook/`, and production output is generated into `dist/`.
 
 ## Build, Test, and Development Commands
 
@@ -15,6 +15,7 @@ This repository is a React 19 + TypeScript + Vite component library/design syste
 - `pnpm test:watch`: run unit tests in watch mode.
 - `pnpm storybook`: start Storybook on port `6006`.
 - `pnpm build-storybook`: build the static Storybook site.
+- `pnpm new:component Name --group <Group> --dir <ui|layout|feedback|form>`: scaffold a component with its test, story and showcase docs entry, and wire the export and ESLint allowlist.
 - `pnpm tokens:build`: regenerate design tokens with Style Dictionary (run automatically before dev, build, test, storybook and build-storybook).
 - Variants functions exported next to components (`buttonVariants`, ...) must be listed in `allowExportNames` in `eslint.config.js`.
 

@@ -1,5 +1,7 @@
+import { ArrowUpRight } from 'lucide-react'
+
 import { cn } from '@/lib/utils'
-import { GITHUB_URL, STORYBOOK_URL } from '../links'
+import { GITHUB_URL, LUNARITY_URL, STORYBOOK_URL } from '../links'
 import { eyebrow, gutter } from './styles'
 
 const link =
@@ -15,12 +17,22 @@ export function Footer() {
           eyebrow,
         )}
       >
-        <p>
+        <p className="flex flex-wrap gap-y-1 whitespace-nowrap">
           <span className="text-foreground">Foundation Starseed</span>
           <span aria-hidden className="mx-2">
             /
           </span>
           MIT
+          <span aria-hidden className="mx-2">
+            /
+          </span>
+          <span>
+            Built by{' '}
+            <a href={LUNARITY_URL} className={cn(link, 'text-foreground')}>
+              LUNARITY
+              <ArrowUpRight aria-hidden className="ml-1 inline size-3" />
+            </a>
+          </span>
         </p>
         <nav aria-label="Project links" className="flex gap-6">
           <a href={GITHUB_URL} className={link}>

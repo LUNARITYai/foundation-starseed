@@ -1,0 +1,105 @@
+{
+  "color": {
+    "$type": "color",
+    "background": {
+      "$value": "{palette.neutral.0}",
+      "$description": "Page canvas."
+    },
+    "foreground": {
+      "$value": "{palette.neutral.950}",
+      "$description": "Default text and icons."
+    },
+    "surface": {
+      "$value": "{palette.neutral.0}",
+      "$description": "Raised surfaces: cards, dialogs, popovers."
+    },
+    "muted": {
+      "$value": "{palette.neutral.100}",
+      "$description": "Quiet fills: skeletons, code, hover rows."
+    },
+    "muted-foreground": {
+      "$value": "{palette.neutral.600}",
+      "$description": "Secondary text: descriptions, hints, placeholders."
+    },
+    "border": {
+      "$value": "{palette.neutral.200}",
+      "$description": "Hairline dividers and card edges."
+    },
+    "border-strong": {
+      "$value": "{palette.neutral.300}",
+      "$description": "Section rules and outlines that need more presence."
+    },
+    "input": {
+      "$value": "{palette.neutral.500}",
+      "$description": "Border of form controls. Meets 3:1 against the background."
+    },
+    "primary": {
+      "$value": "{palette.neutral.950}",
+      "$description": "Ink. Primary buttons, selected controls, tooltips."
+    },
+    "primary-foreground": {
+      "$value": "{palette.neutral.0}",
+      "$description": "Text and icons on primary."
+    },
+    "secondary": {
+      "$value": "{palette.neutral.100}",
+      "$description": "Secondary button fill."
+    },
+    "secondary-foreground": {
+      "$value": "{palette.neutral.900}",
+      "$description": "Text on secondary."
+    },
+    "accent": {
+      "$value": "{palette.accent.base}",
+      "$description": "Signal fill. At most one call to action per view."
+    },
+    "accent-foreground": {
+      "$value": "{palette.neutral.1000}",
+      "$description": "Text on accent. Always black: white fails contrast."
+    },
+    "accent-strong": {
+      "$value": "{palette.accent.600}",
+      "$description": "Accent for text, indicators and links. A darker step in the light theme."
+    },
+    "ring": {
+      "$value": "{palette.accent.600}",
+      "$description": "Focus ring."
+    },
+    "overlay": {
+      "$value": "color-mix(in srgb, {palette.neutral.1000} 60%, transparent)",
+      "$description": "Scrim behind modal surfaces."
+    },
+    "success": {
+      "$value": "{palette.status.success.600}",
+      "$description": "Positive status: icon, border and text."
+    },
+    "success-foreground": {
+      "$value": "{palette.neutral.0}",
+      "$description": "Text on a success fill."
+    },
+    "warning": {
+      "$value": "{palette.status.warning.600}",
+      "$description": "Cautionary status: icon, border and text."
+    },
+    "warning-foreground": {
+      "$value": "{palette.neutral.0}",
+      "$description": "Text on a warning fill."
+    },
+    "info": {
+      "$value": "{palette.status.info.600}",
+      "$description": "Informational status: icon, border and text."
+    },
+    "info-foreground": {
+      "$value": "{palette.neutral.0}",
+      "$description": "Text on an info fill."
+    },
+    "destructive": {
+      "$value": "{palette.status.destructive.600}",
+      "$description": "Errors and irreversible actions."
+    },
+    "destructive-foreground": {
+      "$value": "{palette.neutral.0}",
+      "$description": "Text on a destructive fill."
+    }
+  }
+}

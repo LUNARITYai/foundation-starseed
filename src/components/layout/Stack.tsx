@@ -14,8 +14,18 @@ const stackVariants = cva('flex', {
       2: 'gap-2',
       3: 'gap-3',
       4: 'gap-4',
+      5: 'gap-5',
       6: 'gap-6',
       8: 'gap-8',
+      10: 'gap-10',
+      12: 'gap-12',
+      16: 'gap-16',
+      20: 'gap-20',
+      24: 'gap-24',
+    },
+    wrap: {
+      true: 'flex-wrap',
+      false: 'flex-nowrap',
     },
     align: {
       start: 'items-start',
@@ -35,6 +45,7 @@ const stackVariants = cva('flex', {
     gap: 4,
     align: 'stretch',
     justify: 'start',
+    wrap: false,
   },
 })
 
@@ -42,12 +53,12 @@ type StackProps = HTMLAttributes<HTMLDivElement> &
   VariantProps<typeof stackVariants>
 
 const Stack = forwardRef<HTMLDivElement, StackProps>(
-  ({ className, direction, gap, align, justify, ...props }, ref) => {
+  ({ className, direction, gap, align, justify, wrap, ...props }, ref) => {
     return (
       <div
         ref={ref}
         className={cn(
-          stackVariants({ direction, gap, align, justify, className }),
+          stackVariants({ direction, gap, align, justify, wrap, className }),
         )}
         {...props}
       />

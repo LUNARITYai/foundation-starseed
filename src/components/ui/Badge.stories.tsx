@@ -1,15 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Badge } from './Badge'
 
+const variants = [
+  'default',
+  'secondary',
+  'outline',
+  'destructive',
+  'success',
+  'warning',
+  'info',
+] as const
+
 const meta = {
-  title: 'UI/Badge',
+  title: 'Data display/Badge',
   component: Badge,
   tags: ['autodocs'],
   argTypes: {
-    variant: {
-      control: 'select',
-      options: ['default', 'secondary', 'outline', 'destructive'],
-    },
+    variant: { control: 'select', options: variants },
   },
 } satisfies Meta<typeof Badge>
 
@@ -30,4 +37,28 @@ export const Outline: Story = {
 
 export const Destructive: Story = {
   args: { children: 'Error', variant: 'destructive' },
+}
+
+export const Success: Story = {
+  args: { children: 'Active', variant: 'success' },
+}
+
+export const Warning: Story = {
+  args: { children: 'Pending', variant: 'warning' },
+}
+
+export const Info: Story = {
+  args: { children: 'Beta', variant: 'info' },
+}
+
+export const Overview: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      {variants.map((variant) => (
+        <Badge key={variant} variant={variant}>
+          {variant}
+        </Badge>
+      ))}
+    </div>
+  ),
 }

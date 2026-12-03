@@ -1,0 +1,71 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Introduction" />
+
+# Foundation Starseed
+
+A token-driven React design system. Design decisions live in JSON, and a build
+turns them into themes, Tailwind utilities, TypeScript data and accessible
+components. Change a token and everything that depends on it follows, in the
+app, in the docs and in these stories.
+
+Use the toolbar above to switch between the light and dark theme. Both are a
+second set of values for the same token names; no component knows which one is
+active.
+
+## The pipeline
+
+```text
+tokens/src/*.json  ->  Style Dictionary  ->  CSS variables     (--ds-*)
+                                         ->  tokens.js / .d.ts  (docs, tooling)
+                                                  |
+                    src/styles/globals.css  @theme  maps --ds-* to Tailwind
+                                                  |
+                    components use semantic classes: bg-primary, text-muted-foreground
+```
+
+Tokens come in two layers. **Primitives** hold raw values (a neutral scale, an
+accent scale, type, spacing, radius, shadow, motion) and are emitted once.
+**Semantic tokens** (`background`, `primary`, `accent-strong`, `ring`, ...) give
+those values roles, and exist once per theme. Components only ever use the
+semantic layer.
+
+## Two knobs
+
+The accent scale is derived from one variable, `--ds-palette-accent-base`, and
+every radius step except `none` and `full` is a multiple of `--ds-radius-base`.
+Overriding either on `<html>` re-themes the whole system at runtime. The live
+app has a playground that does exactly that.
+
+## Principles
+
+- **Monochrome, one accent.** Primary is ink, not a hue. The accent appears on
+  focus, the active navigation indicator, link hover and one call to action per
+  view.
+- **Depth is a line.** Borders and surface contrast, not shadows. Shadows are
+  reserved for what floats.
+- **Accessible by default.** Radix behavior, visible focus, measured contrast
+  and an axe check in the tests of interactive components. In this Storybook an
+  accessibility violation fails the story.
+- **Documented from source.** Token tables and specimens are generated from the
+  token build and the library, so they cannot go stale.
+
+## Where to look
+
+- **Tokens** documents every color, type style, space, radius, shadow and motion
+  token, with live values.
+- Components are grouped as in the app's catalog: Typography, Layout, Actions,
+  Forms, Data display, Feedback and Overlays. Each has stories for its variants
+  and states.
+
+## Adding things
+
+**A component.** Create `Name.tsx`, `Name.stories.tsx` and `Name.test.tsx` in
+`src/components/<group>/`, re-export it from `src/components/index.ts`, and add
+`src/showcase/docs/Name.docs.tsx`. The app's catalog picks it up
+automatically, and a test fails if a component has no docs entry.
+`pnpm new:component Name` scaffolds all of it.
+
+**A token.** Add it to `tokens/src`, run `pnpm tokens:build`, and map it in
+`globals.css` with one line. See the Colors page for how a new semantic color is
+grouped in the docs.

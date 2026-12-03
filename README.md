@@ -1,73 +1,148 @@
-# React + TypeScript + Vite
+# Foundation Starseed
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A token-driven React design system. Design decisions live in JSON; a build turns them into themes, Tailwind utilities, TypeScript data and accessible components. Change one variable and the whole system re-themes, live.
 
-Currently, two official plugins are available:
+[**Live showcase**](https://lunarityai.github.io/foundation-starseed/) · [**Storybook**](https://lunarityai.github.io/foundation-starseed/storybook/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Light                                              | Dark                                             |
+| -------------------------------------------------- | ------------------------------------------------ |
+| ![Overview, light](docs/images/overview-light.png) | ![Overview, dark](docs/images/overview-dark.png) |
 
-## React Compiler
+## What is in it
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **30 components** in seven groups (Typography, Layout, Actions, Forms, Data display, Feedback, Overlays), built on Radix primitives where behavior matters. Each has stories, unit tests and, for interactive ones, an axe check.
+- **Two-layer tokens.** Primitives (palette, type, spacing, radius, shadow, motion) and semantic roles (`background`, `primary`, `accent-strong`, ...) in light and dark. Components only use the semantic layer.
+- **Two runtime knobs.** `--ds-palette-accent-base` re-tints the whole accent scale; `--ds-radius-base` re-scales every radius. The showcase has a playground that sets them.
+- **Documented from source.** Token tables, contrast ratios, specimens and code snippets are generated from the token build and the components themselves, so the docs cannot go stale.
+- **Monochrome with one accent.** Ink and paper do the work; the accent (nebula cyan) marks focus, the active item and one call to action per view.
 
-## Expanding the ESLint configuration
+| Components                                      | Tokens                                 |
+| ----------------------------------------------- | -------------------------------------- |
+| ![Components](docs/images/components-light.png) | ![Tokens](docs/images/tokens-dark.png) |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- [React 19](https://react.dev/) + [TypeScript 5.9](https://www.typescriptlang.org/)
+- [Vite 7](https://vite.dev/) for dev and production builds
+- [Tailwind CSS 4](https://tailwindcss.com/) with `@theme` token mapping
+- [Style Dictionary 5](https://styledictionary.com/) for token compilation
+- [CVA](https://cva.style/docs) for type-safe component variants
+- [Radix](https://www.radix-ui.com/primitives) primitives and [shadcn/ui](https://ui.shadcn.com/) conventions for interactive components
+- [Storybook 10](https://storybook.js.org/) for component development and docs
+- [Vitest 4](https://vitest.dev/) + [Testing Library](https://testing-library.com/) for tests
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Getting Started
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+corepack enable
+pnpm install
+pnpm dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+`pnpm dev` opens the showcase. Run `pnpm storybook` to inspect components in isolation on `http://localhost:6006`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Command                | Description                                            |
+| ---------------------- | ------------------------------------------------------ |
+| `pnpm dev`             | Start the Vite dev server                              |
+| `pnpm build`           | Run TypeScript checks and create the production bundle |
+| `pnpm preview`         | Preview the built app locally                          |
+| `pnpm lint`            | Run ESLint across the repository                       |
+| `pnpm format`          | Format the repository with Prettier                    |
+| `pnpm format:check`    | Check formatting without writing (used in CI)          |
+| `pnpm test`            | Run unit tests once with Vitest                        |
+| `pnpm test:watch`      | Run unit tests in watch mode                           |
+| `pnpm storybook`       | Start Storybook on port `6006`                         |
+| `pnpm build-storybook` | Build the static Storybook site                        |
+| `pnpm tokens:build`    | Rebuild design tokens from `tokens/src`                |
+| `pnpm new:component`   | Scaffold a component with test, story and docs entry   |
+
+`dev`, `build`, `test`, `test:watch`, `storybook` and `build-storybook` run `tokens:build` first (via `pre*` scripts), so a fresh clone needs no extra step.
+
+## Architecture
+
+### Design Token Pipeline
+
+Token files in `tokens/src/` are the source of truth: `primitives/` (palette, typography, spacing, radius, shadow, motion) and `semantic/` (light and dark values for semantic colors). Running `pnpm tokens:build` generates:
+
+- `tokens/build/css/variables.css` (primitives + light theme on `:root`), `variables.light.css` (light, on `[data-theme='light']`) and `variables.dark.css` (dark, on `[data-theme='dark']`) with `--ds-*` CSS variables
+- `tokens/build/js/tokens.{js,d.ts}` for JavaScript and TypeScript consumption
+
+Those variables are imported in `src/styles/globals.css` and mapped into Tailwind theme tokens such as `bg-primary`, `text-muted-foreground`, and `rounded-lg`.
+
+### Component Pattern
+
+Components live in `src/components/` and follow the established `forwardRef + cva + cn()` pattern:
+
+- `src/components/ui` for primitives such as `Button`, `Input`, `Table`, and `Badge`
+- `src/components/layout` for layout primitives such as `Stack` and `Container`
+- `src/components/feedback` for status messaging such as `Alert`
+
+Each component is colocated with `Component.test.tsx` and `Component.stories.tsx`, and public exports are centralized in `src/components/index.ts`.
+
+### Radix and shadcn/ui
+
+The system mixes its own components with ones built on [Radix](https://www.radix-ui.com/primitives) and laid out the [shadcn/ui](https://ui.shadcn.com/) way. Of the 30 component modules:
+
+| Basis                                | Components                                                                                                              |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Radix primitive, shadcn/ui structure | Accordion, Avatar, Checkbox, Dialog, DropdownMenu, Label, Popover, RadioGroup, Select, Separator, Switch, Tabs, Tooltip |
+| shadcn/ui structure without Radix    | Skeleton, Textarea, Toaster (on [Sonner](https://sonner.emilkowal.ski/))                                                |
+| Written for this system              | Alert, Badge, Button, Card, Container, Field, Heading, Input, Kbd, Progress, Stack, Table, Text, ThemeToggle            |
+
+Radix supplies keyboard behavior, focus management and ARIA wiring. The look is this system's own: semantic tokens and the shared rules in `src/lib/styles.ts`. `Button` also uses Radix `Slot` for `asChild`.
+
+Files that follow shadcn/ui have lowercase names (`dialog.tsx`); the system's own use PascalCase (`Button.tsx`). `components.json` is set up for adding more with the shadcn CLI; export them from `src/components/index.ts` and give each a story, a test and a docs entry.
+
+## Extending the system
+
+**Add a component.** `pnpm new:component Callout --group Feedback --dir feedback` creates the component, test, story and showcase docs entry, adds the export to `src/components/index.ts` and the variants name to the ESLint allowlist. Then fill in the docs examples: the catalog picks the file up automatically, and a test fails if a component has no entry.
+
+**Add a token.** Add it to `tokens/src`, run `pnpm tokens:build`, and map it in `src/styles/globals.css`. A new semantic color also needs a group in `src/docs/tokens/data.ts`; a test fails until it has one.
+
+**Re-theme.** Edit `tokens/src/primitives/color.json` for a permanent change, or set `--ds-palette-accent-base` and `--ds-radius-base` on `<html>` at runtime.
+
+## Deployment
+
+`.github/workflows/deploy.yml` publishes the showcase at the site root and Storybook under `/storybook/` on every push to `main`. Enable it once under Settings > Pages > Source: GitHub Actions. Locally the app is served from `/`; the workflow sets `VITE_BASE` for the repository path.
+
+### Path Alias
+
+Use `@/` for imports from `src/`, configured in `vite.config.ts` and `tsconfig.app.json`.
+
+## Testing
+
+Vitest is configured with:
+
+- a `unit` project using `jsdom` and Testing Library
+- a `storybook` browser project using Playwright
+
+Run a single unit test file with:
+
+```bash
+pnpm exec vitest run --project unit src/components/ui/Button.test.tsx
 ```
+
+For UI changes, update stories and tests together.
+
+## Project Structure
+
+```text
+src/
+  components/    UI, layout, form and feedback components
+  docs/          Token documentation components (shared by the app and Storybook)
+  showcase/      The showcase app: views, playground, component docs registry
+  lib/           Shared utilities such as `cn()`, color math, shared styles
+  styles/        Global styles and Tailwind theme mapping
+  test/          Vitest setup
+tokens/
+  src/           Token source files
+  build/         Generated CSS variables and JS outputs
+scripts/         Component scaffold
+.storybook/      Storybook configuration
+```
+
+## License
+
+MIT

@@ -1,0 +1,79 @@
+{
+  "palette": {
+    "neutral": {
+      "$type": "color",
+      "0": { "$value": "#FFFFFF" },
+      "50": { "$value": "#FAFAFA" },
+      "100": { "$value": "#F5F5F5" },
+      "200": { "$value": "#E5E5E5" },
+      "300": { "$value": "#D4D4D4" },
+      "400": { "$value": "#A3A3A3" },
+      "500": { "$value": "#737373" },
+      "600": { "$value": "#525252" },
+      "700": { "$value": "#404040" },
+      "800": { "$value": "#262626" },
+      "900": { "$value": "#171717" },
+      "950": { "$value": "#0A0A0A" },
+      "1000": { "$value": "#000000" }
+    },
+    "accent": {
+      "$type": "color",
+      "$description": "Every step derives from `base` at runtime via color-mix() in OKLCH, so overriding --ds-palette-accent-base on <html> re-tints the whole scale. These values are emitted as live var()/color-mix() expressions, never flattened to hex.",
+      "base": {
+        "$value": "#19C3D6",
+        "$description": "Nebula cyan. The single knob: override this variable to re-tint everything."
+      },
+      "50": {
+        "$value": "color-mix(in oklch, {palette.accent.base} 8%, white)"
+      },
+      "100": {
+        "$value": "color-mix(in oklch, {palette.accent.base} 16%, white)"
+      },
+      "200": {
+        "$value": "color-mix(in oklch, {palette.accent.base} 32%, white)"
+      },
+      "300": {
+        "$value": "color-mix(in oklch, {palette.accent.base} 52%, white)"
+      },
+      "400": {
+        "$value": "color-mix(in oklch, {palette.accent.base} 76%, white)"
+      },
+      "500": { "$value": "{palette.accent.base}" },
+      "600": {
+        "$value": "color-mix(in oklch, {palette.accent.base} 72%, black)"
+      },
+      "700": {
+        "$value": "color-mix(in oklch, {palette.accent.base} 56%, black)"
+      },
+      "800": {
+        "$value": "color-mix(in oklch, {palette.accent.base} 40%, black)"
+      },
+      "900": {
+        "$value": "color-mix(in oklch, {palette.accent.base} 26%, black)"
+      }
+    },
+    "status": {
+      "$type": "color",
+      "success": {
+        "400": { "$value": "#4ADE80" },
+        "500": { "$value": "#22C55E" },
+        "600": { "$value": "#15803D" }
+      },
+      "warning": {
+        "400": { "$value": "#FBBF24" },
+        "500": { "$value": "#F59E0B" },
+        "600": { "$value": "#B45309" }
+      },
+      "info": {
+        "400": { "$value": "#60A5FA" },
+        "500": { "$value": "#3B82F6" },
+        "600": { "$value": "#1D4ED8" }
+      },
+      "destructive": {
+        "400": { "$value": "#F87171" },
+        "500": { "$value": "#EF4444" },
+        "600": { "$value": "#B91C1C" }
+      }
+    }
+  }
+}

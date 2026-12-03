@@ -1,0 +1,41 @@
+/**
+ * Shared interaction rules. Decided once here so every control looks and
+ * behaves alike; components compose these with cn() instead of re-stating them.
+ *
+ * Control heights:  sm h-8 (32px) · default h-10 (40px) · lg h-12 (48px)
+ * Control padding:  px-3 for fields, px-4 for buttons (px-3 / px-6 at sm / lg)
+ * Radius:           rounded-md on controls, rounded-lg on surfaces
+ * Motion:           colors change over `duration-fast` on the default easing
+ */
+
+/** Accent focus ring with an offset, for anything focusable. */
+export const focusRing =
+  'outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+
+/** Disabled treatment shared by every control. */
+export const disabledState = 'disabled:cursor-not-allowed disabled:opacity-50'
+
+/** Transition used for hover and state changes on controls. */
+export const controlTransition = 'transition-colors duration-fast'
+
+/** Text-entry surface shared by Input, Textarea and the Select trigger. */
+export const fieldControl = [
+  'w-full rounded-md border border-input bg-transparent px-3 text-sm',
+  'placeholder:text-muted-foreground',
+  'aria-[invalid=true]:border-destructive',
+  controlTransition,
+  focusRing,
+  disabledState,
+].join(' ')
+
+/** Floating surface shared by dialog, popover-like menus and select content. */
+export const floatingSurface =
+  'border border-border bg-popover text-popover-foreground shadow-md'
+
+/** Open / close animation for floating Radix content. */
+export const floatingMotion =
+  'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2'
+
+/** Row inside a menu or listbox. */
+export const menuItem =
+  'relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors duration-fast focus:bg-muted focus:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0'

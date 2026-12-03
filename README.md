@@ -27,6 +27,7 @@ A token-driven React design system. Design decisions live in JSON; a build turns
 - [Tailwind CSS 4](https://tailwindcss.com/) with `@theme` token mapping
 - [Style Dictionary 5](https://styledictionary.com/) for token compilation
 - [CVA](https://cva.style/docs) for type-safe component variants
+- [Radix](https://www.radix-ui.com/primitives) primitives and [shadcn/ui](https://ui.shadcn.com/) conventions for interactive components
 - [Storybook 10](https://storybook.js.org/) for component development and docs
 - [Vitest 4](https://vitest.dev/) + [Testing Library](https://testing-library.com/) for tests
 
@@ -79,6 +80,20 @@ Components live in `src/components/` and follow the established `forwardRef + cv
 - `src/components/feedback` for status messaging such as `Alert`
 
 Each component is colocated with `Component.test.tsx` and `Component.stories.tsx`, and public exports are centralized in `src/components/index.ts`.
+
+### Radix and shadcn/ui
+
+The system mixes its own components with ones built on [Radix](https://www.radix-ui.com/primitives) and laid out the [shadcn/ui](https://ui.shadcn.com/) way. Of the 30 component modules:
+
+| Basis                                | Components                                                                                                              |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Radix primitive, shadcn/ui structure | Accordion, Avatar, Checkbox, Dialog, DropdownMenu, Label, Popover, RadioGroup, Select, Separator, Switch, Tabs, Tooltip |
+| shadcn/ui structure without Radix    | Skeleton, Textarea, Toaster (on [Sonner](https://sonner.emilkowal.ski/))                                                |
+| Written for this system              | Alert, Badge, Button, Card, Container, Field, Heading, Input, Kbd, Progress, Stack, Table, Text, ThemeToggle            |
+
+Radix supplies keyboard behavior, focus management and ARIA wiring. The look is this system's own: semantic tokens and the shared rules in `src/lib/styles.ts`. `Button` also uses Radix `Slot` for `asChild`.
+
+Files that follow shadcn/ui have lowercase names (`dialog.tsx`); the system's own use PascalCase (`Button.tsx`). `components.json` is set up for adding more with the shadcn CLI; export them from `src/components/index.ts` and give each a story, a test and a docs entry.
 
 ## Extending the system
 

@@ -52,3 +52,17 @@ Monochrome with one accent. Primary is ink; the accent marks focus, the active i
 ## Style
 
 Prettier (single quotes, no semicolons, trailing commas) via `pnpm format`. Commit subjects are short and imperative.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues for `LUNARITYai/foundation-starseed`, used through the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.

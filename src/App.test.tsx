@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it } from 'vitest'
 import { expectNoAxeViolations } from '@/test/axe'
 import { VIEWS } from '@/showcase/route'
+import { site } from '@/site'
 import App from './App'
 
 const go = (view: string) =>
@@ -62,9 +63,7 @@ describe('App', () => {
   it('switches view when the hash changes, and updates the title', async () => {
     render(<App />)
     go('tokens')
-    await waitFor(() =>
-      expect(document.title).toBe('Tokens · Foundation Starseed'),
-    )
+    await waitFor(() => expect(document.title).toBe(`Tokens · ${site.name}`))
     expect(
       await screen.findByRole(
         'heading',

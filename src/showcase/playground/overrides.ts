@@ -9,8 +9,10 @@
  */
 
 import { normalizeHex, readableForeground } from '@/lib/color'
+import { site } from '@/site'
 
-export const STORAGE_KEY = 'starseed.playground'
+// Namespaced: sites published under one origin share localStorage.
+export const STORAGE_KEY = `${site.shortName.toLowerCase()}.playground`
 
 export const VAR_ACCENT = '--ds-palette-accent-base'
 export const VAR_ACCENT_FOREGROUND = '--ds-color-accent-foreground'

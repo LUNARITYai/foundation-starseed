@@ -19,3 +19,7 @@ _Avoid_: UI kit, component library
 **Showcase**:
 The app that documents the design system from its own source: overview, component catalog, example and tokens.
 _Avoid_: Demo, docs site
+
+**Site configuration**:
+The one place that names the design system, its author and its links; the showcase, the page metadata and Storybook read from it.
+_Avoid_: Settings, branding file

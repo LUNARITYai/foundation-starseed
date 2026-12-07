@@ -2,7 +2,7 @@
 
 For adopters: work through these steps in order to turn your copy of the starter into your own design system. The showcase stays, as your documentation. You may remove all of LUNARITY's branding; only the [`LICENSE`](../LICENSE) notice has to stay.
 
-Start from a repository of your own, created with **Use this template** on GitHub, then clone it and run `pnpm install` (the [README](../README.md#getting-started) states the Node version). The `gh` commands below are optional and need the [GitHub CLI](https://cli.github.com/), run inside your clone.
+Start from a repository of your own, created with **Use this template** on GitHub, then clone it and run `pnpm install` (it needs Node.js `^22.13.0 || >=24`, see the [README](../README.md#getting-started)). The `gh` commands below are optional and need the [GitHub CLI](https://cli.github.com/), run inside your clone.
 
 ## 1. Edit the site configuration
 

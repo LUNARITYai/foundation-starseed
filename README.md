@@ -41,7 +41,7 @@ Then follow [**Make it yours**](docs/make-it-yours.md) to rebrand the design sys
 
 ## Getting Started
 
-You need Node.js 22.12 or newer; `.nvmrc` selects 22, the version CI uses. `pnpm install` stops on an unsupported version. Some development tools also reject 22.12 and 23, so use a current 22 release or 24 and later.
+You need Node.js 22.13 or a later 22 release, or 24 and newer; `.nvmrc` selects 22, the version CI uses. `pnpm install` stops on an unsupported version.
 
 ```bash
 corepack enable

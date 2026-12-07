@@ -22,6 +22,12 @@ Designed and built by [LUNARITY](https://lunarity.ai), an AI-native Software Eng
 | ----------------------------------------------- | -------------------------------------- |
 | ![Components](docs/images/components-light.png) | ![Tokens](docs/images/tokens-dark.png) |
 
+## Use it as a starter
+
+Click **Use this template** on GitHub to get a repository of your own. The copy is yours: it gets no updates from this one. If you want a later change, port its [CHANGELOG](CHANGELOG.md) entry by hand.
+
+Then follow [**Make it yours**](docs/make-it-yours.md) to rebrand the design system and its showcase.
+
 ## Tech Stack
 
 - [React 19](https://react.dev/) + [TypeScript 5.9](https://www.typescriptlang.org/)
@@ -34,6 +40,8 @@ Designed and built by [LUNARITY](https://lunarity.ai), an AI-native Software Eng
 - [Vitest 4](https://vitest.dev/) + [Testing Library](https://testing-library.com/) for tests
 
 ## Getting Started
+
+You need Node.js 22.13 or a later 22 release, or 24 and newer; `.nvmrc` selects 22, the version CI uses. `pnpm install` stops on an unsupported version.
 
 ```bash
 corepack enable
@@ -108,7 +116,7 @@ Files that follow shadcn/ui have lowercase names (`dialog.tsx`); the system's ow
 
 ## Deployment
 
-`.github/workflows/deploy.yml` publishes the showcase at the site root and Storybook under `/storybook/` on every push to `main`. Enable it once under Settings > Pages > Source: GitHub Actions. Locally the app is served from `/`; the workflow sets `VITE_BASE` for the repository path.
+`.github/workflows/deploy.yml` publishes the showcase at the site root and Storybook under `/storybook/` on every push to `main`. Enable it once under Settings > Pages > Source: GitHub Actions. In a copy of the starter the workflow is skipped until you also set the repository variable `DEPLOY_PAGES` to `true` (Settings > Secrets and variables > Actions > Variables). Locally the app is served from `/`; the workflow sets `VITE_BASE` for the repository path.
 
 ### Path Alias
 

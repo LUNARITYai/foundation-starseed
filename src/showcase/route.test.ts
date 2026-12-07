@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { site } from '@/site'
 import { documentTitle, hrefFor, parseHash } from './route'
 
 describe('parseHash', () => {
@@ -41,7 +42,7 @@ describe('hrefFor', () => {
 
 describe('documentTitle', () => {
   it('names the project on the overview and prefixes other views', () => {
-    expect(documentTitle('overview')).toBe('Foundation Starseed')
-    expect(documentTitle('example')).toBe('Example · Foundation Starseed')
+    expect(documentTitle('overview')).toBe(site.name)
+    expect(documentTitle('example')).toBe(`Example · ${site.name}`)
   })
 })

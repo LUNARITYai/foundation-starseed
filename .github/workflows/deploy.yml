@@ -2,6 +2,7 @@ name: Deploy
 
 # Publishes the showcase app at the site root and Storybook under /storybook/.
 # One-time setup: Settings > Pages > Build and deployment > Source: GitHub Actions.
+# Outside LUNARITYai/foundation-starseed, also set the repository variable DEPLOY_PAGES to true.
 
 on:
   push:
@@ -19,6 +20,8 @@ concurrency:
 
 jobs:
   build:
+    # Opt-in for copies of the starter. `deploy` needs this job, so it is skipped too.
+    if: github.repository == 'LUNARITYai/foundation-starseed' || vars.DEPLOY_PAGES == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

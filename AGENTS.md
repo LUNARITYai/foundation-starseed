@@ -15,6 +15,7 @@ Foundation Starseed is a token-driven React design system with a showcase app an
 - `src/showcase/`: the app behind `src/App.tsx` (views, hash routing, playground, docs registry).
 - `src/docs/`: token documentation components, shared by the app and the Storybook MDX pages (`*.mdx`).
 - `tokens/src/`: token sources, built by `tokens/build.js` into the gitignored `tokens/build/`.
+- The project name and links come from `src/site.ts`; `src/site.test.ts` fails if they are written out elsewhere in the code.
 - `@/` resolves to `src/` (set in both `vite.config.ts` and `tsconfig.app.json`).
 
 ## Components

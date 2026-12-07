@@ -2,9 +2,10 @@ import { Github, SlidersHorizontal, Sparkle } from 'lucide-react'
 
 import { Button, ThemeToggle } from '@/components'
 import { cn } from '@/lib/utils'
+import { site } from '@/site'
 import { usePlayground } from '../playground/context'
 import { PLAYGROUND_PANEL_ID } from '../playground/Playground'
-import { GITHUB_URL, STORYBOOK_URL } from '../links'
+import { STORYBOOK_URL } from '../links'
 import { VIEWS, hrefFor, type ViewId } from '../route'
 import { gutter } from './styles'
 
@@ -15,9 +16,8 @@ function Wordmark() {
       className="flex items-center gap-2 rounded-sm text-sm font-semibold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       <Sparkle aria-hidden className="size-4 fill-foreground" />
-      <span>
-        <span className="hidden sm:inline">Foundation </span>Starseed
-      </span>
+      <span className="sm:hidden">{site.shortName}</span>
+      <span className="hidden sm:inline">{site.name}</span>
     </a>
   )
 }
@@ -91,7 +91,7 @@ export function Header({ current }: { current: ViewId }) {
             </Button>
           )}
           <Button asChild variant="ghost" size="sm" className="size-8 px-0">
-            <a href={GITHUB_URL} aria-label="GitHub repository">
+            <a href={site.repositoryUrl} aria-label="GitHub repository">
               <Github aria-hidden />
             </a>
           </Button>

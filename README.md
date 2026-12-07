@@ -35,6 +35,8 @@ Designed and built by [LUNARITY](https://lunarity.ai), an AI-native Software Eng
 
 ## Getting Started
 
+You need Node.js 22.12 or newer; `.nvmrc` selects 22, the version CI uses. `pnpm install` stops on an unsupported version. Some development tools also reject 22.12 and 23, so use a current 22 release or 24 and later.
+
 ```bash
 corepack enable
 pnpm install

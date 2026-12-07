@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
+import { site } from '@/site'
+
 export const VIEWS = [
   { id: 'overview', label: 'Overview', title: 'Overview' },
   { id: 'components', label: 'Components', title: 'Components' },
@@ -36,9 +38,7 @@ export function hrefFor(view: ViewId, anchor?: string): string {
 
 export function documentTitle(view: ViewId): string {
   const { title } = VIEWS.find((v) => v.id === view)!
-  return view === 'overview'
-    ? 'Foundation Starseed'
-    : `${title} · Foundation Starseed`
+  return view === 'overview' ? site.name : `${title} · ${site.name}`
 }
 
 function subscribe(onChange: () => void) {

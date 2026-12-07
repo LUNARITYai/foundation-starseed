@@ -24,6 +24,7 @@ import {
 } from '@/components'
 import { semanticColor, tokenCounts } from '@/docs/tokens/data'
 import { cn } from '@/lib/utils'
+import { site } from '@/site'
 import { usePlayground } from '../playground/context'
 import { docCount, groupCount } from '../registry/count'
 import { hrefFor } from '../route'
@@ -49,7 +50,7 @@ function Hero() {
         <span aria-hidden className="mx-2">
           /
         </span>
-        Foundation Starseed
+        {site.name}
       </p>
       <h1
         id="hero-title"

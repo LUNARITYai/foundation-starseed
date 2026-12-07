@@ -12,7 +12,7 @@ type Story = StoryObj<typeof meta>
 
 const HorizontalExample = () => (
   <div className="w-72">
-    <p className="text-sm font-medium">Foundation Starseed</p>
+    <p className="text-sm font-medium">Design system</p>
     <p className="text-sm text-muted-foreground">Token-driven components.</p>
     <Separator className="my-4" />
     <p className="text-sm">Below the line.</p>

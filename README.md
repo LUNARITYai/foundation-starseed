@@ -108,7 +108,7 @@ Files that follow shadcn/ui have lowercase names (`dialog.tsx`); the system's ow
 
 ## Deployment
 
-`.github/workflows/deploy.yml` publishes the showcase at the site root and Storybook under `/storybook/` on every push to `main`. Enable it once under Settings > Pages > Source: GitHub Actions. Locally the app is served from `/`; the workflow sets `VITE_BASE` for the repository path.
+`.github/workflows/deploy.yml` publishes the showcase at the site root and Storybook under `/storybook/` on every push to `main`. Enable it once under Settings > Pages > Source: GitHub Actions. In a copy of the starter the workflow is skipped until you also set the repository variable `DEPLOY_PAGES` to `true` (Settings > Secrets and variables > Actions > Variables). Locally the app is served from `/`; the workflow sets `VITE_BASE` for the repository path.
 
 ### Path Alias
 

@@ -53,16 +53,23 @@ gh label create ready-for-human --color 1d76db --description "Requires human imp
 
 These are settings of your repository on GitHub; a copy does not inherit them.
 
-**Change:**
+**Change, to turn on deploys** (skip this if you don't want to publish the showcase yet):
 
 1. **Settings > Pages > Build and deployment > Source:** choose **GitHub Actions**. A private repository needs a paid GitHub plan for Pages.
 2. **Settings > Secrets and variables > Actions > Variables:** add the repository variable `DEPLOY_PAGES` with the value `true`, or run `gh variable set DEPLOY_PAGES --body true`. Until then the deploy workflow is skipped.
-3. In `.github/workflows/deploy.yml`, remove the exception for the starter's own repository: make the job condition `if: vars.DEPLOY_PAGES == 'true'`, and shorten the last comment line at the top to `# Also set the repository variable DEPLOY_PAGES to true.`
-4. In the repository's security settings (**Settings > Advanced Security**), enable **Private vulnerability reporting**. `SECURITY.md` sends reporters there. GitHub offers it for public repositories only, so in a private one, rewrite `SECURITY.md` to name a channel you do read.
+3. Only if your site is served from the root of its domain (a custom domain, or a repository named `<owner>.github.io`): in `.github/workflows/deploy.yml`, set `VITE_BASE: /`. As shipped, the workflow always builds for `/<repository>/`, and at a root address the showcase would not find its scripts and styles. Set a custom domain under **Settings > Pages**, and use its address as `siteUrl` in `src/site.ts`.
 
-If you don't want to publish the showcase yet, do only the last two.
+**Change, for vulnerability reports:** `SECURITY.md` sends reporters to GitHub's private vulnerability reporting, which GitHub offers for public repositories only.
 
-**Verify:** push to `main`, or run `gh workflow run deploy.yml`. The Deploy run succeeds (not "skipped"), and your `siteUrl` shows the showcase, with Storybook under `storybook/`. `gh api "repos/{owner}/{repo}/private-vulnerability-reporting"` prints `{"enabled":true}`.
+- In a public repository, enable **Private vulnerability reporting** in the security settings (**Settings > Advanced Security**).
+- In a private one, rewrite `SECURITY.md` to name a channel you do read.
+
+**Clean up a leftover.** Deploys don't depend on this, and it applies even if you don't publish. `.github/workflows/deploy.yml` still names the starter's own repository, which always deploys: make the job condition `if: vars.DEPLOY_PAGES == 'true'`, and shorten the last comment line at the top to `# Also set the repository variable DEPLOY_PAGES to true.`
+
+**Verify:**
+
+- Deploys: push to `main`, or run `gh workflow run deploy.yml`. The Deploy run succeeds (not "skipped"), and your `siteUrl` shows the showcase, styled, with Storybook under `storybook/`. If you skipped deploys, the run shows as skipped.
+- Vulnerability reports: in a public repository, `gh api "repos/{owner}/{repo}/private-vulnerability-reporting"` prints `{"enabled":true}`. In a private one, `SECURITY.md` names your channel and no longer mentions GitHub private vulnerability reporting.
 
 ## 6. Rewrite the README
 

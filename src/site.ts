@@ -8,6 +8,12 @@ export const site = {
   name: 'Foundation Starseed',
   /** Shown instead of the name where space is narrow. */
   shortName: 'Starseed',
+  /** What search results say about the site. */
+  description:
+    'A token-driven React design system: JSON tokens become themes, Tailwind utilities and accessible components. Re-theme it live.',
+  /** The shorter text shown in link previews. */
+  shareDescription:
+    'Design decisions, as code. A token-driven React design system with live theming.',
   author: {
     name: 'LUNARITY',
     url: 'https://lunarity.ai',

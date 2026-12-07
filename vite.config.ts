@@ -6,37 +6,18 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { playwright } from '@vitest/browser-playwright'
-import { site } from './src/site'
+import { fillSiteMetadata } from './src/siteMetadata'
 
 const dirname =
   typeof __dirname !== 'undefined'
     ? __dirname
     : path.dirname(fileURLToPath(import.meta.url))
 
-const escapeHtml = (text: string) =>
-  text
-    .replaceAll('&', '&amp;')
-    .replaceAll('"', '&quot;')
-    .replaceAll('<', '&lt;')
-
-/** Fills the %SITE_*% placeholders in index.html from the site configuration. */
-function siteMetadata(): Plugin {
-  const values = {
-    '%SITE_NAME%': site.name,
-    '%SITE_AUTHOR%': site.author.name,
-    // Link previews need an absolute URL; the image is public/og.png.
-    '%SITE_OG_IMAGE%': `${site.siteUrl.replace(/\/?$/, '/')}og.png`,
-  }
-  return {
-    name: 'site-metadata',
-    transformIndexHtml: (html) =>
-      Object.entries(values).reduce(
-        (result, [placeholder, value]) =>
-          result.replaceAll(placeholder, () => escapeHtml(value)),
-        html,
-      ),
-  }
-}
+/** Fills index.html from the site configuration. */
+const siteMetadata = (): Plugin => ({
+  name: 'site-metadata',
+  transformIndexHtml: fillSiteMetadata,
+})
 
 export default defineConfig({
   // GitHub Pages serves the site under /<repo>/. The deploy workflow sets

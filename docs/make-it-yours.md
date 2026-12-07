@@ -6,9 +6,9 @@ Start from a repository of your own, created with **Use this template** on GitHu
 
 ## 1. Edit the site configuration
 
-**Change** every value in [`src/site.ts`](../src/site.ts): `name`, `shortName`, `author.name`, `author.url`, `repositoryUrl` and `siteUrl`. The showcase, the page metadata and Storybook read from it. For GitHub Pages without a custom domain, `siteUrl` is `https://<owner>.github.io/<repository>/`.
+**Change** every value in [`src/site.ts`](../src/site.ts): `name`, `shortName`, `description`, `shareDescription`, `author.name`, `author.url`, `repositoryUrl` and `siteUrl`. The showcase, the page metadata and Storybook read from it. For GitHub Pages without a custom domain, `siteUrl` is `https://<owner>.github.io/<repository>/`.
 
-The `description`, `og:description` and `twitter:description` texts in `index.html` describe the design system without naming it. Reword them if yours is different.
+`description` is what search results show, and `shareDescription` is the text in link previews.
 
 **Verify:** `pnpm test` passes, including the branding guard test (`src/site.test.ts`), which fails if your new name or links are written out anywhere else in the code. In `pnpm dev`, the tab title, header and footer show your name; in `pnpm storybook`, so does the sidebar.
 

@@ -22,6 +22,12 @@ Designed and built by [LUNARITY](https://lunarity.ai), an AI-native Software Eng
 | ----------------------------------------------- | -------------------------------------- |
 | ![Components](docs/images/components-light.png) | ![Tokens](docs/images/tokens-dark.png) |
 
+## Use it as a starter
+
+Click **Use this template** on GitHub to get a repository of your own. The copy is yours: it gets no updates from this one. If you want a later change, port its [CHANGELOG](CHANGELOG.md) entry by hand.
+
+Then follow [**Make it yours**](docs/make-it-yours.md) to rebrand the design system and its showcase.
+
 ## Tech Stack
 
 - [React 19](https://react.dev/) + [TypeScript 5.9](https://www.typescriptlang.org/)

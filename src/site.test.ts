@@ -22,8 +22,8 @@ const SCANNED = [
   'components.json',
 ]
 
-// The configuration itself, and this test, which has to name what it forbids.
-const ALLOWED = ['src/site.ts', 'src/site.test.ts']
+// The configuration itself.
+const ALLOWED = ['src/site.ts']
 
 const filesUnder = (entry: string): string[] =>
   statSync(path.join(root, entry)).isDirectory()
@@ -35,11 +35,14 @@ const filesUnder = (entry: string): string[] =>
 // Whitespace is collapsed so a name wrapped over two lines is still found.
 const normalize = (text: string) => text.replace(/\s+/g, ' ').toLowerCase()
 
+// The author's address without the scheme, so a bare domain is found too.
+const authorAddress = site.author.url.replace(/^https?:\/\/|\/$/g, '')
+
 const forbidden = [
   site.name,
   site.repositoryUrl,
   site.siteUrl,
-  'lunarity.ai',
+  authorAddress,
 ].map(normalize)
 
 describe('site configuration', () => {

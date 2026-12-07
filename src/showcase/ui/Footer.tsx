@@ -2,7 +2,7 @@ import { ArrowUpRight } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
 import { site } from '@/site'
-import { AUTHOR_URL, GITHUB_URL, STORYBOOK_URL } from '../links'
+import { STORYBOOK_URL } from '../links'
 import { eyebrow, gutter } from './styles'
 
 const link =
@@ -29,14 +29,14 @@ export function Footer() {
           </span>
           <span>
             Built by{' '}
-            <a href={AUTHOR_URL} className={cn(link, 'text-foreground')}>
+            <a href={site.author.url} className={cn(link, 'text-foreground')}>
               {site.author.name}
               <ArrowUpRight aria-hidden className="ml-1 inline size-3" />
             </a>
           </span>
         </p>
         <nav aria-label="Project links" className="flex gap-6">
-          <a href={GITHUB_URL} className={link}>
+          <a href={site.repositoryUrl} className={link}>
             GitHub
           </a>
           {STORYBOOK_URL && (

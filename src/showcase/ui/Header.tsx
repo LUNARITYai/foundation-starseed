@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 import { site } from '@/site'
 import { usePlayground } from '../playground/context'
 import { PLAYGROUND_PANEL_ID } from '../playground/Playground'
-import { GITHUB_URL, STORYBOOK_URL } from '../links'
+import { STORYBOOK_URL } from '../links'
 import { VIEWS, hrefFor, type ViewId } from '../route'
 import { gutter } from './styles'
 
@@ -91,7 +91,7 @@ export function Header({ current }: { current: ViewId }) {
             </Button>
           )}
           <Button asChild variant="ghost" size="sm" className="size-8 px-0">
-            <a href={GITHUB_URL} aria-label="GitHub repository">
+            <a href={site.repositoryUrl} aria-label="GitHub repository">
               <Github aria-hidden />
             </a>
           </Button>

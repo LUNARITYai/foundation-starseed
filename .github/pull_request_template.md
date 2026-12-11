@@ -4,6 +4,8 @@
 
 Closes #
 
+<!-- Last open sub-issue of a spec? Add a second line, `Closes #<spec>`: GitHub does not close the spec by itself. -->
+
 ## What changed
 
 ## Checks

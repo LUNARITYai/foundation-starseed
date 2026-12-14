@@ -26,6 +26,7 @@ Foundation Starseed is a token-driven React design system with a showcase app an
 - A new `xxxVariants` export goes into `allowExportNames` in `eslint.config.js`.
 - Reusable components take their heading level from the caller (`Heading as=... size=...`), so the page outline stays correct.
 - Interactive behavior comes from Radix. Files laid out the shadcn/ui way have lowercase names (`dialog.tsx`), the system's own are PascalCase (`Button.tsx`); tests and stories are PascalCase for both. macOS ignores case, so match it exactly in imports. `components.json` is set up for the shadcn CLI.
+- The only exceptions to Radix are `cmdk` (Command, Combobox) and `react-day-picker` (Calendar, DatePicker): see [ADR 0002](docs/adr/0002-radix-first-cmdk-and-react-day-picker-where-it-has-no-primitive.md).
 
 ## Showcase docs
 
@@ -43,6 +44,8 @@ Foundation Starseed is a token-driven React design system with a showcase app an
 ## Visual direction
 
 Monochrome with one accent. Primary is ink; the accent marks focus, the active item and one call to action per view. Depth comes from hairline borders, shadows are for floating things, radius is small. Type is Geist and Geist Mono.
+
+A selected value uses ink (`primary` or a muted surface), the current location in navigation uses the accent (like the active tab), and today's date gets a small accent dot.
 
 ## Testing notes
 

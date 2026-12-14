@@ -72,6 +72,7 @@ import {
 } from '@/components'
 import { cn } from '@/lib/utils'
 import { PageHeader } from '../ui/Page'
+import { DeploymentsExample } from './DeploymentsExample'
 
 type Role = 'Admin' | 'Editor' | 'Viewer'
 
@@ -736,12 +737,13 @@ export function ExampleView() {
         label="Example"
         title="A real screen, from the library only"
       >
-        Project settings for a fictional product. Every control is a library
-        component and nothing is styled outside the tokens. Save with an empty
-        name, invite a teammate, delete a member, then change the accent in the
-        Playground and watch this screen follow.
+        Project settings and deployments for a fictional product. Every control
+        is a library component and nothing is styled outside the tokens. Save
+        with an empty name, invite a teammate, filter the deployments, then
+        change the accent in the Playground and watch these screens follow.
       </PageHeader>
       <ProjectSettings />
+      <DeploymentsExample />
     </>
   )
 }

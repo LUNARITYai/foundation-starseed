@@ -3,6 +3,82 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.0] - 2026-12-14
+
+Seven components for forms, filter bars and paged, hierarchical lists, plus
+`Command` and `Calendar`, which two of them are built on.
+
+To port from an earlier copy: install the new dependencies, apply the changes to
+existing files under Changed, then copy the components you want with their tests,
+stories and `src/showcase/docs/*.docs.tsx` files, and add their exports to
+`src/components/index.ts`. Paths below are under `src/components/`.
+
+### Added
+
+- **`Combobox`** (`ui/Combobox.tsx`): pick one option from a searchable list,
+  controlled or uncontrolled. `shouldFilter={false}` with `onSearchChange` lets
+  you filter elsewhere, such as on a server. Needs `Command`, `Popover` and
+  `fieldControl`.
+- **`Command`** (`ui/command.tsx`): a searchable list of actions, on `cmdk`.
+  Place `CommandEmpty` beside `CommandList`, not inside it. Needs `menuRow`.
+- **`DatePicker`** (`form/DatePicker.tsx`): one date or, with `mode="range"`, a
+  period. `locale` defaults to `en-US`. The `DateRange` type is exported with it.
+  Needs `Calendar`, `Popover` and `src/lib/date.ts`.
+- **`Calendar`** (`ui/calendar.tsx`): an inline month on `react-day-picker`. The
+  week starts on Monday, and `locale` is a BCP 47 string. Needs `Button` and
+  `src/lib/date.ts`.
+- **`Sheet`** (`ui/sheet.tsx`): a modal panel from the `right` (default), `left`,
+  `top` or `bottom`, sharing its parts with `Dialog`. Under reduced motion the
+  panel and overlay fade instead of sliding. Needs `sheetMotion` and
+  `reducedMotionFade`.
+- **`Breadcrumb`** (`ui/breadcrumb.tsx`): composable parts. `BreadcrumbLink`
+  takes `asChild` for your router's link.
+- **`Pagination`** (`ui/Pagination.tsx`): `page`, `pageCount` and
+  `onPageChange`; `getHref` renders pages as links. Needs `Button`.
+- **`Slider`** (`ui/slider.tsx`): one thumb or two, named with `thumbLabels`.
+  Needs `form/field-context.ts` and the `Field` change below.
+- **`ToggleGroup`** (`ui/toggle-group.tsx`): single or multiple selection, in
+  `Button`'s sizes.
+- A **Navigation** group, between Feedback and Overlays, for `Breadcrumb` and
+  `Pagination`.
+- A deployments list in the Example view
+  (`src/showcase/views/DeploymentsExample.tsx`): a `Combobox`, date range and
+  view toggle above a table, with `Breadcrumb` and `Pagination`.
+- ADR 0002: Radix first, `cmdk` and `react-day-picker` where it has no
+  primitive. `AGENTS.md` links to it.
+- A visual rule in `AGENTS.md`: a selected value uses ink, the current location
+  in navigation uses the accent, and today's date gets a small accent dot.
+
+### Changed
+
+- **A checked `Switch` is filled with ink, not the accent** (`ui/switch.tsx`):
+  `accent` becomes `primary` for its border and track, and `accent-foreground`
+  becomes `primary-foreground` for its thumb.
+- **`Field` shares its label with the control** (`form/Field.tsx`): the label has
+  an `id`, and a context from the new `form/field-context.ts` passes it down.
+  `Slider` needs this to take its name from the label.
+- `src/lib/styles.ts` adds `menuRow` (a menu row without state styles, which
+  `menuItem` is now built from), `sheetMotion` and `reducedMotionFade`.
+- The Navigation group is declared in `src/showcase/registry/types.ts`,
+  `scripts/new-component.mjs` and `.storybook/preview.ts`.
+- `eslint.config.js` allows the `getPaginationRange`, `sheetVariants` and
+  `toggleGroupItemVariants` exports.
+- The showcase's code snippets (`src/showcase/registry/jsx.ts`) write dates as
+  `new Date(...)` calls and accept props holding plain data, such as `Combobox`
+  options. Copy this with the `Combobox` and date docs pages.
+- The Example view's introduction covers the new deployments list.
+- The pull request template and `docs/agents/issue-tracker.md` say to close a
+  spec with its last sub-issue's pull request.
+- The README and the Storybook introduction count and list the new components
+  and group.
+
+### Dependencies
+
+- Added `cmdk` (`Command`, `Combobox`) and `react-day-picker` (`Calendar`,
+  `DatePicker`). See
+  `docs/adr/0002-radix-first-cmdk-and-react-day-picker-where-it-has-no-primitive.md`.
+- Added `@radix-ui/react-slider` and `@radix-ui/react-toggle-group`.
+
 ## [0.2.0] - 2026-12-09
 
 First release as a starter.
@@ -95,5 +171,6 @@ First release as a showcased design system.
 - Added `@radix-ui/react-accordion`, `@radix-ui/react-popover` and
   `@radix-ui/react-radio-group` for the three new Radix-based components.
 
+[0.3.0]: https://github.com/LUNARITYai/foundation-starseed/releases/tag/v0.3.0
 [0.2.0]: https://github.com/LUNARITYai/foundation-starseed/releases/tag/v0.2.0
 [0.1.0]: https://github.com/LUNARITYai/foundation-starseed/releases/tag/v0.1.0

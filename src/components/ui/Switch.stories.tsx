@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, within } from 'storybook/test'
+import { Checkbox } from './checkbox'
 import { Label } from './label'
 import { Switch } from './switch'
 
@@ -15,6 +17,40 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 
 export const Checked: Story = { args: { defaultChecked: true } }
+
+// A checked Switch is a selected value, so it takes the same ink as a Checkbox.
+export const CheckedMatchesCheckbox: Story = {
+  render: () => (
+    <div className="grid gap-3">
+      {['light', 'dark'].map((theme) => (
+        <div
+          key={theme}
+          data-theme={theme}
+          role="group"
+          aria-label={theme}
+          className="flex items-center gap-3 bg-background p-3"
+        >
+          <Switch defaultChecked aria-label={`Switch, ${theme}`} />
+          <Checkbox defaultChecked aria-label={`Checkbox, ${theme}`} />
+        </div>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    for (const theme of ['light', 'dark']) {
+      const row = within(
+        within(canvasElement).getByRole('group', { name: theme }),
+      )
+      const track = getComputedStyle(row.getByRole('switch'))
+      const thumb = getComputedStyle(row.getByRole('switch').firstElementChild!)
+      const checkbox = getComputedStyle(row.getByRole('checkbox'))
+
+      await expect(track.backgroundColor).toBe(checkbox.backgroundColor)
+      await expect(track.borderColor).toBe(checkbox.borderColor)
+      await expect(thumb.backgroundColor).toBe(checkbox.color)
+    }
+  },
+}
 
 export const Disabled: Story = { args: { disabled: true } }
 

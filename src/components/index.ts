@@ -153,3 +153,16 @@ export type { AlertProps } from './feedback/Alert'
 
 export { Toaster } from './ui/sonner'
 export { toast } from 'sonner'
+
+export {
+  Command,
+  CommandInput,
+  CommandList,
+  CommandEmpty,
+  CommandGroup,
+  CommandItem,
+  CommandSeparator,
+} from './ui/command'
+
+export { Combobox } from './ui/Combobox'
+export type { ComboboxProps, ComboboxOption } from './ui/Combobox'

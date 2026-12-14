@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { Plus } from 'lucide-react'
-import { Badge, Button, Card, CardContent, Stack, Tabs } from '@/components'
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  Combobox,
+  Stack,
+  Tabs,
+} from '@/components'
 import { toJsx, usedLibraryNames } from './jsx'
 
 describe('toJsx', () => {
@@ -92,5 +100,12 @@ describe('usedLibraryNames', () => {
       </Card>,
     )
     expect([...used].sort()).toEqual(['Button', 'Card'])
+  })
+
+  it('steps over props that hold plain data', () => {
+    const used = usedLibraryNames(
+      <Combobox options={[{ value: 'a', label: 'A' }]} />,
+    )
+    expect([...used]).toEqual(['Combobox'])
   })
 })

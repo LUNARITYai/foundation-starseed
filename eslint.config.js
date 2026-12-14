@@ -32,14 +32,16 @@ export default defineConfig([
         'error',
         {
           allowExportNames: [
-            'sheetVariants',
             'alertVariants',
             'avatarVariants',
             'badgeVariants',
             'buttonVariants',
             'containerVariants',
+            'getPaginationRange',
             'headingVariants',
+            'sheetVariants',
             'stackVariants',
+            'toggleGroupItemVariants',
             'textVariants',
           ],
           allowConstantExport: true,

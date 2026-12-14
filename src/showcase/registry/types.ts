@@ -8,6 +8,7 @@ export const GROUPS = [
   'Forms',
   'Data display',
   'Feedback',
+  'Navigation',
   'Overlays',
 ] as const
 

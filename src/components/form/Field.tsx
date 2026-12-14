@@ -10,6 +10,7 @@ import {
 import { CircleAlert } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
+import { FieldContext } from '@/components/form/field-context'
 import { Label } from '@/components/ui/label'
 
 /** Props `Field` wires onto the control. */
@@ -60,6 +61,8 @@ const Field = forwardRef<HTMLDivElement, FieldProps>(
     const errorId = error ? `${id}-error` : undefined
     const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined
 
+    const labelId = `${id}-label`
+
     const controlProps: FieldControlProps = {
       id,
       'aria-describedby': describedBy,
@@ -67,15 +70,18 @@ const Field = forwardRef<HTMLDivElement, FieldProps>(
       'aria-required': required ? true : undefined,
     }
 
-    const control =
-      typeof children === 'function'
-        ? children(controlProps)
-        : isValidElement(children)
-          ? cloneElement(children, controlProps)
-          : children
+    const control = (
+      <FieldContext.Provider value={{ controlId: id, labelId }}>
+        {typeof children === 'function'
+          ? children(controlProps)
+          : isValidElement(children)
+            ? cloneElement(children, controlProps)
+            : children}
+      </FieldContext.Provider>
+    )
 
     const labelNode = (
-      <Label htmlFor={id}>
+      <Label id={labelId} htmlFor={id}>
         {label}
         {required && (
           <span aria-hidden className="ml-0.5 text-muted-foreground">

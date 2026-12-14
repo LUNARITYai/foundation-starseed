@@ -131,9 +131,16 @@ export {
   DropdownMenuRadioGroup,
 } from './ui/dropdown-menu'
 
+export { Calendar } from './ui/calendar'
+export type { CalendarProps } from './ui/calendar'
+
 // Form
 export { Field } from './form/Field'
 export type { FieldProps, FieldControlProps } from './form/Field'
+
+export { DatePicker } from './form/DatePicker'
+export type { DatePickerProps } from './form/DatePicker'
+export type { DateRange } from 'react-day-picker'
 
 // Layout
 export { Stack, stackVariants } from './layout/Stack'

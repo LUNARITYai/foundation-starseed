@@ -179,6 +179,17 @@ export type { AlertProps } from './feedback/Alert'
 
 export { Toaster } from './ui/sonner'
 export { toast } from 'sonner'
+
+export {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  BreadcrumbEllipsis,
+} from './ui/breadcrumb'
+
 export {
   ToggleGroup,
   ToggleGroupItem,

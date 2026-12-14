@@ -93,4 +93,14 @@ describe('usedLibraryNames', () => {
     )
     expect([...used].sort()).toEqual(['Button', 'Card'])
   })
+
+  it('writes dates as constructor calls, also inside objects', () => {
+    const Picker: (props: { value: unknown }) => null = () => null
+    expect(toJsx(<Picker value={new Date(2026, 11, 14)} />)).toBe(
+      '<Picker value={new Date(2026, 11, 14)} />',
+    )
+    expect(toJsx(<Picker value={{ from: new Date(2027, 0, 2) }} />)).toBe(
+      '<Picker value={{ from: new Date(2027, 0, 2) }} />',
+    )
+  })
 })

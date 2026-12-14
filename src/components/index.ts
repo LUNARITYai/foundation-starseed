@@ -156,3 +156,9 @@ export type { AlertProps } from './feedback/Alert'
 
 export { Toaster } from './ui/sonner'
 export { toast } from 'sonner'
+export {
+  ToggleGroup,
+  ToggleGroupItem,
+  toggleGroupItemVariants,
+} from './ui/toggle-group'
+export type { ToggleGroupProps } from './ui/toggle-group'

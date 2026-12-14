@@ -12,7 +12,7 @@ const Switch = React.forwardRef<
     ref={ref}
     className={cn(
       'peer inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-input bg-muted p-0.5',
-      'data-[state=checked]:border-accent data-[state=checked]:bg-accent',
+      'data-[state=checked]:border-primary data-[state=checked]:bg-primary',
       controlTransition,
       focusRing,
       disabledState,
@@ -23,7 +23,7 @@ const Switch = React.forwardRef<
     <SwitchPrimitive.Thumb
       className={cn(
         'pointer-events-none block size-3.5 rounded-full bg-muted-foreground transition-transform duration-fast',
-        'data-[state=checked]:translate-x-4 data-[state=checked]:bg-accent-foreground',
+        'data-[state=checked]:translate-x-4 data-[state=checked]:bg-primary-foreground',
       )}
     />
   </SwitchPrimitive.Root>

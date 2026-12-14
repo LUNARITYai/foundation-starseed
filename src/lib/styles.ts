@@ -15,6 +15,13 @@ export const focusRing =
 /** Disabled treatment shared by every control. */
 export const disabledState = 'disabled:cursor-not-allowed disabled:opacity-50'
 
+/**
+ * Disabled look for a control that stays focusable, marked `aria-disabled`.
+ * The component ignores the click itself.
+ */
+export const ariaDisabledState =
+  'aria-disabled:cursor-not-allowed aria-disabled:opacity-50'
+
 /** Transition used for hover and state changes on controls. */
 export const controlTransition = 'transition-colors duration-fast'
 
@@ -27,6 +34,16 @@ export const fieldControl = [
   focusRing,
   disabledState,
 ].join(' ')
+
+/** A field that opens a popup: Select, Combobox and DatePicker. */
+export const fieldTrigger = `flex h-10 cursor-pointer items-center gap-2 ${fieldControl}`
+
+/**
+ * Accent bar under the current location in navigation, like the active tab.
+ * The component places it with an `after:bottom-*` class.
+ */
+export const currentBar =
+  'after:absolute after:inset-x-0 after:h-0.5 after:bg-accent-strong'
 
 /** Floating surface shared by dialog, popover-like menus and select content. */
 export const floatingSurface =

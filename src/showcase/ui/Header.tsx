@@ -1,6 +1,7 @@
 import { Github, SlidersHorizontal, Sparkle } from 'lucide-react'
 
 import { Button, ThemeToggle } from '@/components'
+import { currentBar } from '@/lib/styles'
 import { cn } from '@/lib/utils'
 import { site } from '@/site'
 import { usePlayground } from '../playground/context'
@@ -38,7 +39,8 @@ function Nav({ current }: { current: ViewId }) {
             className={cn(
               'relative flex h-11 items-center rounded-sm font-mono text-xs uppercase tracking-label outline-none transition-colors duration-fast md:h-14',
               'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
-              'after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-accent-strong after:opacity-0 after:transition-opacity after:duration-fast',
+              currentBar,
+              'after:bottom-0 after:opacity-0 after:transition-opacity after:duration-fast',
               active
                 ? 'text-foreground after:opacity-100'
                 : 'text-muted-foreground hover:text-foreground',

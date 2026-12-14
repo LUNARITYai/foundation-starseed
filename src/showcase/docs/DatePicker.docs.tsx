@@ -6,7 +6,7 @@ export default defineDoc({
   source: 'form/DatePicker.tsx',
   group: 'Forms',
   summary:
-    'Enter a date or a from–to period with a calendar in a popover. Use `mode="range"` for periods and `locale` to match the language of the product. There is no time selection.',
+    'Enter a date or a from–to period with a calendar in a popover. Use `mode="range"` for periods and `locale` to match the language of the product. There is no time selection. Known limit: the screen reader labels ("Choose date", "Choose date range", "Today", "selected" and the month arrows) stay in English for any `locale`.',
   a11y: 'The trigger is a combobox named by Field, a Label or aria-label. It opens a dialog with a calendar grid: arrows move between days, Page Up and Page Down between months, Enter picks, Escape closes.',
   examples: [
     {

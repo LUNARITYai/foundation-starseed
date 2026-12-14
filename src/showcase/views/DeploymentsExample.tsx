@@ -54,7 +54,7 @@ const STATUS_VARIANTS = {
 
 const PAGE_SIZE = 4
 
-/** Midnight `days` before today, so the demo never looks stale. */
+/** Midnight `days` before today, so the example never looks stale. */
 function daysAgo(days: number) {
   const date = new Date()
   date.setHours(0, 0, 0, 0)

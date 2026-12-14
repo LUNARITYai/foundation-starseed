@@ -13,7 +13,7 @@ export default defineDoc({
   group: 'Navigation',
   summary:
     'Move through the pages of a list. Give it the current page and the page count; it decides which numbers to show and where to leave gaps.',
-  a11y: 'A navigation landmark named "Pagination"; pass aria-label to tell several apart. The current page has aria-current="page", and previous and next are disabled at the ends. Pages are buttons, or links with `getHref`.',
+  a11y: 'A navigation landmark named "Pagination"; pass aria-label to tell several apart. The current page has aria-current="page", and at the ends previous and next are marked aria-disabled but stay focusable. Pages are buttons, or links with `getHref`.',
   imports: ['Pagination'],
   examples: [
     {

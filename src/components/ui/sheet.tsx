@@ -1,18 +1,13 @@
 import * as React from 'react'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { cva, type VariantProps } from 'class-variance-authority'
-import { X } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
-import {
-  focusRing,
-  floatingSurface,
-  reducedMotionFade,
-  sheetMotion,
-} from '@/lib/styles'
+import { floatingSurface, reducedMotionFade, sheetMotion } from '@/lib/styles'
 import {
   Dialog,
   DialogClose,
+  DialogCloseButton,
   DialogDescription,
   DialogHeader,
   DialogOverlay,
@@ -68,15 +63,7 @@ const SheetContent = React.forwardRef<
       {...props}
     >
       {children}
-      <DialogPrimitive.Close
-        className={cn(
-          'absolute right-4 top-4 rounded-sm text-muted-foreground transition-colors duration-fast hover:text-foreground',
-          focusRing,
-        )}
-      >
-        <X className="size-4" aria-hidden />
-        <span className="sr-only">Close</span>
-      </DialogPrimitive.Close>
+      <DialogCloseButton />
     </DialogPrimitive.Content>
   </DialogPortal>
 ))

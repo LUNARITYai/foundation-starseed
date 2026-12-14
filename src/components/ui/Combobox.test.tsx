@@ -150,6 +150,27 @@ describe('Combobox', () => {
     expect(trigger()).toHaveTextContent('Pick a framework')
   })
 
+  it('clears when a controlled value is reset to undefined', async () => {
+    function ClearableCombobox() {
+      const [value, setValue] = useState<string>()
+      return (
+        <>
+          <BasicCombobox value={value} onValueChange={setValue} />
+          <button type="button" onClick={() => setValue(undefined)}>
+            Reset
+          </button>
+        </>
+      )
+    }
+    render(<ClearableCombobox />)
+    await userEvent.click(trigger())
+    await userEvent.click(screen.getByRole('option', { name: 'Vue' }))
+    expect(trigger()).toHaveTextContent('Vue')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Reset' }))
+    expect(trigger()).toHaveTextContent('Pick a framework')
+  })
+
   it('shows exactly the options passed in when filtering is off', async () => {
     const onSearchChange = vi.fn()
     render(

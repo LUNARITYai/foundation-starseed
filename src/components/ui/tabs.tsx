@@ -2,7 +2,7 @@ import * as React from 'react'
 import * as TabsPrimitive from '@radix-ui/react-tabs'
 
 import { cn } from '@/lib/utils'
-import { focusRing } from '@/lib/styles'
+import { currentBar, focusRing } from '@/lib/styles'
 
 const Tabs = TabsPrimitive.Root
 
@@ -30,7 +30,8 @@ const TabsTrigger = React.forwardRef<
     ref={ref}
     className={cn(
       'relative -mb-px inline-flex h-10 cursor-pointer items-center justify-center whitespace-nowrap rounded-sm text-sm font-medium text-muted-foreground transition-colors duration-fast hover:text-foreground',
-      'after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-accent-strong after:opacity-0 after:transition-opacity after:duration-fast',
+      currentBar,
+      'after:bottom-0 after:opacity-0 after:transition-opacity after:duration-fast',
       'data-[state=active]:text-foreground data-[state=active]:after:opacity-100',
       'disabled:cursor-not-allowed disabled:opacity-50',
       focusRing,

@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { createRef } from 'react'
 import { describe, it, expect } from 'vitest'
 import { expectNoAxeViolations } from '@/test/axe'
 import { Calendar } from './calendar'
@@ -83,6 +84,12 @@ describe('Calendar', () => {
     expect(
       screen.getByRole('grid', { name: 'December 2026' }),
     ).toBeInTheDocument()
+  })
+
+  it('forwards its ref to the root element', () => {
+    const ref = createRef<HTMLDivElement>()
+    const { container } = render(<Calendar ref={ref} />)
+    expect(ref.current).toBe(container.firstChild)
   })
 
   it('has no axe violations, also with a selected range', async () => {

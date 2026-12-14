@@ -3,7 +3,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { X } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
-import { focusRing, floatingSurface } from '@/lib/styles'
+import { controlTransition, focusRing, floatingSurface } from '@/lib/styles'
 
 const Dialog = DialogPrimitive.Root
 
@@ -28,6 +28,20 @@ const DialogOverlay = React.forwardRef<
 ))
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName
 
+/** The close button in the corner of a dialog or sheet panel. */
+const DialogCloseButton = () => (
+  <DialogPrimitive.Close
+    className={cn(
+      'absolute right-4 top-4 rounded-sm text-muted-foreground hover:text-foreground',
+      controlTransition,
+      focusRing,
+    )}
+  >
+    <X className="size-4" aria-hidden />
+    <span className="sr-only">Close</span>
+  </DialogPrimitive.Close>
+)
+
 const DialogContent = React.forwardRef<
   React.ComponentRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
@@ -45,15 +59,7 @@ const DialogContent = React.forwardRef<
       {...props}
     >
       {children}
-      <DialogPrimitive.Close
-        className={cn(
-          'absolute right-4 top-4 rounded-sm text-muted-foreground transition-colors duration-fast hover:text-foreground',
-          focusRing,
-        )}
-      >
-        <X className="size-4" aria-hidden />
-        <span className="sr-only">Close</span>
-      </DialogPrimitive.Close>
+      <DialogCloseButton />
     </DialogPrimitive.Content>
   </DialogPortal>
 ))
@@ -116,6 +122,7 @@ export {
   DialogPortal,
   DialogOverlay,
   DialogClose,
+  DialogCloseButton,
   DialogTrigger,
   DialogContent,
   DialogHeader,

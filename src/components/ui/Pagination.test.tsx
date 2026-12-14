@@ -114,6 +114,12 @@ function Paged({ start = 1, pageCount = 10, onPageChange = vi.fn() }) {
 const currentPage = () =>
   screen.getByRole('button', { current: 'page' }).textContent
 
+/** A step at an end: still focusable, marked as unavailable. */
+const expectUnavailable = (element: HTMLElement) =>
+  expect(element).toHaveAttribute('aria-disabled', 'true')
+const expectAvailable = (element: HTMLElement) =>
+  expect(element).not.toHaveAttribute('aria-disabled')
+
 describe('Pagination as a control', () => {
   it('goes to a clicked page, the next one and the previous one', async () => {
     const onPageChange = vi.fn()
@@ -132,23 +138,42 @@ describe('Pagination as a control', () => {
     expect(onPageChange).not.toHaveBeenCalled()
   })
 
-  it('disables previous on the first page and next on the last', async () => {
+  it('marks previous unavailable on the first page and next on the last', async () => {
     render(<Paged pageCount={2} />)
-    expect(button('Previous page')).toBeDisabled()
-    expect(button('Next page')).toBeEnabled()
+    expectUnavailable(button('Previous page'))
+    expectAvailable(button('Next page'))
     await userEvent.click(button('Next page'))
-    expect(button('Previous page')).toBeEnabled()
-    expect(button('Next page')).toBeDisabled()
+    expectAvailable(button('Previous page'))
+    expectUnavailable(button('Next page'))
   })
 
-  it('disables both when there are no pages', () => {
-    render(<Pagination page={1} pageCount={0} />)
-    expect(button('Previous page')).toBeDisabled()
-    expect(button('Next page')).toBeDisabled()
+  it('does nothing when an unavailable step is pressed', async () => {
+    const onPageChange = vi.fn()
+    render(<Pagination page={1} pageCount={0} onPageChange={onPageChange} />)
+    await userEvent.click(button('Previous page'))
+    await userEvent.click(button('Next page'))
+    expectUnavailable(button('Previous page'))
+    expectUnavailable(button('Next page'))
+    expect(onPageChange).not.toHaveBeenCalled()
   })
 
-  it('is operable from the keyboard, skipping a disabled control', async () => {
+  it('keeps focus on next and previous when they reach an end', async () => {
+    render(<Paged pageCount={2} />)
+    button('Next page').focus()
+    await userEvent.keyboard('{Enter}')
+    expect(currentPage()).toBe('2')
+    expect(button('Next page')).toHaveFocus()
+
+    button('Previous page').focus()
+    await userEvent.keyboard(' ')
+    expect(currentPage()).toBe('1')
+    expect(button('Previous page')).toHaveFocus()
+  })
+
+  it('is operable from the keyboard', async () => {
     render(<Paged />)
+    await userEvent.tab()
+    expect(button('Previous page')).toHaveFocus()
     await userEvent.tab()
     expect(button('Page 1')).toHaveFocus()
     await userEvent.tab()
@@ -184,12 +209,39 @@ describe('Pagination with getHref', () => {
     expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
 
-  it('has a disabled button, not a link, at an end', () => {
-    render(<Pagination page={1} pageCount={3} getHref={getHref} />)
-    expect(button('Previous page')).toBeDisabled()
-    expect(
-      screen.queryByRole('link', { name: 'Previous page' }),
-    ).not.toBeInTheDocument()
+  it('has a link without a URL at an end', async () => {
+    const onPageChange = vi.fn()
+    render(
+      <Pagination
+        page={1}
+        pageCount={3}
+        getHref={getHref}
+        onPageChange={onPageChange}
+      />,
+    )
+    expectUnavailable(link('Previous page'))
+    expect(link('Previous page')).not.toHaveAttribute('href')
+    await userEvent.click(link('Previous page'))
+    expect(onPageChange).not.toHaveBeenCalled()
+  })
+
+  it('keeps focus on next when a followed link reaches the end', async () => {
+    function Routed() {
+      const [page, setPage] = useState(1)
+      return (
+        <Pagination
+          page={page}
+          pageCount={2}
+          getHref={(n) => `#page-${n}`}
+          onPageChange={setPage}
+        />
+      )
+    }
+    render(<Routed />)
+    link('Next page').focus()
+    await userEvent.keyboard('{Enter}')
+    expectUnavailable(link('Next page'))
+    expect(link('Next page')).toHaveFocus()
   })
 
   it('reports a plain click but not one that opens a new tab', async () => {

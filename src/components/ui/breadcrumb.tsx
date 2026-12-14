@@ -3,7 +3,7 @@ import { Slot } from '@radix-ui/react-slot'
 import { ChevronRight, Ellipsis } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
-import { controlTransition, focusRing } from '@/lib/styles'
+import { controlTransition, currentBar, focusRing } from '@/lib/styles'
 
 const Breadcrumb = React.forwardRef<
   HTMLElement,
@@ -67,7 +67,8 @@ const BreadcrumbPage = React.forwardRef<
     ref={ref}
     aria-current="page"
     className={cn(
-      'relative font-medium text-foreground after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:bg-accent-strong',
+      'relative font-medium text-foreground after:-bottom-1',
+      currentBar,
       className,
     )}
     {...props}

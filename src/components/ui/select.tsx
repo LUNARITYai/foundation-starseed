@@ -4,7 +4,7 @@ import { Check, ChevronDown, ChevronUp } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
 import {
-  fieldControl,
+  fieldTrigger,
   floatingMotion,
   floatingSurface,
   menuItem,
@@ -23,8 +23,8 @@ const SelectTrigger = React.forwardRef<
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      'flex h-10 cursor-pointer items-center justify-between gap-2 data-[placeholder]:text-muted-foreground [&>span]:line-clamp-1',
-      fieldControl,
+      fieldTrigger,
+      'justify-between data-[placeholder]:text-muted-foreground [&>span]:line-clamp-1',
       className,
     )}
     {...props}

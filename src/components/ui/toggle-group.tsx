@@ -4,6 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '@/lib/utils'
 import { controlTransition, disabledState, focusRing } from '@/lib/styles'
+import type { DistributiveOmit } from '@/lib/types'
 
 // Items are joined outline buttons: heights and padding match Button, so a
 // group lines up with it. Pressed is a selected value: muted surface, no accent.
@@ -33,11 +34,6 @@ const toggleGroupItemVariants = cva(
 type ToggleGroupSize = VariantProps<typeof toggleGroupItemVariants>['size']
 
 const ToggleGroupSizeContext = React.createContext<ToggleGroupSize>('default')
-
-// Omit that keeps the single / multiple union of the Radix props apart.
-type DistributiveOmit<T, K extends PropertyKey> = T extends unknown
-  ? Omit<T, K>
-  : never
 
 type ToggleGroupProps = DistributiveOmit<
   React.ComponentPropsWithoutRef<typeof ToggleGroupPrimitive.Root>,

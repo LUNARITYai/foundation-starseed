@@ -1,6 +1,7 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight, MoreHorizontal } from 'lucide-react'
 
+import { ariaDisabledState, currentBar } from '@/lib/styles'
 import { cn } from '@/lib/utils'
 import { buttonVariants } from './Button'
 
@@ -59,7 +60,8 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(
     },
     ref,
   ) => {
-    // A link when there is a URL for the page, otherwise a button.
+    // Links when there are URLs, otherwise buttons. A step past an end stays
+    // the same element and focusable, so keyboard focus is not lost there.
     const control = (
       target: number,
       {
@@ -69,13 +71,16 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(
     ) => {
       const disabled = target < 1 || target > pageCount
       const change = () => {
-        if (target !== page) onPageChange?.(target)
+        if (!disabled && target !== page) onPageChange?.(target)
       }
 
-      return getHref && !disabled ? (
+      return getHref ? (
         <a
           {...attributes}
-          href={getHref(target)}
+          // Without an href a link needs its role and tab stop spelled out.
+          {...(disabled
+            ? { role: 'link', tabIndex: 0, 'aria-disabled': true }
+            : { href: getHref(target) })}
           onClick={(event) => {
             // A modified click opens a new tab, so this page stays put.
             const modified =
@@ -89,7 +94,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(
         <button
           {...attributes}
           type="button"
-          disabled={disabled}
+          aria-disabled={disabled || undefined}
           onClick={change}
         >
           {children}
@@ -100,7 +105,11 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(
       <li>
         {control(target, {
           'aria-label': label,
-          className: buttonVariants({ variant: 'ghost', size: 'icon' }),
+          className: cn(
+            buttonVariants({ variant: 'ghost', size: 'icon' }),
+            ariaDisabledState,
+            'aria-disabled:hover:bg-transparent',
+          ),
           children: icon,
         })}
       </li>
@@ -132,9 +141,12 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(
                     'aria-current': item === page ? 'page' : undefined,
                     className: cn(
                       buttonVariants({ variant: 'ghost' }),
-                      // The current page carries the accent bar of an active tab.
                       'relative min-w-10 px-3 tabular-nums text-muted-foreground hover:text-foreground',
-                      'aria-[current=page]:text-foreground aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-2 aria-[current=page]:after:bottom-0 aria-[current=page]:after:h-0.5 aria-[current=page]:after:bg-accent-strong',
+                      item === page && [
+                        'text-foreground',
+                        currentBar,
+                        'after:inset-x-2 after:bottom-0',
+                      ],
                     ),
                     children: item,
                   })}

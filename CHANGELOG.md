@@ -17,28 +17,33 @@ stories and `src/showcase/docs/*.docs.tsx` files, and add their exports to
 
 - **`Combobox`** (`ui/Combobox.tsx`): pick one option from a searchable list,
   controlled or uncontrolled. `shouldFilter={false}` with `onSearchChange` lets
-  you filter elsewhere, such as on a server. Needs `Command`, `Popover` and
-  `fieldControl`.
+  you filter elsewhere, such as on a server. Needs `Command`, `Popover`,
+  `fieldTrigger` and `src/hooks/useControllableValue.ts`.
 - **`Command`** (`ui/command.tsx`): a searchable list of actions, on `cmdk`.
   Place `CommandEmpty` beside `CommandList`, not inside it. Needs `menuRow`.
 - **`DatePicker`** (`form/DatePicker.tsx`): one date or, with `mode="range"`, a
   period. `locale` defaults to `en-US`. The `DateRange` type is exported with it.
-  Needs `Calendar`, `Popover` and `src/lib/date.ts`.
+  Needs `Calendar`, `Popover`, `fieldTrigger`, `src/lib/date.ts` and
+  `src/hooks/useControllableValue.ts`. Known limit: the screen reader labels
+  ("Choose date", "Choose date range", "Today", "selected" and the month
+  arrows) stay in English for any `locale`.
 - **`Calendar`** (`ui/calendar.tsx`): an inline month on `react-day-picker`. The
-  week starts on Monday, and `locale` is a BCP 47 string. Needs `Button` and
-  `src/lib/date.ts`.
+  week starts on Monday, and `locale` is a BCP 47 string. Needs `Button`,
+  `ariaDisabledState`, `src/lib/date.ts` and `src/lib/types.ts`.
 - **`Sheet`** (`ui/sheet.tsx`): a modal panel from the `right` (default), `left`,
   `top` or `bottom`, sharing its parts with `Dialog`. Under reduced motion the
-  panel and overlay fade instead of sliding. Needs `sheetMotion` and
-  `reducedMotionFade`.
+  panel and overlay fade instead of sliding. Needs `sheetMotion`,
+  `reducedMotionFade` and the `Dialog` change below.
 - **`Breadcrumb`** (`ui/breadcrumb.tsx`): composable parts. `BreadcrumbLink`
-  takes `asChild` for your router's link.
+  takes `asChild` for your router's link. Needs `currentBar`.
 - **`Pagination`** (`ui/Pagination.tsx`): `page`, `pageCount` and
-  `onPageChange`; `getHref` renders pages as links. Needs `Button`.
+  `onPageChange`; `getHref` renders pages as links. Previous and next stay
+  focusable at the ends, marked `aria-disabled`. Needs `Button`, `currentBar`
+  and `ariaDisabledState`.
 - **`Slider`** (`ui/slider.tsx`): one thumb or two, named with `thumbLabels`.
   Needs `form/field-context.ts` and the `Field` change below.
 - **`ToggleGroup`** (`ui/toggle-group.tsx`): single or multiple selection, in
-  `Button`'s sizes.
+  `Button`'s sizes. Needs `src/lib/types.ts`.
 - A **Navigation** group, between Feedback and Overlays, for `Breadcrumb` and
   `Pagination`.
 - A deployments list in the Example view
@@ -58,7 +63,12 @@ stories and `src/showcase/docs/*.docs.tsx` files, and add their exports to
   an `id`, and a context from the new `form/field-context.ts` passes it down.
   `Slider` needs this to take its name from the label.
 - `src/lib/styles.ts` adds `menuRow` (a menu row without state styles, which
-  `menuItem` is now built from), `sheetMotion` and `reducedMotionFade`.
+  `menuItem` is now built from), `sheetMotion`, `reducedMotionFade`,
+  `fieldTrigger`, `currentBar` and `ariaDisabledState`.
+- `SelectTrigger` is built on `fieldTrigger` (`ui/select.tsx`), and the active
+  tab's bar on `currentBar` (`ui/tabs.tsx`, `src/showcase/ui/Header.tsx`). They
+  look as before.
+- `ui/dialog.tsx` exports `DialogCloseButton` for `Sheet` to share.
 - The Navigation group is declared in `src/showcase/registry/types.ts`,
   `scripts/new-component.mjs` and `.storybook/preview.ts`.
 - `eslint.config.js` allows the `getPaginationRange`, `sheetVariants` and

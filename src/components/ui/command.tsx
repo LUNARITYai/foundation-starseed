@@ -3,7 +3,7 @@ import { Command as CommandPrimitive } from 'cmdk'
 import { Search } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
-import { disabledState, menuRow } from '@/lib/styles'
+import { controlTransition, disabledState, menuRow } from '@/lib/styles'
 
 const Command = React.forwardRef<
   React.ComponentRef<typeof CommandPrimitive>,
@@ -24,7 +24,14 @@ const CommandInput = React.forwardRef<
   React.ComponentRef<typeof CommandPrimitive.Input>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input>
 >(({ className, ...props }, ref) => (
-  <div className="flex items-center gap-2 border-b border-border px-3 transition-colors duration-fast focus-within:border-ring">
+  // Focus shows on the row's border: the input fills a panel that clips, so
+  // focusRing and its offset would be cut off.
+  <div
+    className={cn(
+      'flex items-center gap-2 border-b border-border px-3 focus-within:border-ring',
+      controlTransition,
+    )}
+  >
     <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden />
     <CommandPrimitive.Input
       ref={ref}

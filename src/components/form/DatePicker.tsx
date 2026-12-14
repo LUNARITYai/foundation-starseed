@@ -2,8 +2,9 @@ import { forwardRef, useState, type ButtonHTMLAttributes } from 'react'
 import { Calendar as CalendarIcon } from 'lucide-react'
 import type { DateRange } from 'react-day-picker'
 
+import { useControllableValue } from '@/hooks/useControllableValue'
 import { formatDate, formatDateRange } from '@/lib/date'
-import { fieldControl } from '@/lib/styles'
+import { fieldTrigger } from '@/lib/styles'
 import { cn } from '@/lib/utils'
 import { Calendar } from '../ui/calendar'
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover'
@@ -55,9 +56,11 @@ const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
       ...buttonProps
     } = props
     const [open, setOpen] = useState(false)
-    const [uncontrolled, setUncontrolled] = useState(defaultValue)
-    // `value={undefined}` is an empty controlled picker, so test for the prop.
-    const value = 'value' in props ? controlled : uncontrolled
+    const [value, setUncontrolled] = useControllableValue<Date | DateRange>(
+      'value' in props,
+      controlled,
+      defaultValue,
+    )
     const text = formatValue(value, locale)
 
     const change = (next: Date | DateRange | undefined) => {
@@ -76,8 +79,8 @@ const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
           // content, and may carry aria-invalid and aria-required.
           role="combobox"
           className={cn(
-            'flex h-10 cursor-pointer items-center gap-2 text-left',
-            fieldControl,
+            fieldTrigger,
+            'text-left',
             !text && 'text-muted-foreground',
             className,
           )}

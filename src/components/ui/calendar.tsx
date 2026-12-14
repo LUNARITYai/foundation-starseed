@@ -1,21 +1,28 @@
+import {
+  createContext,
+  forwardRef,
+  useContext,
+  useImperativeHandle,
+  useRef,
+  type ComponentProps,
+  type ForwardedRef,
+  type RefObject,
+} from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import {
   DayButton,
   DayPicker,
+  Root,
   type ChevronProps,
   type DayButtonProps,
   type DayPickerProps,
 } from 'react-day-picker'
 
 import { formatDate } from '@/lib/date'
-import { controlTransition, focusRing } from '@/lib/styles'
+import { ariaDisabledState, controlTransition, focusRing } from '@/lib/styles'
+import type { DistributiveOmit } from '@/lib/types'
 import { cn } from '@/lib/utils'
 import { buttonVariants } from './Button'
-
-// Omit that keeps the mode-discriminated union of DayPickerProps intact.
-type DistributiveOmit<T, K extends PropertyKey> = T extends unknown
-  ? Omit<T, K>
-  : never
 
 export type CalendarProps = DistributiveOmit<DayPickerProps, 'locale'> & {
   /** BCP 47 tag that drives month and day names. Default `en-US`. */
@@ -24,7 +31,8 @@ export type CalendarProps = DistributiveOmit<DayPickerProps, 'locale'> & {
 
 const navButton = cn(
   buttonVariants({ variant: 'ghost', size: 'sm' }),
-  'size-8 px-0 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
+  'size-8 px-0',
+  ariaDisabledState,
 )
 
 // Cells carry what spans days: the range band and the today dot.
@@ -46,6 +54,18 @@ const classNames: DayPickerProps['classNames'] = {
   range_start: 'rounded-l-md bg-muted',
   range_middle: 'bg-muted',
   range_end: 'rounded-r-md bg-muted',
+}
+
+const CalendarRefContext = createContext<ForwardedRef<HTMLDivElement>>(null)
+
+/** DayPicker takes no ref, so its root element picks one up from context. */
+function CalendarRoot({ rootRef, ...props }: ComponentProps<typeof Root>) {
+  const forwarded = useContext(CalendarRefContext)
+  const own = useRef<HTMLDivElement>(null)
+  // DayPicker passes a ref object of its own only when it animates.
+  const node = (rootRef ?? own) as RefObject<HTMLDivElement>
+  useImperativeHandle(forwarded, () => node.current!, [node])
+  return <div {...props} ref={node} />
 }
 
 function CalendarChevron({ orientation }: ChevronProps) {
@@ -73,54 +93,59 @@ function CalendarDayButton({ className, ...props }: DayButtonProps) {
   )
 }
 
-function Calendar({
-  locale = 'en-US',
-  formatters,
-  labels,
-  classNames: overrides,
-  components,
-  ...props
-}: CalendarProps) {
+const Calendar = forwardRef<HTMLDivElement, CalendarProps>((allProps, ref) => {
+  const {
+    locale = 'en-US',
+    formatters,
+    labels,
+    classNames: overrides,
+    components,
+    ...props
+  } = allProps
   const month = (date: Date) =>
     formatDate(date, locale, { month: 'long', year: 'numeric' })
 
   return (
-    <DayPicker
-      weekStartsOn={1}
-      // Arrows without a `nav`: two calendars would repeat that landmark.
-      navLayout="around"
-      lang={locale}
-      classNames={{ ...classNames, ...overrides }}
-      components={{
-        Chevron: CalendarChevron,
-        DayButton: CalendarDayButton,
-        ...components,
-      }}
-      formatters={{
-        formatCaption: month,
-        formatWeekdayName: (date) =>
-          formatDate(date, locale, { weekday: 'short' }),
-        formatDay: (date) =>
-          new Intl.NumberFormat(locale).format(date.getDate()),
-        ...formatters,
-      }}
-      labels={{
-        labelGrid: month,
-        labelWeekday: (date) => formatDate(date, locale, { weekday: 'long' }),
-        // "Today" and "selected" stay English, as in react-day-picker.
-        labelDayButton: (date, { today, selected }) =>
-          [
-            today && 'Today',
-            formatDate(date, locale, { dateStyle: 'full' }),
-            selected && 'selected',
-          ]
-            .filter(Boolean)
-            .join(', '),
-        ...labels,
-      }}
-      {...props}
-    />
+    <CalendarRefContext.Provider value={ref}>
+      <DayPicker
+        weekStartsOn={1}
+        // Arrows without a `nav`: two calendars would repeat that landmark.
+        navLayout="around"
+        lang={locale}
+        classNames={{ ...classNames, ...overrides }}
+        components={{
+          Root: CalendarRoot,
+          Chevron: CalendarChevron,
+          DayButton: CalendarDayButton,
+          ...components,
+        }}
+        formatters={{
+          formatCaption: month,
+          formatWeekdayName: (date) =>
+            formatDate(date, locale, { weekday: 'short' }),
+          formatDay: (date) =>
+            new Intl.NumberFormat(locale).format(date.getDate()),
+          ...formatters,
+        }}
+        labels={{
+          labelGrid: month,
+          labelWeekday: (date) => formatDate(date, locale, { weekday: 'long' }),
+          // "Today" and "selected" stay English, as in react-day-picker.
+          labelDayButton: (date, { today, selected }) =>
+            [
+              today && 'Today',
+              formatDate(date, locale, { dateStyle: 'full' }),
+              selected && 'selected',
+            ]
+              .filter(Boolean)
+              .join(', '),
+          ...labels,
+        }}
+        {...props}
+      />
+    </CalendarRefContext.Provider>
   )
-}
+})
+Calendar.displayName = 'Calendar'
 
 export { Calendar }

@@ -32,6 +32,7 @@ export default defineConfig([
         'error',
         {
           allowExportNames: [
+            'sheetVariants',
             'alertVariants',
             'avatarVariants',
             'badgeVariants',

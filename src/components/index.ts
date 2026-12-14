@@ -162,3 +162,10 @@ export {
   BreadcrumbSeparator,
   BreadcrumbEllipsis,
 } from './ui/breadcrumb'
+
+export {
+  ToggleGroup,
+  ToggleGroupItem,
+  toggleGroupItemVariants,
+} from './ui/toggle-group'
+export type { ToggleGroupProps } from './ui/toggle-group'

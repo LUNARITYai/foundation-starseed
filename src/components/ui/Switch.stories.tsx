@@ -42,9 +42,7 @@ export const CheckedMatchesCheckbox: Story = {
         within(canvasElement).getByRole('group', { name: theme }),
       )
       const track = getComputedStyle(row.getByRole('switch'))
-      const thumb = getComputedStyle(
-        row.getByRole('switch').firstElementChild!,
-      )
+      const thumb = getComputedStyle(row.getByRole('switch').firstElementChild!)
       const checkbox = getComputedStyle(row.getByRole('checkbox'))
 
       await expect(track.backgroundColor).toBe(checkbox.backgroundColor)

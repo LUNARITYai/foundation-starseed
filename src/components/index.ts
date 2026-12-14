@@ -62,6 +62,9 @@ export {
 export { Progress } from './ui/Progress'
 export type { ProgressProps } from './ui/Progress'
 
+export { Slider } from './ui/slider'
+export type { SliderProps } from './ui/slider'
+
 export { RadioGroup, RadioGroupItem } from './ui/radio-group'
 
 export {

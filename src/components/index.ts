@@ -131,6 +131,9 @@ export {
   DropdownMenuRadioGroup,
 } from './ui/dropdown-menu'
 
+export { Pagination } from './ui/Pagination'
+export type { PaginationProps } from './ui/Pagination'
+
 // Form
 export { Field } from './form/Field'
 export type { FieldProps, FieldControlProps } from './form/Field'

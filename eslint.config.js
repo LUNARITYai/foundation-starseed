@@ -37,6 +37,7 @@ export default defineConfig([
             'badgeVariants',
             'buttonVariants',
             'containerVariants',
+            'getPaginationRange',
             'headingVariants',
             'stackVariants',
             'textVariants',

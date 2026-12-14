@@ -21,6 +21,7 @@ const GROUPS = [
   'Forms',
   'Data display',
   'Feedback',
+  'Navigation',
   'Overlays',
 ]
 const DIRS = ['ui', 'layout', 'feedback', 'form']

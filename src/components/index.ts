@@ -62,6 +62,9 @@ export {
 export { Progress } from './ui/Progress'
 export type { ProgressProps } from './ui/Progress'
 
+export { Slider } from './ui/slider'
+export type { SliderProps } from './ui/slider'
+
 export { RadioGroup, RadioGroupItem } from './ui/radio-group'
 
 export {
@@ -107,6 +110,19 @@ export {
 } from './ui/dialog'
 
 export {
+  Sheet,
+  SheetTrigger,
+  SheetClose,
+  SheetContent,
+  SheetHeader,
+  SheetFooter,
+  SheetTitle,
+  SheetDescription,
+  sheetVariants,
+} from './ui/sheet'
+export type { SheetContentProps } from './ui/sheet'
+
+export {
   Tooltip,
   TooltipTrigger,
   TooltipContent,
@@ -131,6 +147,9 @@ export {
   DropdownMenuRadioGroup,
 } from './ui/dropdown-menu'
 
+export { Pagination } from './ui/Pagination'
+export type { PaginationProps } from './ui/Pagination'
+
 // Form
 export { Field } from './form/Field'
 export type { FieldProps, FieldControlProps } from './form/Field'
@@ -153,6 +172,23 @@ export type { AlertProps } from './feedback/Alert'
 
 export { Toaster } from './ui/sonner'
 export { toast } from 'sonner'
+
+export {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  BreadcrumbEllipsis,
+} from './ui/breadcrumb'
+
+export {
+  ToggleGroup,
+  ToggleGroupItem,
+  toggleGroupItemVariants,
+} from './ui/toggle-group'
+export type { ToggleGroupProps } from './ui/toggle-group'
 
 export {
   Command,

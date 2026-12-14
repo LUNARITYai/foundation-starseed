@@ -36,6 +36,24 @@ export const floatingSurface =
 export const floatingMotion =
   'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2'
 
+/**
+ * Under reduced motion, keeps a fade visible: the global rule in globals.css
+ * cuts every animation short, which is meant to stop movement.
+ */
+export const reducedMotionFade =
+  'motion-reduce:[animation-duration:var(--ds-motion-duration-normal)]!'
+
+/**
+ * Open / close animation for panels attached to a viewport edge. The component
+ * adds the slide for its side under `motion-safe:`; reduced motion fades.
+ */
+export const sheetMotion = [
+  'data-[state=open]:animate-in data-[state=closed]:animate-out',
+  '[--tw-animation-duration:var(--ds-motion-duration-slow)]',
+  'motion-reduce:data-[state=open]:fade-in-0 motion-reduce:data-[state=closed]:fade-out-0',
+  reducedMotionFade,
+].join(' ')
+
 /** Layout of a row inside a menu or listbox, without its state styles. */
 export const menuRow =
   'relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors duration-fast [&_svg]:size-4 [&_svg]:shrink-0'

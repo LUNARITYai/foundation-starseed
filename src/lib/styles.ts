@@ -54,6 +54,9 @@ export const sheetMotion = [
   reducedMotionFade,
 ].join(' ')
 
-/** Row inside a menu or listbox. */
-export const menuItem =
-  'relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors duration-fast focus:bg-muted focus:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0'
+/** Layout of a row inside a menu or listbox, without its state styles. */
+export const menuRow =
+  'relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors duration-fast [&_svg]:size-4 [&_svg]:shrink-0'
+
+/** Row inside a Radix menu or listbox. */
+export const menuItem = `${menuRow} focus:bg-muted focus:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50`

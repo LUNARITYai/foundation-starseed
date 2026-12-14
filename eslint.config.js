@@ -32,7 +32,6 @@ export default defineConfig([
         'error',
         {
           allowExportNames: [
-            'toggleGroupItemVariants',
             'alertVariants',
             'avatarVariants',
             'badgeVariants',
@@ -40,7 +39,9 @@ export default defineConfig([
             'containerVariants',
             'getPaginationRange',
             'headingVariants',
+            'sheetVariants',
             'stackVariants',
+            'toggleGroupItemVariants',
             'textVariants',
           ],
           allowConstantExport: true,

@@ -110,6 +110,19 @@ export {
 } from './ui/dialog'
 
 export {
+  Sheet,
+  SheetTrigger,
+  SheetClose,
+  SheetContent,
+  SheetHeader,
+  SheetFooter,
+  SheetTitle,
+  SheetDescription,
+  sheetVariants,
+} from './ui/sheet'
+export type { SheetContentProps } from './ui/sheet'
+
+export {
   Tooltip,
   TooltipTrigger,
   TooltipContent,

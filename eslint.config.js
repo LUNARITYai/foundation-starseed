@@ -32,6 +32,7 @@ export default defineConfig([
         'error',
         {
           allowExportNames: [
+            'toggleGroupItemVariants',
             'alertVariants',
             'avatarVariants',
             'badgeVariants',

@@ -62,6 +62,9 @@ export {
 export { Progress } from './ui/Progress'
 export type { ProgressProps } from './ui/Progress'
 
+export { Slider } from './ui/slider'
+export type { SliderProps } from './ui/slider'
+
 export { RadioGroup, RadioGroupItem } from './ui/radio-group'
 
 export {
@@ -156,3 +159,9 @@ export type { AlertProps } from './feedback/Alert'
 
 export { Toaster } from './ui/sonner'
 export { toast } from 'sonner'
+export {
+  ToggleGroup,
+  ToggleGroupItem,
+  toggleGroupItemVariants,
+} from './ui/toggle-group'
+export type { ToggleGroupProps } from './ui/toggle-group'

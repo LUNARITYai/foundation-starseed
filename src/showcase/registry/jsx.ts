@@ -50,6 +50,10 @@ function formatValue(value: unknown): string {
   if (typeof value === 'number' || typeof value === 'boolean')
     return String(value)
   if (typeof value === 'function') return '() => {}'
+  if (value instanceof Date) {
+    const parts = [value.getFullYear(), value.getMonth(), value.getDate()]
+    return `new Date(${parts.join(', ')})`
+  }
   const element = elementOf(value as ReactNode)
   if (element) return elementLines(element).join('\n')
   if (Array.isArray(value)) return `[${value.map(formatValue).join(', ')}]`

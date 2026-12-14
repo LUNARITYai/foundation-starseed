@@ -1,6 +1,6 @@
 # Radix first, `cmdk` and `react-day-picker` where it has no primitive
 
-Interactive behavior comes from Radix. Where Radix has no primitive, the design system uses the library shadcn/ui chose: `cmdk` for Command and Combobox, and `react-day-picker` for Calendar and DatePicker. These two are the only approved exceptions; adding any other interaction library needs its own decision.
+Interactive behavior comes from Radix. Where Radix has no primitive, the design system uses the library shadcn/ui chose: `cmdk` for Command and Combobox, and `react-day-picker` for Calendar and DatePicker. These two are the only approved exceptions; adding any other interaction library needs its own decision. Sonner, which `Toaster` is built on, was in place before this decision and stays.
 
 ## Considered Options
 
@@ -9,5 +9,5 @@ Interactive behavior comes from Radix. Where Radix has no primitive, the design 
 
 ## Consequences
 
-- Adopters inherit two interaction dependencies besides Radix.
-- Both libraries supply behavior only as far as the design system is concerned: the look still comes from semantic tokens and the shared style rules.
+- Adopters inherit two more interaction dependencies.
+- The design system takes only behavior from both libraries; the look still comes from semantic tokens and the shared style rules.

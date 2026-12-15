@@ -59,7 +59,7 @@ export {
   TableCaption,
 } from './ui/Table'
 
-export { Progress } from './ui/Progress'
+export { Progress, progressVariants } from './ui/Progress'
 export type { ProgressProps } from './ui/Progress'
 
 export { Slider } from './ui/slider'

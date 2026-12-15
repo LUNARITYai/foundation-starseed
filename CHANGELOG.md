@@ -56,6 +56,9 @@ stories and `src/showcase/docs/*.docs.tsx` files, and add their exports to
 
 ### Changed
 
+- **`Progress` takes a status `variant`** (`ui/Progress.tsx`): `success` or
+  `destructive` colors the fill once the outcome is known; `default` stays ink.
+  `progressVariants` is exported.
 - **A checked `Switch` is filled with ink, not the accent** (`ui/switch.tsx`):
   `accent` becomes `primary` for its border and track, and `accent-foreground`
   becomes `primary-foreground` for its thumb.

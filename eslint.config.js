@@ -39,6 +39,7 @@ export default defineConfig([
             'containerVariants',
             'getPaginationRange',
             'headingVariants',
+            'progressVariants',
             'sheetVariants',
             'stackVariants',
             'toggleGroupItemVariants',

@@ -35,6 +35,16 @@ describe('Progress', () => {
     })
   })
 
+  it('fills with the status color of its variant', () => {
+    const { rerender } = render(<Progress value={50} aria-label="Upload" />)
+    const fill = () => screen.getByRole('progressbar').firstElementChild
+    expect(fill()).toHaveClass('bg-primary')
+    rerender(<Progress value={100} variant="success" aria-label="Upload" />)
+    expect(fill()).toHaveClass('bg-success')
+    rerender(<Progress value={60} variant="destructive" aria-label="Upload" />)
+    expect(fill()).toHaveClass('bg-destructive')
+  })
+
   it('has no axe violations', async () => {
     const { container } = render(
       <>

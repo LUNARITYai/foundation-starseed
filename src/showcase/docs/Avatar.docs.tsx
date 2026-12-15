@@ -1,5 +1,5 @@
-import amara from '@/assets/avatars/joecalih.webp'
-import noah from '@/assets/avatars/mishaal-zahed.webp'
+import maya from '@/assets/avatars/person-1.webp'
+import jonas from '@/assets/avatars/person-2.webp'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components'
 import { defineDoc } from '../registry/types'
 
@@ -16,12 +16,12 @@ export default defineDoc({
       render: () => (
         <>
           <Avatar>
-            <AvatarImage src={amara} alt="Amara Osei" />
-            <AvatarFallback>AO</AvatarFallback>
+            <AvatarImage src={maya} alt="Maya Lind" />
+            <AvatarFallback>ML</AvatarFallback>
           </Avatar>
           <Avatar>
-            <AvatarImage src={noah} alt="Noah Reyes" />
-            <AvatarFallback>NR</AvatarFallback>
+            <AvatarImage src={jonas} alt="Jonas Berg" />
+            <AvatarFallback>JB</AvatarFallback>
           </Avatar>
         </>
       ),
@@ -31,16 +31,16 @@ export default defineDoc({
       render: () => (
         <>
           <Avatar size="sm">
-            <AvatarImage src={amara} alt="Amara Osei" />
-            <AvatarFallback>AO</AvatarFallback>
+            <AvatarImage src={maya} alt="Maya Lind" />
+            <AvatarFallback>ML</AvatarFallback>
           </Avatar>
           <Avatar>
-            <AvatarImage src={amara} alt="Amara Osei" />
-            <AvatarFallback>AO</AvatarFallback>
+            <AvatarImage src={maya} alt="Maya Lind" />
+            <AvatarFallback>ML</AvatarFallback>
           </Avatar>
           <Avatar size="lg">
-            <AvatarImage src={amara} alt="Amara Osei" />
-            <AvatarFallback>AO</AvatarFallback>
+            <AvatarImage src={maya} alt="Maya Lind" />
+            <AvatarFallback>ML</AvatarFallback>
           </Avatar>
         </>
       ),

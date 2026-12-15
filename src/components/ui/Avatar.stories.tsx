@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Avatar, AvatarFallback, AvatarImage } from './avatar'
 
-import amara from '@/assets/avatars/joecalih.webp'
-import noah from '@/assets/avatars/mishaal-zahed.webp'
+import maya from '@/assets/avatars/person-1.webp'
+import jonas from '@/assets/avatars/person-2.webp'
 
 const meta = {
   title: 'Data display/Avatar',
@@ -17,8 +17,8 @@ type Story = StoryObj<typeof meta>
 export const WithImage: Story = {
   render: (args) => (
     <Avatar {...args}>
-      <AvatarImage src={amara} alt="Amara Osei" />
-      <AvatarFallback>AO</AvatarFallback>
+      <AvatarImage src={maya} alt="Maya Lind" />
+      <AvatarFallback>ML</AvatarFallback>
     </Avatar>
   ),
 }
@@ -27,7 +27,7 @@ export const Fallback: Story = {
   render: (args) => (
     <Avatar {...args}>
       <AvatarImage src="" alt="" />
-      <AvatarFallback>AO</AvatarFallback>
+      <AvatarFallback>ML</AvatarFallback>
     </Avatar>
   ),
 }
@@ -38,12 +38,12 @@ export const Overview: Story = {
       {(['sm', 'default', 'lg'] as const).map((size) => (
         <div key={size} className="flex items-center gap-3">
           <Avatar size={size}>
-            <AvatarImage src={amara} alt="Amara Osei" />
-            <AvatarFallback>AO</AvatarFallback>
+            <AvatarImage src={maya} alt="Maya Lind" />
+            <AvatarFallback>ML</AvatarFallback>
           </Avatar>
           <Avatar size={size}>
-            <AvatarImage src={noah} alt="Noah Reyes" />
-            <AvatarFallback>NR</AvatarFallback>
+            <AvatarImage src={jonas} alt="Jonas Berg" />
+            <AvatarFallback>JB</AvatarFallback>
           </Avatar>
           <Avatar size={size}>
             <AvatarFallback>KO</AvatarFallback>

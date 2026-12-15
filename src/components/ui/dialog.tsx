@@ -32,7 +32,7 @@ DialogOverlay.displayName = DialogPrimitive.Overlay.displayName
 const DialogCloseButton = () => (
   <DialogPrimitive.Close
     className={cn(
-      'absolute right-4 top-4 rounded-sm text-muted-foreground hover:text-foreground',
+      'absolute right-4 top-4 cursor-pointer rounded-sm text-muted-foreground hover:text-foreground',
       controlTransition,
       focusRing,
     )}

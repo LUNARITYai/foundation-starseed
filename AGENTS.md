@@ -23,6 +23,7 @@ Foundation Starseed is a token-driven React design system with a showcase app an
 - Add one with `pnpm new:component Name --group <Group> --dir <ui|layout|form|feedback>`. It creates the component, test, story and docs entry and wires the export and the lint allowlist.
 - Pattern: `forwardRef` + CVA + `cn()`, with the test and story next to the component.
 - Compose focus, disabled, field, floating surface and menu rules from `src/lib/styles.ts`. Its header comment fixes control heights, padding, radius and motion.
+- Anything clickable gets `cursor-pointer`, including the label of a checkbox, radio or switch; Tailwind 4 leaves buttons on the default arrow. Disabled gets `cursor-not-allowed`.
 - A new `xxxVariants` export goes into `allowExportNames` in `eslint.config.js`.
 - Reusable components take their heading level from the caller (`Heading as=... size=...`), so the page outline stays correct.
 - Interactive behavior comes from Radix. Files laid out the shadcn/ui way have lowercase names (`dialog.tsx`), the system's own are PascalCase (`Button.tsx`); tests and stories are PascalCase for both. macOS ignores case, so match it exactly in imports. `components.json` is set up for the shadcn CLI.

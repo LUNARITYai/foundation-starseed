@@ -6,6 +6,8 @@
  * Control padding:  px-3 for fields, px-4 for buttons (px-3 / px-6 at sm / lg)
  * Radius:           rounded-md on controls, rounded-lg on surfaces
  * Motion:           colors change over `duration-fast` on the default easing
+ * Cursor:           cursor-pointer on anything clickable (Tailwind 4 leaves
+ *                   buttons on the default arrow), cursor-not-allowed when disabled
  */
 
 /** Accent focus ring with an offset, for anything focusable. */
@@ -73,7 +75,7 @@ export const sheetMotion = [
 
 /** Layout of a row inside a menu or listbox, without its state styles. */
 export const menuRow =
-  'relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors duration-fast [&_svg]:size-4 [&_svg]:shrink-0'
+  'relative flex cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors duration-fast [&_svg]:size-4 [&_svg]:shrink-0'
 
 /** Row inside a Radix menu or listbox. */
 export const menuItem = `${menuRow} focus:bg-muted focus:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50`

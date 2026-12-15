@@ -8,6 +8,7 @@ Foundation Starseed is a token-driven React design system with a showcase app an
 - Done means `pnpm lint`, `pnpm format:check`, `pnpm test` and `pnpm build` pass. CI also runs `pnpm build-storybook`.
 - After changing a component or a story, also run `pnpm exec vitest run --project storybook`. CI does not run it, it needs Playwright's Chromium, and an accessibility violation fails the story. Run `pnpm tokens:build` first if tokens changed.
 - One test file: `pnpm exec vitest run --project unit src/components/ui/Button.test.tsx`.
+- Preparing a release (CHANGELOG entry and version bump): also run `pnpm screenshots` and commit the refreshed `docs/images/`, so the README shows the released UI. Add a shot in `scripts/screenshots.mjs` when the README embeds a new image.
 
 ## Layout
 

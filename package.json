@@ -28,7 +28,9 @@
     "prestorybook": "pnpm tokens:build",
     "storybook": "storybook dev -p 6006",
     "prebuild-storybook": "pnpm tokens:build",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "prescreenshots": "pnpm tokens:build",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",

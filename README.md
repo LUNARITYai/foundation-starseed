@@ -22,6 +22,10 @@ Designed and built by [LUNARITY](https://lunarity.ai), an AI-native Software Eng
 | ----------------------------------------------- | -------------------------------------- |
 | ![Components](docs/images/components-light.png) | ![Tokens](docs/images/tokens-dark.png) |
 
+| Example: settings                                           | Example: deployments                                      |
+| ----------------------------------------------------------- | --------------------------------------------------------- |
+| ![Example, project settings](docs/images/example-light.png) | ![Example, deployments](docs/images/deployments-dark.png) |
+
 ## Use it as a starter
 
 Click **Use this template** on GitHub to get a repository of your own. The copy is yours: it gets no updates from this one. If you want a later change, port its [CHANGELOG](CHANGELOG.md) entry by hand.
@@ -65,6 +69,7 @@ pnpm dev
 | `pnpm test:watch`      | Run unit tests in watch mode                           |
 | `pnpm storybook`       | Start Storybook on port `6006`                         |
 | `pnpm build-storybook` | Build the static Storybook site                        |
+| `pnpm screenshots`     | Regenerate the README screenshots in `docs/images/`    |
 | `pnpm tokens:build`    | Rebuild design tokens from `tokens/src`                |
 | `pnpm new:component`   | Scaffold a component with test, story and docs entry   |
 

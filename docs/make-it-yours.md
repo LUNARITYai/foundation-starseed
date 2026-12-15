@@ -75,7 +75,7 @@ These are settings of your repository on GitHub; a copy does not inherit them.
 
 **Change** `README.md` so it describes your design system: your title, links, screenshots and license line, and no "Use it as a starter" section. The sections on getting started, scripts and architecture stay true for your copy.
 
-Delete the screenshots in `docs/images/`, which show the starter, or replace them with your own.
+The screenshots in `docs/images/` show the starter. After rebranding, run `pnpm screenshots` to regenerate them from your showcase, or delete them and the script.
 
 `CONTRIBUTING.md` asks for an issue before a pull request. Adjust it if you work differently.
 

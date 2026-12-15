@@ -50,6 +50,10 @@ function formatValue(value: unknown): string {
   if (typeof value === 'number' || typeof value === 'boolean')
     return String(value)
   if (typeof value === 'function') return '() => {}'
+  if (value instanceof Date) {
+    const parts = [value.getFullYear(), value.getMonth(), value.getDate()]
+    return `new Date(${parts.join(', ')})`
+  }
   const element = elementOf(value as ReactNode)
   if (element) return elementLines(element).join('\n')
   if (Array.isArray(value)) return `[${value.map(formatValue).join(', ')}]`
@@ -143,15 +147,18 @@ export function toJsx(node: ReactNode): string {
 
 /** Names of library components used anywhere in `node`, in order of appearance. */
 export function usedLibraryNames(node: ReactNode, found = new Set<string>()) {
-  for (const kid of Children.toArray(node)) {
-    const element = elementOf(kid)
-    if (!element) continue
-    const name = nameOf(element.type)
-    if (libraryNames.has(element.type)) found.add(name)
-    for (const value of Object.values(element.props)) {
-      if (isValidElement(value) || Array.isArray(value)) {
-        usedLibraryNames(value as ReactNode, found)
-      }
+  // Array props can hold plain data (options, say), which is not a React child,
+  // so arrays are walked by hand instead of through `Children`.
+  if (Array.isArray(node)) {
+    for (const child of node) usedLibraryNames(child, found)
+    return found
+  }
+  const element = elementOf(node)
+  if (!element) return found
+  if (libraryNames.has(element.type)) found.add(nameOf(element.type))
+  for (const value of Object.values(element.props)) {
+    if (isValidElement(value) || Array.isArray(value)) {
+      usedLibraryNames(value as ReactNode, found)
     }
   }
   return found

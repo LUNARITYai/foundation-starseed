@@ -12,7 +12,7 @@ Designed and built by [LUNARITY](https://lunarity.ai), an AI-native Software Eng
 
 ## What is in it
 
-- **30 components** in seven groups (Typography, Layout, Actions, Forms, Data display, Feedback, Overlays), built on Radix primitives where behavior matters. Each has stories, unit tests and, for interactive ones, an axe check.
+- **39 components** in eight groups (Typography, Layout, Actions, Forms, Data display, Feedback, Navigation, Overlays), built on Radix primitives where behavior matters. Each has stories, unit tests and, for interactive ones, an axe check.
 - **Two-layer tokens.** Primitives (palette, type, spacing, radius, shadow, motion) and semantic roles (`background`, `primary`, `accent-strong`, ...) in light and dark. Components only use the semantic layer.
 - **Two runtime knobs.** `--ds-palette-accent-base` re-tints the whole accent scale; `--ds-radius-base` re-scales every radius. The showcase has a playground that sets them.
 - **Documented from source.** Token tables, contrast ratios, specimens and code snippets are generated from the token build and the components themselves, so the docs cannot go stale.
@@ -94,15 +94,15 @@ Each component is colocated with `Component.test.tsx` and `Component.stories.tsx
 
 ### Radix and shadcn/ui
 
-The system mixes its own components with ones built on [Radix](https://www.radix-ui.com/primitives) and laid out the [shadcn/ui](https://ui.shadcn.com/) way. Of the 30 component modules:
+The system mixes its own components with ones built on [Radix](https://www.radix-ui.com/primitives) and laid out the [shadcn/ui](https://ui.shadcn.com/) way. Of the 39 component modules:
 
-| Basis                                | Components                                                                                                              |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| Radix primitive, shadcn/ui structure | Accordion, Avatar, Checkbox, Dialog, DropdownMenu, Label, Popover, RadioGroup, Select, Separator, Switch, Tabs, Tooltip |
-| shadcn/ui structure without Radix    | Skeleton, Textarea, Toaster (on [Sonner](https://sonner.emilkowal.ski/))                                                |
-| Written for this system              | Alert, Badge, Button, Card, Container, Field, Heading, Input, Kbd, Progress, Stack, Table, Text, ThemeToggle            |
+| Basis                                   | Components                                                                                                                                                                                               |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Radix primitive, shadcn/ui structure    | Accordion, Avatar, Checkbox, Dialog, DropdownMenu, Label, Popover, RadioGroup, Select, Separator, Sheet, Slider, Switch, Tabs, ToggleGroup, Tooltip                                                      |
+| shadcn/ui structure, no Radix primitive | Breadcrumb, Calendar (on [react-day-picker](https://daypicker.dev/)), Command (on [cmdk](https://github.com/pacocoursey/cmdk)), Skeleton, Textarea, Toaster (on [Sonner](https://sonner.emilkowal.ski/)) |
+| Written for this system                 | Alert, Badge, Button, Card, Combobox, Container, DatePicker, Field, Heading, Input, Kbd, Pagination, Progress, Stack, Table, Text, ThemeToggle                                                           |
 
-Radix supplies keyboard behavior, focus management and ARIA wiring. The look is this system's own: semantic tokens and the shared rules in `src/lib/styles.ts`. `Button` also uses Radix `Slot` for `asChild`.
+Radix supplies keyboard behavior, focus management and ARIA wiring. The look is this system's own: semantic tokens and the shared rules in `src/lib/styles.ts`. `Button` and `Breadcrumb` also use Radix `Slot` for `asChild`. `cmdk` and `react-day-picker` are there because Radix has no primitive for them: see [ADR 0002](docs/adr/0002-radix-first-cmdk-and-react-day-picker-where-it-has-no-primitive.md).
 
 Files that follow shadcn/ui have lowercase names (`dialog.tsx`); the system's own use PascalCase (`Button.tsx`). `components.json` is set up for adding more with the shadcn CLI; export them from `src/components/index.ts` and give each a story, a test and a docs entry.
 

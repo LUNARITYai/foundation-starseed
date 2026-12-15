@@ -15,6 +15,13 @@ export const focusRing =
 /** Disabled treatment shared by every control. */
 export const disabledState = 'disabled:cursor-not-allowed disabled:opacity-50'
 
+/**
+ * Disabled look for a control that stays focusable, marked `aria-disabled`.
+ * The component ignores the click itself.
+ */
+export const ariaDisabledState =
+  'aria-disabled:cursor-not-allowed aria-disabled:opacity-50'
+
 /** Transition used for hover and state changes on controls. */
 export const controlTransition = 'transition-colors duration-fast'
 
@@ -28,6 +35,16 @@ export const fieldControl = [
   disabledState,
 ].join(' ')
 
+/** A field that opens a popup: Select, Combobox and DatePicker. */
+export const fieldTrigger = `flex h-10 cursor-pointer items-center gap-2 ${fieldControl}`
+
+/**
+ * Accent bar under the current location in navigation, like the active tab.
+ * The component places it with an `after:bottom-*` class.
+ */
+export const currentBar =
+  'after:absolute after:inset-x-0 after:h-0.5 after:bg-accent-strong'
+
 /** Floating surface shared by dialog, popover-like menus and select content. */
 export const floatingSurface =
   'border border-border bg-popover text-popover-foreground shadow-md'
@@ -36,6 +53,27 @@ export const floatingSurface =
 export const floatingMotion =
   'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2'
 
-/** Row inside a menu or listbox. */
-export const menuItem =
-  'relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors duration-fast focus:bg-muted focus:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0'
+/**
+ * Under reduced motion, keeps a fade visible: the global rule in globals.css
+ * cuts every animation short, which is meant to stop movement.
+ */
+export const reducedMotionFade =
+  'motion-reduce:[animation-duration:var(--ds-motion-duration-normal)]!'
+
+/**
+ * Open / close animation for panels attached to a viewport edge. The component
+ * adds the slide for its side under `motion-safe:`; reduced motion fades.
+ */
+export const sheetMotion = [
+  'data-[state=open]:animate-in data-[state=closed]:animate-out',
+  '[--tw-animation-duration:var(--ds-motion-duration-slow)]',
+  'motion-reduce:data-[state=open]:fade-in-0 motion-reduce:data-[state=closed]:fade-out-0',
+  reducedMotionFade,
+].join(' ')
+
+/** Layout of a row inside a menu or listbox, without its state styles. */
+export const menuRow =
+  'relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors duration-fast [&_svg]:size-4 [&_svg]:shrink-0'
+
+/** Row inside a Radix menu or listbox. */
+export const menuItem = `${menuRow} focus:bg-muted focus:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50`

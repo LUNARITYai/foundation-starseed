@@ -6,7 +6,8 @@ window.HTMLElement.prototype.setPointerCapture = () => {}
 window.HTMLElement.prototype.releasePointerCapture = () => {}
 window.HTMLElement.prototype.scrollIntoView = () => {}
 
-// jsdom has no ResizeObserver; Radix (checkbox, switch, popper) observes sizes.
+// jsdom has no ResizeObserver; Radix (checkbox, switch, popper) and cmdk
+// (Command, Combobox) observe sizes, and cmdk also calls scrollIntoView above.
 if (typeof window.ResizeObserver === 'undefined') {
   window.ResizeObserver = class {
     observe() {}

@@ -46,6 +46,7 @@ const preview: Preview = {
           'Forms',
           'Data display',
           'Feedback',
+          'Navigation',
           'Overlays',
         ],
       },

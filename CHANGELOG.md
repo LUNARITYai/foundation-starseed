@@ -3,7 +3,7 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [0.3.0] - 2026-12-14
+## [0.3.0] - 2026-12-15
 
 Seven components for forms, filter bars and paged, hierarchical lists, plus
 `Command` and `Calendar`, which two of them are built on.

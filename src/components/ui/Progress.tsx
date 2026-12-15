@@ -1,18 +1,36 @@
 import { forwardRef, type HTMLAttributes } from 'react'
+import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
-type ProgressProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
-  /** 0 to `max`. Leave it out for an indeterminate bar. */
-  value?: number | null
-  max?: number
-}
+/** The fill: ink by default, or a status color once the outcome is known. */
+const progressVariants = cva(
+  'h-full rounded-full transition-[width] duration-slow',
+  {
+    variants: {
+      variant: {
+        default: 'bg-primary',
+        success: 'bg-success',
+        destructive: 'bg-destructive',
+      },
+    },
+    defaultVariants: { variant: 'default' },
+  },
+)
+
+type ProgressProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> &
+  VariantProps<typeof progressVariants> & {
+    /** 0 to `max`. Leave it out for an indeterminate bar. */
+    value?: number | null
+    max?: number
+  }
 
 /**
  * Determinate or indeterminate progress bar. It needs an accessible name:
- * pass `aria-label` or `aria-labelledby`.
+ * pass `aria-label` or `aria-labelledby`. A status variant never stands alone:
+ * say what happened in text next to it.
  */
 const Progress = forwardRef<HTMLDivElement, ProgressProps>(
-  ({ value = null, max = 100, className, ...props }, ref) => {
+  ({ value = null, max = 100, variant, className, ...props }, ref) => {
     const determinate = value !== null
     const percent = determinate
       ? Math.min(100, Math.max(0, (value / max) * 100))
@@ -33,7 +51,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(
       >
         <div
           className={cn(
-            'h-full rounded-full bg-primary transition-[width] duration-slow',
+            progressVariants({ variant }),
             !determinate && 'animate-pulse',
           )}
           style={{ width: `${percent}%` }}
@@ -44,5 +62,5 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(
 )
 Progress.displayName = 'Progress'
 
-export { Progress }
+export { Progress, progressVariants }
 export type { ProgressProps }

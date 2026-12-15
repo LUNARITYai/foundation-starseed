@@ -46,7 +46,7 @@ Foundation Starseed is a token-driven React design system with a showcase app an
 
 Monochrome with one accent. Primary is ink; the accent marks focus, the active item and one call to action per view. Depth comes from hairline borders, shadows are for floating things, radius is small. Type is Geist and Geist Mono.
 
-A selected value uses ink (`primary` or a muted surface), the current location in navigation uses the accent (like the active tab), and today's date gets a small accent dot.
+A selected value uses ink (`primary` or a muted surface), the current location in navigation uses the accent (like the active tab), and today's date has its number in `accent-strong`.
 
 ## Testing notes
 

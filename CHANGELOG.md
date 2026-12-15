@@ -52,7 +52,8 @@ stories and `src/showcase/docs/*.docs.tsx` files, and add their exports to
 - ADR 0002: Radix first, `cmdk` and `react-day-picker` where it has no
   primitive. `AGENTS.md` links to it.
 - A visual rule in `AGENTS.md`: a selected value uses ink, the current location
-  in navigation uses the accent, and today's date gets a small accent dot.
+  in navigation uses the accent, and today's date has its number in
+  `accent-strong`.
 
 ### Changed
 

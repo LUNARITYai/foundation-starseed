@@ -35,7 +35,7 @@ const navButton = cn(
   ariaDisabledState,
 )
 
-// Cells carry what spans days: the range band and the today dot.
+// Cells carry what spans days: the range band.
 const classNames: DayPickerProps['classNames'] = {
   root: 'w-fit text-sm text-foreground',
   months: 'flex flex-col gap-4 sm:flex-row',
@@ -48,8 +48,7 @@ const classNames: DayPickerProps['classNames'] = {
     'col-span-3 border-separate border-spacing-x-0 border-spacing-y-1',
   weekday: 'size-9 text-xs font-normal text-muted-foreground',
   day: 'relative size-9 p-0 text-center',
-  today:
-    'after:pointer-events-none after:absolute after:bottom-1 after:left-1/2 after:z-20 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-accent',
+  today: '',
   outside: 'text-muted-foreground',
   range_start: 'rounded-l-md bg-muted',
   range_middle: 'bg-muted',
@@ -73,9 +72,14 @@ function CalendarChevron({ orientation }: ChevronProps) {
   return <Icon className="size-4" aria-hidden />
 }
 
-/** A day inside a range stays on the muted band; any other selected day is ink. */
+/**
+ * A day inside a range stays on the muted band; any other selected day is ink.
+ * Today's number is accent-strong (underlined in accent on the range band)
+ * unless the day is ink.
+ */
 function CalendarDayButton({ className, ...props }: DayButtonProps) {
-  const { selected, range_middle, disabled } = props.modifiers
+  const { selected, range_middle, disabled, today } = props.modifiers
+  const ink = selected && !range_middle
   return (
     <DayButton
       {...props}
@@ -83,9 +87,12 @@ function CalendarDayButton({ className, ...props }: DayButtonProps) {
         'relative inline-flex size-9 cursor-pointer items-center justify-center rounded-md hover:bg-muted focus-visible:z-10',
         controlTransition,
         focusRing,
-        selected &&
-          !range_middle &&
-          'bg-primary text-primary-foreground hover:bg-primary/85',
+        ink && 'bg-primary text-primary-foreground hover:bg-primary/85',
+        today && !ink && !range_middle && 'font-medium text-accent-strong',
+        // accent-strong text falls under 4.5:1 on the muted band, so mark it instead.
+        today &&
+          range_middle &&
+          'font-medium underline decoration-accent-strong decoration-2 underline-offset-4',
         disabled && 'cursor-not-allowed opacity-50',
         className,
       )}

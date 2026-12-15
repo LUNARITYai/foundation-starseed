@@ -1,9 +1,10 @@
-import { Github, SlidersHorizontal, Sparkle } from 'lucide-react'
+import { SlidersHorizontal, Sparkle } from 'lucide-react'
 
 import { Button, ThemeToggle } from '@/components'
 import { currentBar } from '@/lib/styles'
 import { cn } from '@/lib/utils'
 import { site } from '@/site'
+import { GithubMark } from './GithubMark'
 import { usePlayground } from '../playground/context'
 import { PLAYGROUND_PANEL_ID } from '../playground/Playground'
 import { STORYBOOK_URL } from '../links'
@@ -70,6 +71,16 @@ export function Header({ current }: { current: ViewId }) {
         </div>
         <Nav current={current} />
         <div className="flex items-center gap-1">
+          {STORYBOOK_URL && (
+            <Button
+              asChild
+              variant="ghost"
+              size="sm"
+              className="hidden sm:inline-flex"
+            >
+              <a href={STORYBOOK_URL}>Storybook</a>
+            </Button>
+          )}
           <Button
             variant="outline"
             size="sm"
@@ -81,22 +92,12 @@ export function Header({ current }: { current: ViewId }) {
             <SlidersHorizontal aria-hidden />
             Playground
           </Button>
-          <ThemeToggle size="sm" className="size-8 px-0" />
-          {STORYBOOK_URL && (
-            <Button
-              asChild
-              variant="ghost"
-              size="sm"
-              className="hidden sm:inline-flex"
-            >
-              <a href={STORYBOOK_URL}>Storybook</a>
-            </Button>
-          )}
           <Button asChild variant="ghost" size="sm" className="size-8 px-0">
             <a href={site.repositoryUrl} aria-label="GitHub repository">
-              <Github aria-hidden />
+              <GithubMark />
             </a>
           </Button>
+          <ThemeToggle size="sm" className="size-8 px-0" />
         </div>
       </div>
     </header>

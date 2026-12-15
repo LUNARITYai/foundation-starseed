@@ -1,9 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Avatar, AvatarFallback, AvatarImage } from './avatar'
 
-// Inline SVG so the story does not depend on the network.
-const image =
-  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' fill='%23737373'/><circle cx='20' cy='16' r='7' fill='%23fafafa'/><path d='M6 40c2-9 8-13 14-13s12 4 14 13z' fill='%23fafafa'/></svg>"
+import maya from '@/assets/avatars/person-1.webp'
+import jonas from '@/assets/avatars/person-2.webp'
 
 const meta = {
   title: 'Data display/Avatar',
@@ -18,8 +17,8 @@ type Story = StoryObj<typeof meta>
 export const WithImage: Story = {
   render: (args) => (
     <Avatar {...args}>
-      <AvatarImage src={image} alt="Ada Lovelace" />
-      <AvatarFallback>AL</AvatarFallback>
+      <AvatarImage src={maya} alt="Maya Lind" />
+      <AvatarFallback>ML</AvatarFallback>
     </Avatar>
   ),
 }
@@ -28,7 +27,7 @@ export const Fallback: Story = {
   render: (args) => (
     <Avatar {...args}>
       <AvatarImage src="" alt="" />
-      <AvatarFallback>AL</AvatarFallback>
+      <AvatarFallback>ML</AvatarFallback>
     </Avatar>
   ),
 }
@@ -39,11 +38,12 @@ export const Overview: Story = {
       {(['sm', 'default', 'lg'] as const).map((size) => (
         <div key={size} className="flex items-center gap-3">
           <Avatar size={size}>
-            <AvatarImage src={image} alt="Ada Lovelace" />
-            <AvatarFallback>AL</AvatarFallback>
+            <AvatarImage src={maya} alt="Maya Lind" />
+            <AvatarFallback>ML</AvatarFallback>
           </Avatar>
           <Avatar size={size}>
-            <AvatarFallback>GH</AvatarFallback>
+            <AvatarImage src={jonas} alt="Jonas Berg" />
+            <AvatarFallback>JB</AvatarFallback>
           </Avatar>
           <Avatar size={size}>
             <AvatarFallback>KO</AvatarFallback>

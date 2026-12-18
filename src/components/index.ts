@@ -75,6 +75,24 @@ export {
 } from './ui/accordion'
 
 export {
+  Sidebar,
+  SidebarProvider,
+  SidebarHeader,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarGroupTrigger,
+  SidebarGroupContent,
+  SidebarMenu,
+  SidebarItem,
+  SidebarTrigger,
+  sidebarItemVariants,
+  useSidebar,
+} from './ui/sidebar'
+export type { SidebarItemProps, SidebarProviderProps } from './ui/sidebar'
+
+export {
   Collapsible,
   CollapsibleTrigger,
   CollapsibleContent,

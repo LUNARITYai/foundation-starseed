@@ -73,6 +73,7 @@ import {
 import { cn } from '@/lib/utils'
 import { PageHeader } from '../ui/Page'
 import { DeploymentsExample } from './DeploymentsExample'
+import { SettingsExample } from './SettingsExample'
 
 type Role = 'Admin' | 'Editor' | 'Viewer'
 
@@ -744,6 +745,7 @@ export function ExampleView() {
       </PageHeader>
       <ProjectSettings />
       <DeploymentsExample />
+      <SettingsExample />
     </>
   )
 }

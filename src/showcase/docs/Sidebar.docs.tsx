@@ -15,10 +15,10 @@ import {
 } from '@/components'
 import { defineDoc } from '../registry/types'
 
-const demo = (defaultOpen: boolean) => (
+const demo = (defaultOpen: boolean, label: string) => (
   <div className="h-80 w-full overflow-hidden rounded-lg border border-border">
     <SidebarProvider defaultOpen={defaultOpen}>
-      <Sidebar aria-label="Example app">
+      <Sidebar aria-label={label}>
         <SidebarHeader>
           <span className="px-1 text-sm font-semibold">Starseed</span>
         </SidebarHeader>
@@ -74,12 +74,16 @@ export default defineDoc({
   a11y: 'A navigation landmark named by aria-label. The current item has aria-current="page" and the accent. The trigger is a labelled button with aria-expanded; in the rail each item keeps its accessible name and shows it in a tooltip. Group triggers expose aria-expanded. On narrow screens the sheet is a dialog and closes when an item is chosen.',
   icons: ['Home', 'Settings', 'Users'],
   examples: [
-    { title: 'Expanded', layout: 'fill', render: () => demo(true) },
+    {
+      title: 'Expanded',
+      layout: 'fill',
+      render: () => demo(true, 'Expanded example'),
+    },
     {
       title: 'Collapsed to a rail',
       description: 'Labels move into tooltips.',
       layout: 'fill',
-      render: () => demo(false),
+      render: () => demo(false, 'Collapsed example'),
     },
   ],
 })

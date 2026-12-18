@@ -194,4 +194,36 @@ describe('DatePicker', () => {
       await expectNoAxeViolations(baseElement)
     },
   )
+
+  it('translates the dialog name and passes labels on to its calendar', async () => {
+    const user = userEvent.setup()
+    render(
+      <DatePicker
+        aria-label="Termin"
+        defaultValue={DEC_14}
+        labels={{ chooseDate: 'Wybierz datę', nextMonth: 'Następny miesiąc' }}
+      />,
+    )
+    await user.click(screen.getByRole('combobox', { name: 'Termin' }))
+    expect(screen.getByRole('dialog', { name: 'Wybierz datę' })).toBeVisible()
+    expect(
+      screen.getByRole('button', { name: 'Następny miesiąc' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Go to the Previous Month' }),
+    ).toBeInTheDocument()
+  })
+
+  it('translates the name of the range dialog', async () => {
+    const user = userEvent.setup()
+    render(
+      <DatePicker
+        mode="range"
+        aria-label="Okres"
+        labels={{ chooseDateRange: 'Wybierz okres' }}
+      />,
+    )
+    await user.click(screen.getByRole('combobox', { name: 'Okres' }))
+    expect(screen.getByRole('dialog', { name: 'Wybierz okres' })).toBeVisible()
+  })
 })

@@ -41,6 +41,11 @@ export type DatePickerProps = DatePickerBaseProps &
     | ({ mode: 'range' } & ValueProps<DateRange>)
   )
 
+const defaultLabels = {
+  chooseDate: 'Choose date',
+  chooseDateRange: 'Choose date range',
+}
+
 const medium = { dateStyle: 'medium' } as const
 
 function formatValue(value: Date | DateRange | undefined, locale: string) {
@@ -60,7 +65,7 @@ const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
       defaultValue,
       onValueChange,
       locale = 'en-US',
-      labels,
+      labels: labelOverrides,
       placeholder = mode === 'range' ? 'Pick a date range' : 'Pick a date',
       className,
       ...buttonProps
@@ -79,7 +84,11 @@ const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
       ;(onValueChange as ValueProps<Date | DateRange>['onValueChange'])?.(next)
     }
 
-    const calendar = { autoFocus: true, locale, labels }
+    const { chooseDate, chooseDateRange, ...calendarLabels } = {
+      ...defaultLabels,
+      ...labelOverrides,
+    }
+    const calendar = { autoFocus: true, locale, labels: calendarLabels }
 
     return (
       <Popover open={open} onOpenChange={setOpen}>
@@ -104,11 +113,7 @@ const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
         </PopoverTrigger>
         <PopoverContent
           className="w-auto p-3"
-          aria-label={
-            mode === 'range'
-              ? (labels?.chooseDateRange ?? 'Choose date range')
-              : (labels?.chooseDate ?? 'Choose date')
-          }
+          aria-label={mode === 'range' ? chooseDateRange : chooseDate}
         >
           {mode === 'range' ? (
             <Calendar

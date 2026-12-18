@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 // Sizes follow Button's sm, default and lg. The `!` wins over Button's
 // `[&_svg]:size-4` when a Spinner sits inside one.
 const spinnerVariants = cva(
-  'motion-safe:animate-spin motion-reduce:animate-pulse motion-reduce:[animation-iteration-count:infinite]! motion-reduce:[animation-duration:var(--ds-motion-duration-slow,1.5s)]!',
+  'motion-safe:animate-spin motion-reduce:animate-pulse motion-reduce:[animation-iteration-count:infinite]! motion-reduce:[animation-duration:var(--ds-motion-duration-slow)]!',
   {
     variants: {
       size: {
@@ -36,7 +36,6 @@ const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(
     return (
       <span
         ref={ref}
-        data-spinner=""
         role={hidden ? undefined : 'status'}
         aria-label={hidden ? undefined : label}
         className={cn('inline-flex items-center justify-center', className)}

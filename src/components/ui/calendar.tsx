@@ -49,8 +49,12 @@ export type CalendarProps = DistributiveOmit<
 > & {
   /** BCP 47 tag that drives month and day names. Default `en-US`. */
   locale?: string
-  /** Translations of the screen reader text, merged over the English defaults. */
-  labels?: Partial<CalendarLabels>
+  /**
+   * Translations of the screen reader text, merged over the English defaults.
+   * react-day-picker's own label functions (`labelGrid`, `labelDayButton`...)
+   * are accepted too and win over the built-in ones.
+   */
+  labels?: Partial<CalendarLabels> & Partial<DayPickerProps['labels']>
 }
 
 const navButton = cn(
@@ -128,12 +132,18 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>((allProps, ref) => {
   const {
     locale = 'en-US',
     formatters,
-    labels: labelOverrides,
+    labels: labelProps,
     classNames: overrides,
     components,
     ...props
   } = allProps
-  const text = { ...defaultLabels, ...labelOverrides }
+  const {
+    today: todayLabel,
+    selected: selectedLabel,
+    previousMonth,
+    nextMonth,
+    ...labelFunctions
+  } = { ...defaultLabels, ...labelProps }
   const month = (date: Date) =>
     formatDate(date, locale, { month: 'long', year: 'numeric' })
 
@@ -164,14 +174,15 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>((allProps, ref) => {
           labelWeekday: (date) => formatDate(date, locale, { weekday: 'long' }),
           labelDayButton: (date, { today, selected }) =>
             [
-              today && text.today,
+              today && todayLabel,
               formatDate(date, locale, { dateStyle: 'full' }),
-              selected && text.selected,
+              selected && selectedLabel,
             ]
               .filter(Boolean)
               .join(', '),
-          labelPrevious: () => text.previousMonth,
-          labelNext: () => text.nextMonth,
+          labelPrevious: () => previousMonth,
+          labelNext: () => nextMonth,
+          ...labelFunctions,
         }}
         {...props}
       />

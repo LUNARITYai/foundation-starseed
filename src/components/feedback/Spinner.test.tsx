@@ -66,7 +66,7 @@ describe('Spinner', () => {
   it('shows no second status inside a loading Button', () => {
     const { container } = render(<Button loading>Save</Button>)
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
-    expect(container.querySelector('[data-spinner]')).toBeInTheDocument()
+    expect(container.querySelector('button svg')).toBeInTheDocument()
     expect(screen.getByRole('button')).toHaveAttribute('aria-busy', 'true')
     expect(screen.getByRole('button')).toBeDisabled()
   })

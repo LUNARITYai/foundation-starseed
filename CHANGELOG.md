@@ -3,6 +3,16 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- **`DatePicker` and `Calendar`**: a `labels` prop translates the screen reader
+  text ("Choose date", "Choose date range", "Today", "selected" and the month
+  arrows). It is merged over the English defaults, and `DatePicker` passes it to
+  its `Calendar`. `Calendar`'s `labels` no longer takes react-day-picker's label
+  functions.
+
 ## [0.3.0] - 2026-12-15
 
 Seven components for forms, filter bars and paged, hierarchical lists, plus

@@ -6,8 +6,15 @@ import { useControllableValue } from '@/hooks/useControllableValue'
 import { formatDate, formatDateRange } from '@/lib/date'
 import { fieldTrigger } from '@/lib/styles'
 import { cn } from '@/lib/utils'
-import { Calendar } from '../ui/calendar'
+import { Calendar, type CalendarLabels } from '../ui/calendar'
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover'
+
+export interface DatePickerLabels extends CalendarLabels {
+  /** Name of the dialog in `single` mode. Default `Choose date`. */
+  chooseDate: string
+  /** Name of the dialog in `range` mode. Default `Choose date range`. */
+  chooseDateRange: string
+}
 
 interface DatePickerBaseProps extends Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
@@ -17,6 +24,8 @@ interface DatePickerBaseProps extends Omit<
   locale?: string
   /** Shown while there is no value. */
   placeholder?: string
+  /** Translations of the screen reader text, merged over the English defaults. */
+  labels?: Partial<DatePickerLabels>
 }
 
 interface ValueProps<T> {
@@ -51,6 +60,7 @@ const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
       defaultValue,
       onValueChange,
       locale = 'en-US',
+      labels,
       placeholder = mode === 'range' ? 'Pick a date range' : 'Pick a date',
       className,
       ...buttonProps
@@ -69,7 +79,7 @@ const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
       ;(onValueChange as ValueProps<Date | DateRange>['onValueChange'])?.(next)
     }
 
-    const calendar = { autoFocus: true, locale }
+    const calendar = { autoFocus: true, locale, labels }
 
     return (
       <Popover open={open} onOpenChange={setOpen}>
@@ -94,7 +104,11 @@ const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
         </PopoverTrigger>
         <PopoverContent
           className="w-auto p-3"
-          aria-label={mode === 'range' ? 'Choose date range' : 'Choose date'}
+          aria-label={
+            mode === 'range'
+              ? (labels?.chooseDateRange ?? 'Choose date range')
+              : (labels?.chooseDate ?? 'Choose date')
+          }
         >
           {mode === 'range' ? (
             <Calendar

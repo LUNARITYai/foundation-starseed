@@ -24,9 +24,33 @@ import type { DistributiveOmit } from '@/lib/types'
 import { cn } from '@/lib/utils'
 import { buttonVariants } from './Button'
 
-export type CalendarProps = DistributiveOmit<DayPickerProps, 'locale'> & {
+/** Screen reader text that `locale` does not translate. */
+export interface CalendarLabels {
+  /** Prefix of today's day button. Default `Today`. */
+  today: string
+  /** Suffix of a selected day button. Default `selected`. */
+  selected: string
+  /** Name of the previous month button. Default `Go to the Previous Month`. */
+  previousMonth: string
+  /** Name of the next month button. Default `Go to the Next Month`. */
+  nextMonth: string
+}
+
+const defaultLabels: CalendarLabels = {
+  today: 'Today',
+  selected: 'selected',
+  previousMonth: 'Go to the Previous Month',
+  nextMonth: 'Go to the Next Month',
+}
+
+export type CalendarProps = DistributiveOmit<
+  DayPickerProps,
+  'locale' | 'labels'
+> & {
   /** BCP 47 tag that drives month and day names. Default `en-US`. */
   locale?: string
+  /** Translations of the screen reader text, merged over the English defaults. */
+  labels?: Partial<CalendarLabels>
 }
 
 const navButton = cn(
@@ -104,11 +128,12 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>((allProps, ref) => {
   const {
     locale = 'en-US',
     formatters,
-    labels,
+    labels: labelOverrides,
     classNames: overrides,
     components,
     ...props
   } = allProps
+  const text = { ...defaultLabels, ...labelOverrides }
   const month = (date: Date) =>
     formatDate(date, locale, { month: 'long', year: 'numeric' })
 
@@ -137,16 +162,16 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>((allProps, ref) => {
         labels={{
           labelGrid: month,
           labelWeekday: (date) => formatDate(date, locale, { weekday: 'long' }),
-          // "Today" and "selected" stay English, as in react-day-picker.
           labelDayButton: (date, { today, selected }) =>
             [
-              today && 'Today',
+              today && text.today,
               formatDate(date, locale, { dateStyle: 'full' }),
-              selected && 'selected',
+              selected && text.selected,
             ]
               .filter(Boolean)
               .join(', '),
-          ...labels,
+          labelPrevious: () => text.previousMonth,
+          labelNext: () => text.nextMonth,
         }}
         {...props}
       />

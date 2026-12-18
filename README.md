@@ -12,7 +12,7 @@ Designed and built by [LUNARITY](https://lunarity.ai), an AI-native Software Eng
 
 ## What is in it
 
-- **39 components** in eight groups (Typography, Layout, Actions, Forms, Data display, Feedback, Navigation, Overlays), built on Radix primitives where behavior matters. Each has stories, unit tests and, for interactive ones, an axe check.
+- **44 components** in eight groups (Typography, Layout, Actions, Forms, Data display, Feedback, Navigation, Overlays), built on Radix primitives where behavior matters. Each has stories, unit tests and, for interactive ones, an axe check.
 - **Two-layer tokens.** Primitives (palette, type, spacing, radius, shadow, motion) and semantic roles (`background`, `primary`, `accent-strong`, ...) in light and dark. Components only use the semantic layer.
 - **Two runtime knobs.** `--ds-palette-accent-base` re-tints the whole accent scale; `--ds-radius-base` re-scales every radius. The showcase has a playground that sets them.
 - **Documented from source.** Token tables, contrast ratios, specimens and code snippets are generated from the token build and the components themselves, so the docs cannot go stale.
@@ -25,6 +25,10 @@ Designed and built by [LUNARITY](https://lunarity.ai), an AI-native Software Eng
 | Example: settings                                           | Example: deployments                                      |
 | ----------------------------------------------------------- | --------------------------------------------------------- |
 | ![Example, project settings](docs/images/example-light.png) | ![Example, deployments](docs/images/deployments-dark.png) |
+
+| Example: settings in an app shell                                          |
+| -------------------------------------------------------------------------- |
+| ![Example, settings in an app shell](docs/images/settings-shell-light.png) |
 
 ## Use it as a starter
 

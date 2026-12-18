@@ -35,6 +35,12 @@ const shots = [
     theme: 'dark',
     target: '[aria-label="Example: deployments"]',
   },
+  {
+    file: 'settings-shell-light.png',
+    hash: '#/example',
+    theme: 'light',
+    target: '[aria-label="Example: settings in an app shell"]',
+  },
 ]
 
 // A fixed date keeps calendars and relative times identical between runs.

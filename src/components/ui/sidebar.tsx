@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils'
 import {
   controlTransition,
   currentBar,
+  ariaDisabledState,
   disabledState,
   focusRing,
 } from '@/lib/styles'
@@ -280,7 +281,7 @@ const sidebarItemVariants = cva(
     controlTransition,
     focusRing,
     disabledState,
-    'aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
+    ariaDisabledState,
   ],
   {
     variants: {

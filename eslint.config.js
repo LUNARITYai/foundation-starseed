@@ -32,6 +32,7 @@ export default defineConfig([
         'error',
         {
           allowExportNames: [
+            'spinnerVariants',
             'alertVariants',
             'avatarVariants',
             'badgeVariants',

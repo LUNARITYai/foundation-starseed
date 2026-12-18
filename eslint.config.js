@@ -42,6 +42,8 @@ export default defineConfig([
             'headingVariants',
             'progressVariants',
             'sheetVariants',
+            'sidebarItemVariants',
+            'useSidebar',
             'stackVariants',
             'toggleGroupItemVariants',
             'textVariants',

@@ -47,10 +47,8 @@ stories and `src/showcase/docs/*.docs.tsx` files, and add their exports to
   "Choose date range", "Today", "selected" and the month arrows), merged over
   the English defaults. `DatePicker` passes it to its `Calendar`. The types
   `CalendarLabels` and `DatePickerLabels` are exported.
-  **`Calendar`'s `labels` no longer takes react-day-picker's label functions.**
-  If you passed `labels={{ labelDayButton: ... }}` or similar, move the text
-  into `today`, `selected`, `previousMonth` or `nextMonth`; for anything else,
-  wrap `Calendar` or edit the `labels` object inside `ui/calendar.tsx`.
+  `Calendar` also still takes react-day-picker's label functions
+  (`labelDayButton` and the rest); they win over the built-in ones.
 - **`Button` renders a `Spinner` while `loading`** (`ui/Button.tsx`), sized to
   the button, instead of an inline `LoaderCircle`. It needs `feedback/Spinner.tsx`.
 - `eslint.config.js` allows the `sidebarItemVariants`, `spinnerVariants` and

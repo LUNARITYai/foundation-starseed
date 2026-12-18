@@ -141,6 +141,27 @@ describe('Calendar', () => {
     expect(screen.getByRole('button', { name: /^Dziś, / })).toBeInTheDocument()
   })
 
+  it("lets react-day-picker's label functions win over the built-in ones", () => {
+    render(
+      <Calendar
+        defaultMonth={DECEMBER}
+        mode="single"
+        labels={{
+          nextMonth: 'Dalej',
+          labelNext: () => 'Custom next',
+          labelDayButton: (date) => `Day ${date.getDate()}`,
+        }}
+      />,
+    )
+    expect(
+      screen.getByRole('button', { name: 'Custom next' }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Day 14' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Go to the Previous Month' }),
+    ).toBeInTheDocument()
+  })
+
   it('forwards its ref to the root element', () => {
     const ref = createRef<HTMLDivElement>()
     const { container } = render(<Calendar ref={ref} />)

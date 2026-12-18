@@ -71,6 +71,18 @@ These are settings of your repository on GitHub; a copy does not inherit them.
 - Deploys: push to `main`, or run `gh workflow run deploy.yml`. The Deploy run succeeds (not "skipped"), and your `siteUrl` shows the showcase, styled, with Storybook under `storybook/`. If you skipped deploys, the run shows as skipped.
 - Vulnerability reports: in a public repository, `gh api "repos/{owner}/{repo}/private-vulnerability-reporting"` prints `{"enabled":true}`. In a private one, `SECURITY.md` names your channel and no longer mentions GitHub private vulnerability reporting.
 
+**Protect `main`.** GitHub does not carry rulesets or merge settings over to a repository created from a template. `.github/ruleset-main.json` is the starter's ruleset: a pull request is required, the CI `check` status must pass (the branch need not be up to date), history stays linear, only squash merges are allowed, and `main` can't be deleted or force-pushed. Run these in your repository (`gh` infers it from the clone):
+
+```sh
+gh api -X POST "repos/{owner}/{repo}/rulesets" --input .github/ruleset-main.json
+gh api -X PATCH "repos/{owner}/{repo}" \
+  -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false \
+  -F delete_branch_on_merge=true \
+  -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=PR_BODY
+```
+
+The `check` status only exists after CI has run once, so push to `main` or open a first pull request before relying on it. A private repository needs a paid GitHub plan for rulesets. Verify with `gh api "repos/{owner}/{repo}/rulesets" --jq '.[].name'`, which prints `main`.
+
 ## 6. Rewrite the README
 
 **Change** `README.md` so it describes your design system: your title, links, screenshots and license line, and no "Use it as a starter" section. The sections on getting started, scripts and architecture stay true for your copy.

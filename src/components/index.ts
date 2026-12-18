@@ -211,3 +211,10 @@ export { Combobox } from './ui/Combobox'
 export type { ComboboxProps, ComboboxOption } from './ui/Combobox'
 export { Spinner, spinnerVariants } from './feedback/Spinner'
 export type { SpinnerProps } from './feedback/Spinner'
+export {
+  EmptyState,
+  EmptyStateMedia,
+  EmptyStateTitle,
+  EmptyStateDescription,
+  EmptyStateActions,
+} from './feedback/EmptyState'

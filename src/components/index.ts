@@ -75,6 +75,12 @@ export {
 } from './ui/accordion'
 
 export {
+  Collapsible,
+  CollapsibleTrigger,
+  CollapsibleContent,
+} from './ui/collapsible'
+
+export {
   Popover,
   PopoverTrigger,
   PopoverContent,

@@ -209,3 +209,10 @@ export {
 
 export { Combobox } from './ui/Combobox'
 export type { ComboboxProps, ComboboxOption } from './ui/Combobox'
+export {
+  EmptyState,
+  EmptyStateMedia,
+  EmptyStateTitle,
+  EmptyStateDescription,
+  EmptyStateActions,
+} from './feedback/EmptyState'

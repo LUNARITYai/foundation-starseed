@@ -31,3 +31,6 @@ coverage
 # Claude Code: local settings and worktrees stay personal; the rest of .claude/ is shareable
 .claude/settings.local.json
 .claude/worktrees/
+
+# Local pnpm store, when pnpm puts it in the project
+.pnpm-store/

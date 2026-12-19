@@ -86,6 +86,82 @@ describe('Calendar', () => {
     ).toBeInTheDocument()
   })
 
+  it('keeps the English names without labels', () => {
+    render(
+      <Calendar
+        defaultMonth={DECEMBER}
+        selected={new Date(2026, 11, 14)}
+        mode="single"
+      />,
+    )
+    expect(
+      screen.getByRole('button', { name: 'Go to the Previous Month' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Go to the Next Month' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', {
+        name: 'Monday, December 14, 2026, selected',
+      }),
+    ).toBeInTheDocument()
+  })
+
+  it('takes translated labels, keeping the defaults for those left out', () => {
+    render(
+      <Calendar
+        defaultMonth={DECEMBER}
+        mode="single"
+        selected={new Date(2026, 11, 14)}
+        labels={{ selected: 'wybrany', previousMonth: 'Poprzedni miesiąc' }}
+      />,
+    )
+    expect(
+      screen.getByRole('button', { name: 'Poprzedni miesiąc' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Go to the Next Month' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', {
+        name: 'Monday, December 14, 2026, wybrany',
+      }),
+    ).toBeInTheDocument()
+  })
+
+  it('translates the label of today', () => {
+    const today = new Date()
+    render(
+      <Calendar
+        mode="single"
+        defaultMonth={today}
+        labels={{ today: 'Dziś' }}
+      />,
+    )
+    expect(screen.getByRole('button', { name: /^Dziś, / })).toBeInTheDocument()
+  })
+
+  it("lets react-day-picker's label functions win over the built-in ones", () => {
+    render(
+      <Calendar
+        defaultMonth={DECEMBER}
+        mode="single"
+        labels={{
+          nextMonth: 'Dalej',
+          labelNext: () => 'Custom next',
+          labelDayButton: (date) => `Day ${date.getDate()}`,
+        }}
+      />,
+    )
+    expect(
+      screen.getByRole('button', { name: 'Custom next' }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Day 14' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Go to the Previous Month' }),
+    ).toBeInTheDocument()
+  })
+
   it('forwards its ref to the root element', () => {
     const ref = createRef<HTMLDivElement>()
     const { container } = render(<Calendar ref={ref} />)

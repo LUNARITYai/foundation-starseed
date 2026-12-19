@@ -1,9 +1,9 @@
 import * as React from 'react'
 import { Slot } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
-import { LoaderCircle } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
+import { Spinner } from '../feedback/Spinner'
 import { controlTransition, disabledState, focusRing } from '@/lib/styles'
 
 const buttonVariants = cva(
@@ -90,7 +90,12 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         aria-busy={loading || undefined}
         {...props}
       >
-        {loading && <LoaderCircle className="animate-spin" aria-hidden />}
+        {loading && (
+          <Spinner
+            aria-hidden
+            size={size === 'sm' || size === 'lg' ? size : 'default'}
+          />
+        )}
         {children}
       </button>
     )

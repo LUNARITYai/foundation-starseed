@@ -75,6 +75,30 @@ export {
 } from './ui/accordion'
 
 export {
+  Sidebar,
+  SidebarProvider,
+  SidebarHeader,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarGroupTrigger,
+  SidebarGroupContent,
+  SidebarMenu,
+  SidebarItem,
+  SidebarTrigger,
+  sidebarItemVariants,
+  useSidebar,
+} from './ui/sidebar'
+export type { SidebarItemProps, SidebarProviderProps } from './ui/sidebar'
+
+export {
+  Collapsible,
+  CollapsibleTrigger,
+  CollapsibleContent,
+} from './ui/collapsible'
+
+export {
   Popover,
   PopoverTrigger,
   PopoverContent,
@@ -108,6 +132,19 @@ export {
   DialogTitle,
   DialogDescription,
 } from './ui/dialog'
+export {
+  AlertDialog,
+  AlertDialogPortal,
+  AlertDialogOverlay,
+  AlertDialogTrigger,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogFooter,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogAction,
+  AlertDialogCancel,
+} from './ui/alert-dialog'
 
 export {
   Sheet,
@@ -148,7 +185,7 @@ export {
 } from './ui/dropdown-menu'
 
 export { Calendar } from './ui/calendar'
-export type { CalendarProps } from './ui/calendar'
+export type { CalendarLabels, CalendarProps } from './ui/calendar'
 
 export { Pagination } from './ui/Pagination'
 export type { PaginationProps } from './ui/Pagination'
@@ -158,7 +195,7 @@ export { Field } from './form/Field'
 export type { FieldProps, FieldControlProps } from './form/Field'
 
 export { DatePicker } from './form/DatePicker'
-export type { DatePickerProps } from './form/DatePicker'
+export type { DatePickerLabels, DatePickerProps } from './form/DatePicker'
 export type { DateRange } from 'react-day-picker'
 
 // Layout
@@ -209,3 +246,12 @@ export {
 
 export { Combobox } from './ui/Combobox'
 export type { ComboboxProps, ComboboxOption } from './ui/Combobox'
+export { Spinner, spinnerVariants } from './feedback/Spinner'
+export type { SpinnerProps } from './feedback/Spinner'
+export {
+  EmptyState,
+  EmptyStateMedia,
+  EmptyStateTitle,
+  EmptyStateDescription,
+  EmptyStateActions,
+} from './feedback/EmptyState'

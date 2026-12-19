@@ -73,6 +73,7 @@ import {
 import { cn } from '@/lib/utils'
 import { PageHeader } from '../ui/Page'
 import { DeploymentsExample } from './DeploymentsExample'
+import { SettingsExample } from './SettingsExample'
 
 type Role = 'Admin' | 'Editor' | 'Viewer'
 
@@ -737,13 +738,16 @@ export function ExampleView() {
         label="Example"
         title="A real screen, from the library only"
       >
-        Project settings and deployments for a fictional product. Every control
-        is a library component and nothing is styled outside the tokens. Save
-        with an empty name, invite a teammate, filter the deployments, then
-        change the accent in the Playground and watch these screens follow.
+        A fictional product in three screens: a team and project form, a
+        deployments table with filters, and project settings inside an app shell
+        with a sidebar and a destructive flow. Every control is a library
+        component and nothing is styled outside the tokens. Save with an empty
+        name, invite a teammate, filter the deployments, delete the project,
+        then change the accent in the Playground and watch these screens follow.
       </PageHeader>
       <ProjectSettings />
       <DeploymentsExample />
+      <SettingsExample />
     </>
   )
 }

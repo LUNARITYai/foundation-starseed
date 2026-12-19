@@ -32,6 +32,7 @@ export default defineConfig([
         'error',
         {
           allowExportNames: [
+            'spinnerVariants',
             'alertVariants',
             'avatarVariants',
             'badgeVariants',
@@ -41,6 +42,8 @@ export default defineConfig([
             'headingVariants',
             'progressVariants',
             'sheetVariants',
+            'sidebarItemVariants',
+            'useSidebar',
             'stackVariants',
             'toggleGroupItemVariants',
             'textVariants',

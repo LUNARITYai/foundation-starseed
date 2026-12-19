@@ -3,6 +3,68 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.4.0] - 2026-12-18
+
+The pieces of an app shell: a `Sidebar`, `Collapsible`, `AlertDialog`,
+`EmptyState` and `Spinner`, a settings page that puts them together, and
+translatable screen reader text for `Calendar` and `DatePicker`.
+
+To port from an earlier copy: install the new dependencies, apply the changes to
+existing files under Changed, then copy the components you want with their tests,
+stories and `src/showcase/docs/*.docs.tsx` files, and add their exports to
+`src/components/index.ts`. Paths below are under `src/components/`. Copy
+`Spinner` before you update `Button`, which now imports it.
+
+### Added
+
+- **`Sidebar`** (`ui/sidebar.tsx`): app navigation in `SidebarProvider`,
+  `Sidebar`, `SidebarItem` and their parts, controlled or uncontrolled. Below
+  the `md` breakpoint it becomes a `Sheet`. `useSidebar` and
+  `sidebarItemVariants` are exported. Needs `Sheet`, `Collapsible`, `Tooltip`,
+  `src/hooks/useMediaQuery.ts`, `src/hooks/useControllableValue.ts` and the
+  shared style rules it imports from `src/lib/styles.ts`.
+- **`Collapsible`** (`ui/collapsible.tsx`): show and hide one region, on Radix.
+  Needs `@radix-ui/react-collapsible`, `focusRing` and `disabledState`.
+- **`AlertDialog`** (`ui/alert-dialog.tsx`): a modal that asks for confirmation
+  and does not close on an outside click, on Radix. Its action and cancel
+  buttons use `buttonVariants`. Needs `@radix-ui/react-alert-dialog`, `Button`,
+  `DialogHeader` and `DialogFooter` from `ui/dialog.tsx`, and `floatingSurface`.
+- **`EmptyState`** (`feedback/EmptyState.tsx`): an icon, title, description and
+  actions for a list with nothing in it. The heading level comes from the
+  caller. Needs `Heading`.
+- **`Spinner`** (`feedback/Spinner.tsx`): a busy indicator in three sizes.
+  `spinnerVariants` is exported. It pulses instead of turning under reduced motion, so
+  give it a label when it stands alone. Needs `lucide-react`, which is already
+  a dependency.
+- A settings page in an app shell in the Example view
+  (`src/showcase/views/SettingsExample.tsx`): `Sidebar`, `Collapsible`,
+  `AlertDialog` and `EmptyState` in one layout.
+
+### Changed
+
+- **`DatePicker` and `Calendar` take a `labels` prop** (`form/DatePicker.tsx`,
+  `ui/calendar.tsx`): it translates the screen reader text ("Choose date",
+  "Choose date range", "Today", "selected" and the month arrows), merged over
+  the English defaults. `DatePicker` passes it to its `Calendar`. The types
+  `CalendarLabels` and `DatePickerLabels` are exported.
+  `Calendar` also still takes react-day-picker's label functions
+  (`labelDayButton` and the rest); they win over the built-in ones.
+- **`Button` renders a `Spinner` while `loading`** (`ui/Button.tsx`), sized to
+  the button, instead of an inline `LoaderCircle`. It needs `feedback/Spinner.tsx`.
+- `eslint.config.js` allows the `sidebarItemVariants`, `spinnerVariants` and
+  `useSidebar` exports.
+- The README counts the new components and shows the settings example.
+
+### Dependencies
+
+- Added `@radix-ui/react-collapsible` (`Collapsible`, `Sidebar`) and
+  `@radix-ui/react-alert-dialog` (`AlertDialog`).
+
+### Resolved
+
+- The 0.3.0 known limit that the `DatePicker` and `Calendar` screen reader
+  labels stay in English for any `locale`: pass `labels` to translate them.
+
 ## [0.3.0] - 2026-12-15
 
 Seven components for forms, filter bars and paged, hierarchical lists, plus
@@ -185,6 +247,7 @@ First release as a showcased design system.
 - Added `@radix-ui/react-accordion`, `@radix-ui/react-popover` and
   `@radix-ui/react-radio-group` for the three new Radix-based components.
 
+[0.4.0]: https://github.com/LUNARITYai/foundation-starseed/releases/tag/v0.4.0
 [0.3.0]: https://github.com/LUNARITYai/foundation-starseed/releases/tag/v0.3.0
 [0.2.0]: https://github.com/LUNARITYai/foundation-starseed/releases/tag/v0.2.0
 [0.1.0]: https://github.com/LUNARITYai/foundation-starseed/releases/tag/v0.1.0

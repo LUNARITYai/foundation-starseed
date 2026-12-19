@@ -6,7 +6,7 @@ export default defineDoc({
   source: 'form/DatePicker.tsx',
   group: 'Forms',
   summary:
-    'Enter a date or a from–to period with a calendar in a popover. Use `mode="range"` for periods and `locale` to match the language of the product. There is no time selection. Known limit: the screen reader labels ("Choose date", "Choose date range", "Today", "selected" and the month arrows) stay in English for any `locale`.',
+    'Enter a date or a from–to period with a calendar in a popover. Use `mode="range"` for periods and `locale` to match the language of the product. There is no time selection. Pass `labels` to translate the screen reader text ("Choose date", "Choose date range", "Today", "selected" and the month arrows); labels left out stay in English.',
   a11y: 'The trigger is a combobox named by Field, a Label or aria-label. It opens a dialog with a calendar grid: arrows move between days, Page Up and Page Down between months, Enter picks, Escape closes.',
   examples: [
     {
@@ -38,7 +38,17 @@ export default defineDoc({
       layout: 'stack',
       render: () => (
         <Field label="Termin">
-          <DatePicker locale="pl-PL" placeholder="Wybierz datę" />
+          <DatePicker
+            locale="pl-PL"
+            placeholder="Wybierz datę"
+            labels={{
+              chooseDate: 'Wybierz datę',
+              today: 'Dzisiaj',
+              selected: 'wybrano',
+              previousMonth: 'Poprzedni miesiąc',
+              nextMonth: 'Następny miesiąc',
+            }}
+          />
         </Field>
       ),
     },

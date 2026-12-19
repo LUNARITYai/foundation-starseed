@@ -29,3 +29,6 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - run: pnpm build-storybook
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm tokens:build
+      - run: pnpm exec vitest run --project storybook

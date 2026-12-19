@@ -6,8 +6,8 @@ Foundation Starseed is a token-driven React design system with a showcase app an
 
 - Commit, push and open pull requests when asked. `main` is the only long-lived branch and takes changes through pull requests; every merge deploys the site to GitHub Pages.
 - One branch per change. The PR title becomes the commit subject on `main`, so keep it short and imperative. Squash is the only merge method, the head branch is deleted on merge, and CI (`check`) must be green to merge. The branch need not be up to date with `main`.
-- Done means `pnpm lint`, `pnpm format:check`, `pnpm test` and `pnpm build` pass. CI also runs `pnpm build-storybook`.
-- After changing a component or a story, also run `pnpm exec vitest run --project storybook`. CI does not run it, it needs Playwright's Chromium, and an accessibility violation fails the story. Run `pnpm tokens:build` first if tokens changed.
+- Done means `pnpm lint`, `pnpm format:check`, `pnpm test` and `pnpm build` pass. CI also runs `pnpm build-storybook` and the Storybook tests (`pnpm exec vitest run --project storybook`; an accessibility violation fails a story).
+- Run the Storybook tests locally with `pnpm exec vitest run --project storybook`. They need Playwright's Chromium (`pnpm exec playwright install chromium`); run `pnpm tokens:build` first if tokens changed.
 - One test file: `pnpm exec vitest run --project unit src/components/ui/Button.test.tsx`.
 - Preparing a release (CHANGELOG entry and version bump): also run `pnpm screenshots` and commit the refreshed `docs/images/`, so the README shows the released UI. Add a shot in `scripts/screenshots.mjs` when the README embeds a new image.
 

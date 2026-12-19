@@ -2,7 +2,7 @@ import * as React from 'react'
 import * as CollapsiblePrimitive from '@radix-ui/react-collapsible'
 
 import { cn } from '@/lib/utils'
-import { disabledState, focusRing } from '@/lib/styles'
+import { controlTransition, disabledState, focusRing } from '@/lib/styles'
 
 const Collapsible = CollapsiblePrimitive.Root
 
@@ -13,7 +13,8 @@ const CollapsibleTrigger = React.forwardRef<
   <CollapsiblePrimitive.Trigger
     ref={ref}
     className={cn(
-      'cursor-pointer rounded-sm text-sm font-medium transition-colors duration-fast hover:text-accent-strong',
+      'cursor-pointer rounded-sm text-sm font-medium hover:text-accent-strong',
+      controlTransition,
       focusRing,
       disabledState,
       className,

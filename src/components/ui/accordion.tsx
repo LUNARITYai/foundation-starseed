@@ -3,7 +3,7 @@ import * as AccordionPrimitive from '@radix-ui/react-accordion'
 import { ChevronDown } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
-import { focusRing } from '@/lib/styles'
+import { controlTransition, focusRing } from '@/lib/styles'
 
 const Accordion = AccordionPrimitive.Root
 
@@ -27,7 +27,8 @@ const AccordionTrigger = React.forwardRef<
     <AccordionPrimitive.Trigger
       ref={ref}
       className={cn(
-        'group flex flex-1 cursor-pointer items-center justify-between gap-4 rounded-sm py-4 text-left text-sm font-medium transition-colors duration-fast hover:text-accent-strong',
+        'group flex flex-1 cursor-pointer items-center justify-between gap-4 rounded-sm py-4 text-left text-sm font-medium hover:text-accent-strong',
+        controlTransition,
         focusRing,
         className,
       )}

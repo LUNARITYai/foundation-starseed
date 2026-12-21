@@ -122,3 +122,11 @@ export const Overview: Story = {
     </div>
   ),
 }
+
+export const BrokenA11y: Story = {
+  render: () => (
+    <Button size="icon">
+      <Plus />
+    </Button>
+  ),
+}

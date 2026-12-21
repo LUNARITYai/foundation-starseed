@@ -5,6 +5,7 @@ import {
   type TdHTMLAttributes,
   type ThHTMLAttributes,
 } from 'react'
+import { controlTransition } from '@/lib/styles'
 import { cn } from '@/lib/utils'
 
 /**
@@ -68,7 +69,8 @@ const TableRow = forwardRef<
   <tr
     ref={ref}
     className={cn(
-      'border-b border-border transition-colors duration-fast hover:bg-muted/50 data-[state=selected]:bg-muted',
+      'border-b border-border hover:bg-muted/50 data-[state=selected]:bg-muted',
+      controlTransition,
       className,
     )}
     {...props}

@@ -6,8 +6,8 @@ Foundation Starseed is a token-driven React design system with a showcase app an
 
 - Commit, push and open pull requests when asked. `main` is the only long-lived branch and takes changes through pull requests; every merge deploys the site to GitHub Pages.
 - One branch per change. The PR title becomes the commit subject on `main`, so keep it short and imperative. Squash is the only merge method, the head branch is deleted on merge, and CI (`check`) must be green to merge. The branch need not be up to date with `main`.
-- Done means `pnpm lint`, `pnpm format:check`, `pnpm test` and `pnpm build` pass. CI also runs `pnpm build-storybook`.
-- After changing a component or a story, also run `pnpm exec vitest run --project storybook`. CI does not run it, it needs Playwright's Chromium, and an accessibility violation fails the story. Run `pnpm tokens:build` first if tokens changed.
+- Done means `pnpm lint`, `pnpm format:check`, `pnpm test` and `pnpm build` pass. CI also runs `pnpm build-storybook` and the Storybook tests (`pnpm exec vitest run --project storybook`; an accessibility violation fails a story).
+- Run the Storybook tests locally with `pnpm exec vitest run --project storybook`. They need Playwright's Chromium (`pnpm exec playwright install chromium`); run `pnpm tokens:build` first if tokens changed.
 - One test file: `pnpm exec vitest run --project unit src/components/ui/Button.test.tsx`.
 - Preparing a release (CHANGELOG entry and version bump): also run `pnpm screenshots` and commit the refreshed `docs/images/`, so the README shows the released UI. Add a shot in `scripts/screenshots.mjs` when the README embeds a new image.
 
@@ -24,10 +24,8 @@ Foundation Starseed is a token-driven React design system with a showcase app an
 
 - Add one with `pnpm new:component Name --group <Group> --dir <ui|layout|form|feedback>`. It creates the component, test, story and docs entry and wires the export and the lint allowlist.
 - Pattern: `forwardRef` + CVA + `cn()`, with the test and story next to the component.
-- Compose focus, disabled, field, floating surface and menu rules from `src/lib/styles.ts`. Its header comment fixes control heights, padding, radius and motion.
-- Anything clickable gets `cursor-pointer`, including the label of a checkbox, radio or switch; Tailwind 4 leaves buttons on the default arrow. Disabled gets `cursor-not-allowed`.
+- Review rules (shared styles, cursors, heading level, breaking changes) are in [`CODING_STANDARDS.md`](CODING_STANDARDS.md). `src/lib/styles.test.ts` fails when a component retypes a `styles.ts` constant. The header comment of `styles.ts` fixes control heights, padding, radius and motion.
 - A new `xxxVariants` export goes into `allowExportNames` in `eslint.config.js`.
-- Reusable components take their heading level from the caller (`Heading as=... size=...`), so the page outline stays correct.
 - Interactive behavior comes from Radix. Files laid out the shadcn/ui way have lowercase names (`dialog.tsx`), the system's own are PascalCase (`Button.tsx`); tests and stories are PascalCase for both. macOS ignores case, so match it exactly in imports. `components.json` is set up for the shadcn CLI.
 - The only exceptions to Radix are `cmdk` (Command, Combobox) and `react-day-picker` (Calendar, DatePicker): see [ADR 0002](docs/adr/0002-radix-first-cmdk-and-react-day-picker-where-it-has-no-primitive.md).
 
